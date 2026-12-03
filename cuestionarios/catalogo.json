@@ -4,5 +4,11 @@
     "tema": "tema01",
     "titulo": "Cuestionario 03",
     "archivo": "ESO4/tema01/ESO4_T01_03.json"
+  },
+  {
+    "curso": "ESO4",
+    "tema": "tema02",
+    "titulo": "Tema 2 · Potencias, logaritmos y radicales · Nivel 4.º ESO B",
+    "archivo": "ESO4/tema02/ESO4_T02_01.json"
   }
 ]
