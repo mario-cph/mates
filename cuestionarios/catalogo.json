@@ -4,5 +4,11 @@
     "tema": "tema01",
     "titulo": "Cuestionario 03",
     "archivo": "ESO4/tema01/ESO4_T01_03.json"
+  },
+  {
+    "curso": "ESO2",
+    "tema": "tema06",
+    "titulo": "Ejercicios de Sistemas de Ecuaciones",
+    "archivo": "ESO2/tema06/ejercicios_sistemas_sustitucion_navidad.json"
   }
 ]
