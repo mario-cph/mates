@@ -4,5 +4,11 @@
     "tema": "tema05",
     "titulo": "2.º ESO · Ecuaciones de primer grado · 40 preguntas",
     "archivo": "ESO2/tema05/ESO2_T05_P_Ecuaciones_Primer_Grado_40_preguntas.json"
+  },
+  {
+    "curso": "ESO3",
+    "tema": "tema05",
+    "titulo": "2.º ESO · Ecuaciones de primer grado · 40 preguntas",
+    "archivo": "ESO3/tema05/ESO3_T05_P_Ecuaciones_Primer_Grado_40_preguntas.json"
   }
 ]
