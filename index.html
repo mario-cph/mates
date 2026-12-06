@@ -84,6 +84,12 @@ a{color:inherit}
 }
 .topic a:hover{transform:translateY(-1px);box-shadow:0 7px 17px rgba(23,59,99,.11)}
 .main{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+.topic{grid-template-columns:minmax(0,1fr) auto}
+.topic a.main{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:3px;line-height:1.2;overflow-wrap:anywhere}
+.topic-number{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.topic-title{font-size:.9rem}
+.topic a.extra{font-size:.76rem;max-width:95px;white-space:normal;text-align:center;line-height:1.2}
+@media(max-width:560px){.topic{grid-template-columns:minmax(0,1fr) auto}.topic a.extra{max-width:90px}}
 .extra{background:var(--gold-bg);color:#7a5c0f;border:1px solid #efd67f;white-space:nowrap}
 .main:focus-visible,.extra:focus-visible{outline:3px solid #9bc6ef;outline-offset:2px}
 .footer{
@@ -157,18 +163,18 @@ a{color:inherit}
         <p class="course-sub">Materiales interactivos y práctica guiada</p>
       </div>
       <div class="topics">
-        <div class="topic"><a class="main" href="ESO2/tema01.html">Tema 01</a><a class="extra" href="ESO2/tema01_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema02.html">Tema 02</a><a class="extra" href="ESO2/tema02_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema03.html">Tema 03</a><a class="extra" href="ESO2/tema03_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema04.html">Tema 04</a><a class="extra" href="ESO2/tema04_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema05.html">Tema 05</a><a class="extra" href="ESO2/tema05_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema06.html">Tema 06</a><a class="extra" href="ESO2/tema06_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema07.html">Tema 07</a><a class="extra" href="ESO2/tema07_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema08.html">Tema 08</a><a class="extra" href="ESO2/tema08_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema09.html">Tema 09</a><a class="extra" href="ESO2/tema09_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema10.html">Tema 10</a><a class="extra" href="ESO2/tema10_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema11.html">Tema 11</a><a class="extra" href="ESO2/tema11_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO2/tema12.html">Tema 12</a><a class="extra" href="ESO2/tema12_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema01.html"><span class="topic-number">Tema 01</span><span class="topic-title">Números enteros</span></a><a class="extra" href="ESO2/tema01_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema02.html"><span class="topic-number">Tema 02</span><span class="topic-title">Fracciones y decimales</span></a><a class="extra" href="ESO2/tema02_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema03.html"><span class="topic-number">Tema 03</span><span class="topic-title">Potencias y raíz cuadrada</span></a><a class="extra" href="ESO2/tema03_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema04.html"><span class="topic-number">Tema 04</span><span class="topic-title">Expresiones algebraicas</span></a><a class="extra" href="ESO2/tema04_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema05.html"><span class="topic-number">Tema 05</span><span class="topic-title">Ecuaciones de primer y segundo grado</span></a><a class="extra" href="ESO2/tema05_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema06.html"><span class="topic-number">Tema 06</span><span class="topic-title">Sistemas de ecuaciones</span></a><a class="extra" href="ESO2/tema06_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema07.html"><span class="topic-number">Tema 07</span><span class="topic-title">Proporcionalidad numérica</span></a><a class="extra" href="ESO2/tema07_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema08.html"><span class="topic-number">Tema 08</span><span class="topic-title">Proporcionalidad geométrica</span></a><a class="extra" href="ESO2/tema08_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema09.html"><span class="topic-number">Tema 09</span><span class="topic-title">Figuras planas. Áreas</span></a><a class="extra" href="ESO2/tema09_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema10.html"><span class="topic-number">Tema 10</span><span class="topic-title">Cuerpos geométricos. Áreas y volúmenes</span></a><a class="extra" href="ESO2/tema10_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema11.html"><span class="topic-number">Tema 11</span><span class="topic-title">Funciones</span></a><a class="extra" href="ESO2/tema11_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO2/tema12.html"><span class="topic-number">Tema 12</span><span class="topic-title">Estadística y probabilidad</span></a><a class="extra" href="ESO2/tema12_extra.html">Ejercicios extra</a></div>
       </div>
     </article>
 
@@ -179,18 +185,18 @@ a{color:inherit}
         <p class="course-sub">Materiales interactivos y práctica guiada</p>
       </div>
       <div class="topics">
-        <div class="topic"><a class="main" href="ESO3/tema01.html">Tema 01</a><a class="extra" href="ESO3/tema01_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema02.html">Tema 02</a><a class="extra" href="ESO3/tema02_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema03.html">Tema 03</a><a class="extra" href="ESO3/tema03_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema04.html">Tema 04</a><a class="extra" href="ESO3/tema04_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema05.html">Tema 05</a><a class="extra" href="ESO3/tema05_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema06.html">Tema 06</a><a class="extra" href="ESO3/tema06_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema07.html">Tema 07</a><a class="extra" href="ESO3/tema07_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema08.html">Tema 08</a><a class="extra" href="ESO3/tema08_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema09.html">Tema 09</a><a class="extra" href="ESO3/tema09_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema10.html">Tema 10</a><a class="extra" href="ESO3/tema10_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema11.html">Tema 11</a><a class="extra" href="ESO3/tema11_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO3/tema12.html">Tema 12</a><a class="extra" href="ESO3/tema12_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema01.html"><span class="topic-number">Tema 01</span><span class="topic-title">Números racionales</span></a><a class="extra" href="ESO3/tema01_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema02.html"><span class="topic-number">Tema 02</span><span class="topic-title">Potencias y raíces</span></a><a class="extra" href="ESO3/tema02_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema03.html"><span class="topic-number">Tema 03</span><span class="topic-title">Progresiones</span></a><a class="extra" href="ESO3/tema03_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema04.html"><span class="topic-number">Tema 04</span><span class="topic-title">Expresiones algebraicas</span></a><a class="extra" href="ESO3/tema04_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema05.html"><span class="topic-number">Tema 05</span><span class="topic-title">Ecuaciones de primer y segundo grado</span></a><a class="extra" href="ESO3/tema05_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema06.html"><span class="topic-number">Tema 06</span><span class="topic-title">Sistemas de ecuaciones</span></a><a class="extra" href="ESO3/tema06_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema07.html"><span class="topic-number">Tema 07</span><span class="topic-title">Lugares geométricos. Áreas y perímetros</span></a><a class="extra" href="ESO3/tema07_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema08.html"><span class="topic-number">Tema 08</span><span class="topic-title">Movimientos y semejanzas</span></a><a class="extra" href="ESO3/tema08_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema09.html"><span class="topic-number">Tema 09</span><span class="topic-title">Cuerpos geométricos</span></a><a class="extra" href="ESO3/tema09_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema10.html"><span class="topic-number">Tema 10</span><span class="topic-title">Funciones</span></a><a class="extra" href="ESO3/tema10_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema11.html"><span class="topic-number">Tema 11</span><span class="topic-title">Funciones lineales y cuadráticas</span></a><a class="extra" href="ESO3/tema11_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO3/tema12.html"><span class="topic-number">Tema 12</span><span class="topic-title">Estadística y probabilidad</span></a><a class="extra" href="ESO3/tema12_extra.html">Ejercicios extra</a></div>
       </div>
     </article>
 
@@ -201,18 +207,18 @@ a{color:inherit}
         <p class="course-sub">Materiales interactivos y práctica guiada</p>
       </div>
       <div class="topics">
-        <div class="topic"><a class="main" href="ESO4/tema01.html">Tema 01</a><a class="extra" href="ESO4/tema01_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema02.html">Tema 02</a><a class="extra" href="ESO4/tema02_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema03.html">Tema 03</a><a class="extra" href="ESO4/tema03_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema04.html">Tema 04</a><a class="extra" href="ESO4/tema04_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema05.html">Tema 05</a><a class="extra" href="ESO4/tema05_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema06.html">Tema 06</a><a class="extra" href="ESO4/tema06_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema07.html">Tema 07</a><a class="extra" href="ESO4/tema07_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema08.html">Tema 08</a><a class="extra" href="ESO4/tema08_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema09.html">Tema 09</a><a class="extra" href="ESO4/tema09_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema10.html">Tema 10</a><a class="extra" href="ESO4/tema10_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema11.html">Tema 11</a><a class="extra" href="ESO4/tema11_extra.html">Ejercicios extra</a></div>
-        <div class="topic"><a class="main" href="ESO4/tema12.html">Tema 12</a><a class="extra" href="ESO4/tema12_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema01.html"><span class="topic-number">Tema 01</span><span class="topic-title">Números reales. Proporcionalidad</span></a><a class="extra" href="ESO4/tema01_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema02.html"><span class="topic-number">Tema 02</span><span class="topic-title">Potencias y radicales. Logaritmos</span></a><a class="extra" href="ESO4/tema02_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema03.html"><span class="topic-number">Tema 03</span><span class="topic-title">Polinomios y fracciones algebraicas</span></a><a class="extra" href="ESO4/tema03_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema04.html"><span class="topic-number">Tema 04</span><span class="topic-title">Ecuaciones e inecuaciones</span></a><a class="extra" href="ESO4/tema04_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema05.html"><span class="topic-number">Tema 05</span><span class="topic-title">Sistemas de ecuaciones e inecuaciones</span></a><a class="extra" href="ESO4/tema05_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema06.html"><span class="topic-number">Tema 06</span><span class="topic-title">Trigonometría</span></a><a class="extra" href="ESO4/tema06_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema07.html"><span class="topic-number">Tema 07</span><span class="topic-title">Vectores y rectas</span></a><a class="extra" href="ESO4/tema07_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema08.html"><span class="topic-number">Tema 08</span><span class="topic-title">Movimientos y semejanzas</span></a><a class="extra" href="ESO4/tema08_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema09.html"><span class="topic-number">Tema 09</span><span class="topic-title">Funciones</span></a><a class="extra" href="ESO4/tema09_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema10.html"><span class="topic-number">Tema 10</span><span class="topic-title">Representación de funciones elementales</span></a><a class="extra" href="ESO4/tema10_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema11.html"><span class="topic-number">Tema 11</span><span class="topic-title">Estadística</span></a><a class="extra" href="ESO4/tema11_extra.html">Ejercicios extra</a></div>
+        <div class="topic"><a class="main" href="ESO4/tema12.html"><span class="topic-number">Tema 12</span><span class="topic-title">Probabilidad</span></a><a class="extra" href="ESO4/tema12_extra.html">Ejercicios extra</a></div>
       </div>
     </article>
   </section>
