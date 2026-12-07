@@ -16,5 +16,11 @@
     "tema": "tema05",
     "titulo": "Ecuaciones de segundo grado completas – 2.º ESO",
     "archivo": "ESO2/tema05/ESO2_T05_P_Ecuaciones_Segundo_Grado_Completas_20_preguntas.json"
+  },
+  {
+    "curso": "ESO2",
+    "tema": "tema05",
+    "titulo": "Ecuaciones de segundo grado completas",
+    "archivo": "ESO2/tema05/ESO2_T05_P_Ecuaciones_Segundo_Grado_Completas_Soluciones_Varias_18_preguntas.json"
   }
 ]

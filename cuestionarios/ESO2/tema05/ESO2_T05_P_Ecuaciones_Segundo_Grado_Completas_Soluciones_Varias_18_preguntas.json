@@ -1,0 +1,186 @@
+{
+  "titulo": "Ecuaciones de segundo grado completas",
+  "instrucciones": "18 preguntas · Sin calculadora. Resuelve cada ecuación y marca la opción correcta. «No lo sé» puntúa 0,1.",
+  "preguntas": [
+    {
+      "texto": "Resuelve la ecuación: $4 x^{2} - 12 x + 9=0$",
+      "opciones": [
+        "$x=\\frac{3}{2}$",
+        "$x=\\frac{9}{4},\\quad x=3$",
+        "$x=\\frac{1}{2},\\quad x=\\frac{5}{2}$",
+        "No tiene soluciones reales"
+      ],
+      "correcta": "$x=\\frac{3}{2}$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $x^{2} + 8 x + 16=0$",
+      "opciones": [
+        "$x=-5,\\quad x=-3$",
+        "$x=-8,\\quad x=16$",
+        "$x=-4$",
+        "$x=4$"
+      ],
+      "correcta": "$x=-4$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $x^{2} - 4 x + 8=0$",
+      "opciones": [
+        "$x=-2$",
+        "$x=1,\\quad x=3$",
+        "No tiene soluciones reales",
+        "$x=4,\\quad x=8$"
+      ],
+      "correcta": "No tiene soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $x^{2} - 5 x + 6=0$",
+      "opciones": [
+        "$x=- \\frac{5}{2}$",
+        "$x=-3,\\quad x=-2$",
+        "$x=2,\\quad x=3$",
+        "$x=3,\\quad x=4$"
+      ],
+      "correcta": "$x=2,\\quad x=3$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $x^{2} - 6 x + 9=0$",
+      "opciones": [
+        "$x=-3$",
+        "$x=3$",
+        "No tiene soluciones reales",
+        "$x=2,\\quad x=4$"
+      ],
+      "correcta": "$x=3$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $3 x^{2} - 15 x + 12=0$",
+      "opciones": [
+        "$x=- \\frac{5}{2}$",
+        "$x=1,\\quad x=4$",
+        "$x=2,\\quad x=5$",
+        "No tiene soluciones reales"
+      ],
+      "correcta": "$x=1,\\quad x=4$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $2 x^{2} + 6 x + 4=0$",
+      "opciones": [
+        "$x=-2,\\quad x=-1$",
+        "$x=-3,\\quad x=2$",
+        "No tiene soluciones reales",
+        "$x=1,\\quad x=2$"
+      ],
+      "correcta": "$x=-2,\\quad x=-1$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $2 x^{2} + 3 x + 5=0$",
+      "opciones": [
+        "$x=- \\frac{3}{2},\\quad x=\\frac{5}{2}$",
+        "No tiene soluciones reales",
+        "$x=- \\frac{3}{4}$",
+        "$x=\\frac{3}{4}$"
+      ],
+      "correcta": "No tiene soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $4 x^{2} + 4 x + 3=0$",
+      "opciones": [
+        "$x=- \\frac{3}{2},\\quad x=\\frac{1}{2}$",
+        "$x=- \\frac{1}{2}$",
+        "$x=\\frac{1}{2}$",
+        "No tiene soluciones reales"
+      ],
+      "correcta": "No tiene soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $x^{2} + 2 x + 5=0$",
+      "opciones": [
+        "$x=-2,\\quad x=0$",
+        "No tiene soluciones reales",
+        "$x=-1$",
+        "$x=-2,\\quad x=5$"
+      ],
+      "correcta": "No tiene soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $2 x^{2} - 5 x + 2=0$",
+      "opciones": [
+        "$x=\\frac{1}{4},\\quad x=\\frac{9}{4}$",
+        "$x=\\frac{1}{2},\\quad x=2$",
+        "$x=\\frac{5}{4}$",
+        "$x=- \\frac{5}{4}$"
+      ],
+      "correcta": "$x=\\frac{1}{2},\\quad x=2$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $2 x^{2} - 5 x + 6=0$",
+      "opciones": [
+        "$x=\\frac{5}{4}$",
+        "$x=- \\frac{5}{4}$",
+        "$x=\\frac{5}{2},\\quad x=3$",
+        "No tiene soluciones reales"
+      ],
+      "correcta": "No tiene soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $3 x^{2} + 12 x + 12=0$",
+      "opciones": [
+        "$x=-2$",
+        "$x=-3,\\quad x=-1$",
+        "$x=2$",
+        "No tiene soluciones reales"
+      ],
+      "correcta": "$x=-2$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $2 x^{2} - 4 x + 2=0$",
+      "opciones": [
+        "No tiene soluciones reales",
+        "$x=-1$",
+        "$x=1$",
+        "$x=0,\\quad x=2$"
+      ],
+      "correcta": "$x=1$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $3 x^{2} - 6 x + 7=0$",
+      "opciones": [
+        "No tiene soluciones reales",
+        "$x=2,\\quad x=\\frac{7}{3}$",
+        "$x=1$",
+        "$x=0,\\quad x=2$"
+      ],
+      "correcta": "No tiene soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $9 x^{2} + 12 x + 4=0$",
+      "opciones": [
+        "$x=- \\frac{5}{3},\\quad x=\\frac{1}{3}$",
+        "No tiene soluciones reales",
+        "$x=- \\frac{4}{3},\\quad x=\\frac{4}{9}$",
+        "$x=- \\frac{2}{3}$"
+      ],
+      "correcta": "$x=- \\frac{2}{3}$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $3 x^{2} + 7 x + 2=0$",
+      "opciones": [
+        "$x=-2,\\quad x=- \\frac{1}{3}$",
+        "$x=- \\frac{7}{3},\\quad x=\\frac{2}{3}$",
+        "$x=\\frac{7}{6}$",
+        "No tiene soluciones reales"
+      ],
+      "correcta": "$x=-2,\\quad x=- \\frac{1}{3}$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $x^{2} + 3 x - 10=0$",
+      "opciones": [
+        "No tiene soluciones reales",
+        "$x=\\frac{3}{2}$",
+        "$x=-4,\\quad x=3$",
+        "$x=-5,\\quad x=2$"
+      ],
+      "correcta": "$x=-5,\\quad x=2$"
+    }
+  ]
+}
