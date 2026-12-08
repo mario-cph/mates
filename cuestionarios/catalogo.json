@@ -124,5 +124,12 @@
     "titulo": "Sistemas de ecuaciones – Test 3",
     "numero": 3,
     "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_Ecuaciones_3_10_preguntas.json"
+  },
+  {
+    "curso": "ESO3",
+    "tema": "tema06",
+    "titulo": "Sistemas con paréntesis",
+    "numero": 4,
+    "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_parentesis.json"
   }
 ]
