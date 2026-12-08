@@ -1,0 +1,116 @@
+{
+  "titulo": "Ecuaciones de segundo grado incompletas - Tipo 1",
+  "instrucciones": "10 preguntas. Marca la opción correcta. «No lo sé» puntúa 0,1.",
+  "preguntas": [
+    {
+      "texto": "Resuelve la ecuación: $x^2-4=0$",
+      "opciones": [
+        "$x=-2,\\quad x=2$",
+        "$x=2$",
+        "$x=0$",
+        "$x=-2,\\quad x=0$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-2,\\quad x=2$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $2x^2-18=0$",
+      "opciones": [
+        "$x=3$",
+        "$x=-3,\\quad x=0$",
+        "$x=1$",
+        "$x=-3,\\quad x=3$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-3,\\quad x=3$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $3x^2+48=0$",
+      "opciones": [
+        "Sin soluciones reales",
+        "$x=-4,\\quad x=0$",
+        "$x=0,\\quad x=4$",
+        "$x=-4,\\quad x=4$",
+        "No lo sé"
+      ],
+      "correcta": "Sin soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $4x^2-100=0$",
+      "opciones": [
+        "$x=-5,\\quad x=0$",
+        "$x=-5,\\quad x=5$",
+        "$x=0,\\quad x=5$",
+        "$x=-5$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-5,\\quad x=5$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $5x^2-180=0$",
+      "opciones": [
+        "$x=1$",
+        "$x=-6,\\quad x=6$",
+        "$x=-6,\\quad x=0$",
+        "$x=0$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-6,\\quad x=6$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $-2x^2-98=0$",
+      "opciones": [
+        "$x=0,\\quad x=7$",
+        "Sin soluciones reales",
+        "$x=-7,\\quad x=7$",
+        "$x=0$",
+        "No lo sé"
+      ],
+      "correcta": "Sin soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $6x^2-24=0$",
+      "opciones": [
+        "$x=0,\\quad x=2$",
+        "$x=-2$",
+        "$x=-2,\\quad x=2$",
+        "$x=-2,\\quad x=0$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-2,\\quad x=2$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $-3x^2-27=0$",
+      "opciones": [
+        "Sin soluciones reales",
+        "$x=-3,\\quad x=3$",
+        "$x=-3$",
+        "$x=0,\\quad x=3$",
+        "No lo sé"
+      ],
+      "correcta": "Sin soluciones reales"
+    },
+    {
+      "texto": "Resuelve la ecuación: $7x^2-112=0$",
+      "opciones": [
+        "$x=-4$",
+        "$x=1$",
+        "$x=0$",
+        "$x=-4,\\quad x=4$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-4,\\quad x=4$"
+    },
+    {
+      "texto": "Resuelve la ecuación: $9x^2+225=0$",
+      "opciones": [
+        "$x=-5$",
+        "$x=1$",
+        "Sin soluciones reales",
+        "$x=0,\\quad x=5$",
+        "No lo sé"
+      ],
+      "correcta": "Sin soluciones reales"
+    }
+  ]
+}
