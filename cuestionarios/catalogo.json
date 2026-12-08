@@ -110,5 +110,12 @@
     "titulo": "Sistemas de ecuaciones – Test 1",
     "numero": 1,
     "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_Ecuaciones_1_10_preguntas.json"
+  },
+  {
+    "curso": "ESO3",
+    "tema": "tema06",
+    "titulo": "Sistemas de ecuaciones – Test 2",
+    "numero": 2,
+    "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_Ecuaciones_2_10_preguntas.json"
   }
 ]

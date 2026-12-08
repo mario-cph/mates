@@ -1,0 +1,116 @@
+{
+  "titulo": "Sistemas de ecuaciones – 2.º ESO – Test 2",
+  "instrucciones": "10 preguntas. Marca la opción correcta. «No lo sé» puntúa 0,1.",
+  "preguntas": [
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}7x+y=10\\\\-4x-3y=-13\\end{cases}$",
+      "opciones": [
+        "$x=0,\\quad y=4$",
+        "$x=1,\\quad y=3$",
+        "$x=3,\\quad y=1$",
+        "$x=-1,\\quad y=-3$",
+        "No lo sé"
+      ],
+      "correcta": "$x=1,\\quad y=3$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}-x-3y=-13\\\\7x+5y=11\\end{cases}$",
+      "opciones": [
+        "$x=-2,\\quad y=5$",
+        "$x=2,\\quad y=5$",
+        "$x=2,\\quad y=-5$",
+        "$x=-3,\\quad y=6$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-2,\\quad y=5$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}-7x+3y=-37\\\\4x+7y=-5\\end{cases}$",
+      "opciones": [
+        "$x=5,\\quad y=-3$",
+        "$x=4,\\quad y=-3$",
+        "$x=3,\\quad y=-2$",
+        "$x=4,\\quad y=-4$",
+        "No lo sé"
+      ],
+      "correcta": "$x=4,\\quad y=-3$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}-7x+8y=-16\\\\3x-4y=8\\end{cases}$",
+      "opciones": [
+        "$x=-2,\\quad y=0$",
+        "$x=-1,\\quad y=-1$",
+        "$x=0,\\quad y=-2$",
+        "$x=0,\\quad y=2$",
+        "No lo sé"
+      ],
+      "correcta": "$x=0,\\quad y=-2$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}7x-3y=-24\\\\-3x+4y=13\\end{cases}$",
+      "opciones": [
+        "$x=1,\\quad y=-3$",
+        "$x=-3,\\quad y=0$",
+        "$x=3,\\quad y=1$",
+        "$x=-3,\\quad y=1$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-3,\\quad y=1$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}-x+7y=9\\\\x-6y=-7\\end{cases}$",
+      "opciones": [
+        "$x=5,\\quad y=2$",
+        "$x=-5,\\quad y=2$",
+        "$x=-5,\\quad y=-2$",
+        "$x=4,\\quad y=3$",
+        "No lo sé"
+      ],
+      "correcta": "$x=5,\\quad y=2$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}8x+y=-33\\\\-7x-4y=32\\end{cases}$",
+      "opciones": [
+        "$x=-1,\\quad y=-4$",
+        "$x=-4,\\quad y=1$",
+        "$x=-4,\\quad y=-1$",
+        "$x=4,\\quad y=-1$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-4,\\quad y=-1$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}2x+7y=17\\\\8x-7y=-2\\end{cases}$",
+      "opciones": [
+        "$x=\\frac{3}{2},\\quad y=2$",
+        "$x=\\frac{3}{2},\\quad y=-2$",
+        "$x=\\frac{1}{2},\\quad y=3$",
+        "$x=-\\frac{3}{2},\\quad y=-2$",
+        "No lo sé"
+      ],
+      "correcta": "$x=\\frac{3}{2},\\quad y=2$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}x-6y=-7\\\\-7x-3y=19\\end{cases}$",
+      "opciones": [
+        "$x=3,\\quad y=\\frac{2}{3}$",
+        "$x=-3,\\quad y=\\frac{2}{3}$",
+        "$x=-2,\\quad y=\\frac{2}{3}$",
+        "$x=3,\\quad y=-\\frac{2}{3}$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-3,\\quad y=\\frac{2}{3}$"
+    },
+    {
+      "texto": "Resuelve el sistema: $\\begin{cases}4x+5y=-15\\\\-4x+7y=-9\\end{cases}$",
+      "opciones": [
+        "$x=\\frac{5}{4},\\quad y=-2$",
+        "$x=-\\frac{5}{4},\\quad y=-3$",
+        "$x=-2,\\quad y=-\\frac{5}{4}$",
+        "$x=-\\frac{5}{4},\\quad y=-2$",
+        "No lo sé"
+      ],
+      "correcta": "$x=-\\frac{5}{4},\\quad y=-2$"
+    }
+  ]
+}
