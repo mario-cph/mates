@@ -83,9 +83,10 @@ a{color:inherit}
   transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
 }
 .topic a:hover{transform:translateY(-1px);box-shadow:0 7px 17px rgba(23,59,99,.11)}
-.main{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
-.topic a.main.con-presentacion{background:#ffad33;color:#382100}
-.topic a.main.con-presentacion:hover{background:#ffc05c}
+.main{background:#c9e2f5;color:#000}
+.topic a.main:hover{background:#b4d7f0}
+.topic a.main.con-presentacion{background:#174d79;color:#fff}
+.topic a.main.con-presentacion:hover{background:#246493}
 .topic{grid-template-columns:minmax(0,1fr) auto}
 .topic a.main{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:3px;line-height:1.2;overflow-wrap:anywhere}
 .topic-number{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
@@ -152,8 +153,8 @@ a{color:inherit}
       <p>Entra en el tema que estés trabajando o practica con los ejercicios extra.</p>
     </div>
     <div class="legend">
-      <span>Naranja · Presentación disponible</span>
-      <span>Azul · Sin presentación</span>
+      <span>Azul oscuro · Presentación disponible</span>
+      <span>Azul claro · En construcción o sin comprobar</span>
       <span>Amarillo · Ejercicios extra</span>
     </div>
   </div>
@@ -236,17 +237,41 @@ a{color:inherit}
 <script>document.querySelectorAll(".copyright-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 <script>
 (async function(){
-  const enlaces=document.querySelectorAll('.topic a.main');
-  await Promise.all(Array.from(enlaces,async function(enlace){
+  const enlaces=Array.from(document.querySelectorAll('.topic a.main'));
+  async function comprobar(enlace){
+    let lector;
     try{
-      const respuesta=await fetch(enlace.href,{method:'HEAD',cache:'no-cache'});
-      if(respuesta.ok){
+      const respuesta=await fetch(enlace.href,{cache:'no-cache'});
+      if(!respuesta.ok || !respuesta.body) return;
+      lector=respuesta.body.getReader();
+      const decodificador=new TextDecoder();
+      let texto='', fin=false;
+      // La marca de las páginas en construcción va inmediatamente después de <head>.
+      while(texto.length<16384){
+        const bloque=await lector.read();
+        if(bloque.done){fin=true;break}
+        texto+=decodificador.decode(bloque.value,{stream:true});
+        const cabecera=/<head(?:\s[^>]*)?>/i.exec(texto);
+        if(cabecera && texto.length>=cabecera.index+cabecera[0].length+512) break;
+      }
+      const cabecera=/<head(?:\s[^>]*)?>/i.exec(texto);
+      if(!cabecera) return;
+      const comienzo=texto.slice(cabecera.index+cabecera[0].length,cabecera.index+cabecera[0].length+512);
+      if(!fin && comienzo.length<512) return;
+      if(/<meta\s+name=["']estado-presentacion["']\s+content=["']en-construccion["']\s*\/?\s*>/i.test(comienzo)){
+        enlace.title='Presentación en construcción';
+      }else{
         enlace.classList.add('con-presentacion');
         enlace.title='Presentación disponible';
         enlace.setAttribute('aria-label',enlace.textContent.trim()+' — presentación disponible');
       }
-    }catch(error){ /* Se conserva el enlace si no se puede comprobar. */ }
-  }));
+    }catch(error){
+      enlace.title='No se ha podido comprobar la presentación';
+    }finally{
+      if(lector) lector.cancel().catch(()=>{});
+    }
+  }
+  await Promise.all(enlaces.map(comprobar));
 })();
 </script>
 </body>
