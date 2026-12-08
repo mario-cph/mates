@@ -61,5 +61,12 @@
     "titulo": "Ecuaciones de segundo grado completas. 0,1,2 soluciones",
     "numero": 3,
     "archivo": "ESO3/tema05/ESO3_T05_P_Ecuaciones_Segundo_Grado_Completas_Soluciones_Varias_18_preguntas.json"
+  },
+  {
+    "curso": "ESO3",
+    "tema": "tema05",
+    "titulo": "Ecuaciones de segundo grado incompletas - Tipo 1",
+    "numero": 4,
+    "archivo": "ESO3/tema05/ESO3_T05_P_Ecuaciones_Incompletas_1_10_preguntas.json"
   }
 ]
