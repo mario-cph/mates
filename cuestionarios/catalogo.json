@@ -131,5 +131,12 @@
     "titulo": "Sistemas con paréntesis",
     "numero": 4,
     "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_parentesis.json"
+  },
+  {
+    "curso": "ESO3",
+    "tema": "tema06",
+    "titulo": "Sistemas con denominadores y paréntesis",
+    "numero": 5,
+    "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_Denom_parentesis.json"
   }
 ]
