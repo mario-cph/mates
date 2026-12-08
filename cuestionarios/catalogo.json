@@ -82,5 +82,12 @@
     "titulo": "Ecuaciones de segundo grado incompletas - Tipo 3",
     "numero": 6,
     "archivo": "ESO3/tema05/ESO3_T05_P_Ecuaciones_Incompletas_3_10_preguntas.json"
+  },
+  {
+    "curso": "ESO2",
+    "tema": "tema06",
+    "titulo": "Sistemas de ecuaciones – Test 1",
+    "numero": 1,
+    "archivo": "ESO2/tema06/ESO2_T06_P_Sistemas_Ecuaciones_1_10_preguntas.json"
   }
 ]
