@@ -138,12 +138,5 @@
     "titulo": "Sistemas con denominadores y paréntesis",
     "numero": 5,
     "archivo": "ESO3/tema06/ESO3_T06_P_Sistemas_Denom_parentesis.json"
-  },
-  {
-    "curso": "ESO3",
-    "tema": "tema07",
-    "titulo": "Figuras planas compuestas",
-    "numero": 1,
-    "archivo": "ESO3/tema07/ESO3_T07_Figuras_planas_compuestas_01.json"
   }
 ]
