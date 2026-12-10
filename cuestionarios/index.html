@@ -161,6 +161,12 @@ function render(){
   const form=el('form');const blocks=[];
   questions.forEach((q,i)=>{
     const block=el('fieldset',null,'question');block.append(el('legend',(i+1)+'. '+q.texto));const opts=[];
+    if(q.imagen){
+      const partes=typeof q.imagen==='string'?q.imagen.split('/'):[];
+      if(partes.length && partes.every(p=>p && p!=='.' && p!=='..' && /^[\p{L}\p{N}_.-]+$/u.test(p)) && /\.(png|jpe?g|gif|webp)$/i.test(q.imagen)){
+        const archivo=test._archivo.split('/');const img=el('img');img.src=[archivo[0],archivo[1],'imagenes',archivo[2].slice(0,-5),...partes].map(encodeURIComponent).join('/');img.alt='Imagen de la pregunta '+(i+1);img.style.cssText='display:block;max-width:100%;max-height:400px;object-fit:contain;margin:12px auto';img.onerror=()=>{img.replaceWith(el('p','No se ha podido cargar la imagen de esta pregunta.','notice'))};block.append(img)
+      }else block.append(el('p','La ruta de la imagen no es válida.','notice'))
+    }
     q.opciones.forEach((o,j)=>{const l=el('label',null,'option');const input=el('input');input.type='radio';input.name='q'+i;input.value=j;l.append(input,el('span',o));block.append(l);opts.push({l,input,o})});
     blocks.push({block,opts,q});form.append(block)
   });
