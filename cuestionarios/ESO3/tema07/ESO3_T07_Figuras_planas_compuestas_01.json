@@ -1,0 +1,66 @@
+{
+  "titulo": "Figuras planas compuestas",
+  "instrucciones": "Marca la opción correcta. 'No lo sé' puntúa 0,1.",
+  "preguntas": [
+    {
+      "texto": "En la figura 1 (zona coloreada), hay un rectángulo de $18{,}4\\text{ cm}$ por $9{,}7\\text{ cm}$. Se recorta un semicírculo blanco en el lado izquierdo de radio $4{,}85\\text{ cm}$ (diámetro $9{,}7\\text{ cm}$) y, además, en la esquina superior derecha se recorta la región blanca formada por un cuadrado de lado $3{,}6\\text{ cm}$ menos un cuarto de círculo de radio $3{,}6\\text{ cm}$. ¿Cuál es el área de la zona coloreada? (Redondea a $2$ decimales).",
+      "imagen": "mates3ESO/ESO3_T07_Figuras_planas_compuestas_01/figura_1.png",
+      "opciones": [
+        "$136{,}75\\text{ cm}^2$",
+        "$138{,}75\\text{ cm}^2$",
+        "$140{,}75\\text{ cm}^2$",
+        "$142{,}75\\text{ cm}^2$",
+        "No lo sé"
+      ],
+      "correcta": "$138{,}75\\text{ cm}^2$"
+    },
+    {
+      "texto": "En la figura 2 (zona coloreada), hay un trapecio isósceles de base mayor $16{,}8\\text{ cm}$, base menor $9{,}4\\text{ cm}$ y altura $7{,}2\\text{ cm}$. En el centro se ha recortado un círculo de radio $2{,}1\\text{ cm}$. ¿Cuál es el área de la zona coloreada? (Redondea a $2$ decimales).",
+      "imagen": "mates3ESO/ESO3_T07_Figuras_planas_compuestas_01/figura_2.png",
+      "opciones": [
+        "$78{,}47\\text{ cm}^2$",
+        "$82{,}47\\text{ cm}^2$",
+        "$80{,}47\\text{ cm}^2$",
+        "$84{,}47\\text{ cm}^2$",
+        "No lo sé"
+      ],
+      "correcta": "$80{,}47\\text{ cm}^2$"
+    },
+    {
+      "texto": "En la figura 3 (zona coloreada), hay un rectángulo de $17{,}5\\text{ cm}$ por $10{,}2\\text{ cm}$ al que se le recortan dos semicírculos blancos: uno en el lado superior de radio $2{,}8\\text{ cm}$ y otro en el lado derecho de radio $3{,}1\\text{ cm}$. ¿Cuál es el área de la zona coloreada? (Redondea a $2$ decimales).",
+      "imagen": "mates3ESO/ESO3_T07_Figuras_planas_compuestas_01/figura_3.png",
+      "opciones": [
+        "$149{,}09\\text{ cm}^2$",
+        "$153{,}09\\text{ cm}^2$",
+        "$151{,}09\\text{ cm}^2$",
+        "$155{,}09\\text{ cm}^2$",
+        "No lo sé"
+      ],
+      "correcta": "$151{,}09\\text{ cm}^2$"
+    },
+    {
+      "texto": "En la figura 4 (zona coloreada), hay una corona circular (anillo) de radio exterior $6{,}2\\text{ cm}$ y radio interior $3{,}7\\text{ cm}$. Además, se añade un rectángulo pegado a la derecha de medidas $5{,}6\\text{ cm}$ por $2{,}8\\text{ cm}$. ¿Cuál es el área de la zona coloreada? (Redondea a $2$ decimales).",
+      "imagen": "mates3ESO/ESO3_T07_Figuras_planas_compuestas_01/figura_4.png",
+      "opciones": [
+        "$91{,}43\\text{ cm}^2$",
+        "$95{,}43\\text{ cm}^2$",
+        "$97{,}43\\text{ cm}^2$",
+        "$93{,}43\\text{ cm}^2$",
+        "No lo sé"
+      ],
+      "correcta": "$93{,}43\\text{ cm}^2$"
+    },
+    {
+      "texto": "En la figura 5 (zona coloreada), hay un triángulo rectángulo de catetos $9{,}6\\text{ cm}$ y $7{,}8\\text{ cm}$ con un círculo inscrito. Se pide el área interior entre el triángulo y el círculo (es decir, $A_{\\text{tri\\'angulo}}-A_{\\text{c\\'irculo}}$). ¿Cuál es el área de la zona coloreada? (Redondea a $2$ decimales).",
+      "imagen": "mates3ESO/ESO3_T07_Figuras_planas_compuestas_01/figura_5.png",
+      "opciones": [
+        "$15{,}56\\text{ cm}^2$",
+        "$19{,}56\\text{ cm}^2$",
+        "$21{,}56\\text{ cm}^2$",
+        "$17{,}56\\text{ cm}^2$",
+        "No lo sé"
+      ],
+      "correcta": "$17{,}56\\text{ cm}^2$"
+    }
+  ]
+}
