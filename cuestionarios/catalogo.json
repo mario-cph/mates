@@ -145,5 +145,12 @@
     "titulo": "Sistemas e inecuaciones 01",
     "numero": 1,
     "archivo": "ESO4/tema05/ESO4_T05_P_Sistemas_e_inecuaciones_01.json"
+  },
+  {
+    "curso": "ESO3",
+    "tema": "tema05",
+    "titulo": "Ecuaciones por factorización",
+    "numero": 7,
+    "archivo": "ESO3/tema05/ESO3_T05_P_Ecuaciones_factorizacion.json"
   }
 ]

@@ -1,0 +1,116 @@
+{
+  "titulo": "Ecuaciones por factorización",
+  "instrucciones": "Marca la opción correcta. 'No lo sé' puntúa 0,1.",
+  "preguntas": [
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{3} - 2 x^{2} - x + 2 = 0$.",
+      "opciones": [
+        "$x\\in\\{-2,\\;1,\\;2\\}$",
+        "$x\\in\\{-1,\\;1,\\;2\\}$",
+        "$x\\in\\{-1,\\;0,\\;2\\}$",
+        "$x\\in\\{-1,\\;1,\\;4\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-1,\\;1,\\;2\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{3} - 4 x^{2} + x + 6 = 0$.",
+      "opciones": [
+        "$x\\in\\{-1,\\;3,\\;4\\}$",
+        "$x\\in\\{-3,\\;2,\\;3\\}$",
+        "$x\\in\\{-2,\\;2,\\;3\\}$",
+        "$x\\in\\{-1,\\;2,\\;3\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-1,\\;2,\\;3\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{3} + 2 x^{2} - 5 x - 6 = 0$.",
+      "opciones": [
+        "$x\\in\\{-3,\\;-1,\\;2\\}$",
+        "$x\\in\\{-5,\\;-1,\\;2\\}$",
+        "$x\\in\\{-2,\\;-1,\\;2\\}$",
+        "$x\\in\\{-3,\\;-2,\\;2\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-3,\\;-1,\\;2\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{3} - 3 x^{2} - 4 x + 12 = 0$.",
+      "opciones": [
+        "$x\\in\\{-4,\\;2,\\;3\\}$",
+        "$x\\in\\{-2,\\;2,\\;5\\}$",
+        "$x\\in\\{-2,\\;2,\\;3\\}$",
+        "$x\\in\\{-3,\\;2,\\;3\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-2,\\;2,\\;3\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{3} - 2 x^{2} - 11 x + 12 = 0$.",
+      "opciones": [
+        "$x\\in\\{-3,\\;1,\\;2\\}$",
+        "$x\\in\\{-3,\\;1,\\;4\\}$",
+        "$x\\in\\{-4,\\;1,\\;4\\}$",
+        "$x\\in\\{-5,\\;1,\\;4\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-3,\\;1,\\;4\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{3} - 7 x - 6 = 0$.",
+      "opciones": [
+        "$x\\in\\{-2,\\;-1,\\;3\\}$",
+        "$x\\in\\{-2,\\;0,\\;3\\}$",
+        "$x\\in\\{-2,\\;-1,\\;1\\}$",
+        "$x\\in\\{-2,\\;-1,\\;4\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-2,\\;-1,\\;3\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{4} - x^{3} - 7 x^{2} + x + 6 = 0$.",
+      "opciones": [
+        "$x\\in\\{-2,\\;-1,\\;1,\\;4\\}$",
+        "$x\\in\\{-2,\\;-1,\\;2,\\;3\\}$",
+        "$x\\in\\{-2,\\;0,\\;1,\\;3\\}$",
+        "$x\\in\\{-2,\\;-1,\\;1,\\;3\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-2,\\;-1,\\;1,\\;3\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{4} - 2 x^{3} - 13 x^{2} + 14 x + 24 = 0$.",
+      "opciones": [
+        "$x\\in\\{-3,\\;-1,\\;2,\\;3\\}$",
+        "$x\\in\\{-2,\\;-1,\\;2,\\;4\\}$",
+        "$x\\in\\{-3,\\;-1,\\;2,\\;4\\}$",
+        "$x\\in\\{-3,\\;-1,\\;2,\\;5\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-3,\\;-1,\\;2,\\;4\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{4} - 5 x^{3} + 20 x - 16 = 0$.",
+      "opciones": [
+        "$x\\in\\{-2,\\;1,\\;2,\\;4\\}$",
+        "$x\\in\\{-3,\\;1,\\;2,\\;4\\}$",
+        "$x\\in\\{-2,\\;2,\\;3,\\;4\\}$",
+        "$x\\in\\{-2,\\;-1,\\;2,\\;4\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-2,\\;1,\\;2,\\;4\\}$"
+    },
+    {
+      "texto": "Factoriza utilizando Ruffini y resuelve la ecuación $x^{5} - 2 x^{4} - 15 x^{3} + 20 x^{2} + 44 x - 48 = 0$.",
+      "opciones": [
+        "$x\\in\\{-3,\\;-1,\\;1,\\;2,\\;4\\}$",
+        "$x\\in\\{-3,\\;-2,\\;1,\\;2,\\;4\\}$",
+        "$x\\in\\{-3,\\;-2,\\;1,\\;2,\\;6\\}$",
+        "$x\\in\\{-3,\\;0,\\;1,\\;2,\\;4\\}$",
+        "No lo sé"
+      ],
+      "correcta": "$x\\in\\{-3,\\;-2,\\;1,\\;2,\\;4\\}$"
+    }
+  ]
+}
