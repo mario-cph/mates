@@ -129,6 +129,20 @@ a{color:inherit}
   .footer-card{flex-direction:column;align-items:flex-start}
   .footer-note{text-align:left}
 }
+
+/* Selector de materiales por tema */
+.material-dialog{width:min(560px,calc(100% - 32px));max-height:85vh;border:1px solid var(--line);border-radius:24px;padding:24px;color:var(--ink);background:var(--card);box-shadow:var(--shadow)}
+.material-dialog::backdrop{background:rgba(15,35,55,.62)}
+.material-dialog h2{margin:0 0 10px;font-size:clamp(20px,4vw,27px)}
+.material-dialog p{color:var(--muted);margin:0 0 18px}
+.material-list{display:grid;gap:10px;margin-bottom:20px}
+.material-choice{display:block;padding:15px 18px;border-radius:12px;background:#174d79;color:white;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.material-dialog[data-kind="extra"] .material-choice{background:var(--gold-bg);color:#7a5c0f;border:1px solid #efd67f}
+.material-choice:hover{filter:brightness(.94)}
+.material-choice:focus-visible,.material-close:focus-visible{outline:3px solid #2f78b7;outline-offset:3px}
+.material-close{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;cursor:pointer}
+.material-count{font-size:.72rem;font-weight:700;line-height:1.2;opacity:.92}
+.topic a.extra[data-multiple]{flex-direction:column;gap:4px}
 </style>
 </head>
 <body>
@@ -235,13 +249,83 @@ a{color:inherit}
   </div>
 </footer>
 <script>document.querySelectorAll(".copyright-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+<dialog class="material-dialog" id="material-dialog" aria-labelledby="material-heading" aria-describedby="material-description">
+  <h2 id="material-heading"></h2>
+  <p id="material-description">Selecciona el material que deseas abrir.</p>
+  <div class="material-list" id="material-list"></div>
+  <form method="dialog"><button class="material-close">Cancelar</button></form>
+</dialog>
+<script>
+const catalogoMateriales=(async()=>{
+  try{
+    const respuesta=await fetch('catalogo_presentaciones.json',{cache:'no-cache'});
+    if(!respuesta.ok) return {};
+    const datos=await respuesta.json();
+    return datos && typeof datos==='object' && !Array.isArray(datos) ? datos : {};
+  }catch(error){return {}}
+})();
+function obtenerMateriales(catalogo,enlace){
+  const ruta=enlace.dataset.rutaOriginal||enlace.getAttribute('href');
+  const coincidencia=/^(ESO[234])\/(tema(?:0[1-9]|1[0-2]))(_extra)?\.html$/.exec(ruta);
+  if(!coincidencia)return [];
+  const [,curso,tema,extra]=coincidencia;
+  const grupo=catalogo[curso]?.[tema];
+  // Se admite tanto un array de presentaciones como un objeto con ambas categorías.
+  const entradas=Array.isArray(grupo)?(extra?[]:grupo):grupo?.[extra?'extras':'presentaciones'];
+  if(!Array.isArray(entradas))return [];
+  const vistos=new Set();
+  return entradas.filter(item=>{
+    if(!item||typeof item.titulo!=='string'||!item.titulo.trim()||typeof item.archivo!=='string')return false;
+    const archivo=item.archivo;
+    if(!archivo.startsWith(curso+'/')||!/^ESO[234]\/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.html$/i.test(archivo)||vistos.has(archivo))return false;
+    vistos.add(archivo);return true;
+  });
+}
+(async function(){
+  const catalogo=await catalogoMateriales;
+  const dialogo=document.getElementById('material-dialog');
+  const lista=document.getElementById('material-list');
+  let origen=null;
+  dialogo.addEventListener('close',()=>{if(origen)origen.focus();origen=null});
+  for(const enlace of document.querySelectorAll('.topic a.main,.topic a.extra')){
+    const opciones=obtenerMateriales(catalogo,enlace);
+    if(!opciones.length)continue;
+    if(opciones.length===1){enlace.dataset.rutaOriginal=enlace.getAttribute('href');enlace.href=opciones[0].archivo;continue}
+    const extra=enlace.classList.contains('extra');
+    const indicador=document.createElement('span');
+    indicador.className='material-count';
+    indicador.textContent=opciones.length+(extra?' materiales ▾':' presentaciones ▾');
+    enlace.append(indicador);
+    enlace.dataset.multiple='true';
+    enlace.setAttribute('aria-haspopup','dialog');
+    enlace.addEventListener('click',evento=>{
+      evento.preventDefault();
+      origen=enlace;
+      const fila=enlace.closest('.topic');
+      const curso=enlace.closest('.course').querySelector('h3').textContent;
+      const numero=fila.querySelector('.topic-number').textContent;
+      const titulo=fila.querySelector('.topic-title').textContent;
+      dialogo.dataset.kind=extra?'extra':'main';
+      document.getElementById('material-heading').textContent=curso+' · '+numero+' · '+titulo+(extra?' · Ejercicios extra':'');
+      lista.replaceChildren();
+      for(const opcion of opciones){
+        const a=document.createElement('a');
+        a.className='material-choice';a.href=opcion.archivo;a.textContent=opcion.titulo;
+        lista.append(a);
+      }
+      dialogo.showModal();
+    });
+  }
+})();
+</script>
 <script>
 (async function(){
+  const catalogo=await catalogoMateriales;
   const enlaces=Array.from(document.querySelectorAll('.topic a.main'));
-  async function comprobar(enlace){
+  async function comprobarArchivo(url){
     let lector;
     try{
-      const respuesta=await fetch(enlace.href,{cache:'no-cache'});
+      const respuesta=await fetch(url,{cache:'no-cache'});
       if(!respuesta.ok || !respuesta.body) return;
       lector=respuesta.body.getReader();
       const decodificador=new TextDecoder();
@@ -259,19 +343,31 @@ a{color:inherit}
       const comienzo=texto.slice(cabecera.index+cabecera[0].length,cabecera.index+cabecera[0].length+512);
       if(!fin && comienzo.length<512) return;
       if(/<meta\s+name=["']estado-presentacion["']\s+content=["']en-construccion["']\s*\/?\s*>/i.test(comienzo)){
-        enlace.title='Presentación en construcción';
+        return 'construccion';
       }else{
-        enlace.classList.add('con-presentacion');
-        enlace.title='Presentación disponible';
-        enlace.setAttribute('aria-label',enlace.textContent.trim()+' — presentación disponible');
+        return 'disponible';
       }
     }catch(error){
-      enlace.title='No se ha podido comprobar la presentación';
+      return 'desconocido';
     }finally{
       if(lector) lector.cancel().catch(()=>{});
     }
   }
-  await Promise.all(enlaces.map(comprobar));
+  await Promise.all(enlaces.map(async enlace=>{
+    const opciones=obtenerMateriales(catalogo,enlace);
+    const rutas=opciones.length?opciones.map(o=>o.archivo):[enlace.getAttribute('href')];
+    const estados=await Promise.all(rutas.map(comprobarArchivo));
+    const disponible=estados.includes('disponible');
+    if(disponible){
+      enlace.classList.add('con-presentacion');
+      enlace.title='Presentación disponible';
+      enlace.setAttribute('aria-label',enlace.textContent.trim()+' — presentación disponible');
+    }else if(estados.every(e=>e==='construccion')){
+      enlace.title='Presentación en construcción';
+    }else{
+      enlace.title='No se ha podido comprobar la presentación';
+    }
+  }));
 })();
 </script>
 </body>
