@@ -19,6 +19,22 @@
           "archivo": "ESO3/tema05_04.html"
         }
       ]
+    },
+    "tema06": {
+      "presentaciones": [
+        {
+          "titulo": "Sistemas de ecuaciones. Sustitución",
+          "archivo": "ESO3/tema06_sistemas_sustitucion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Igualación",
+          "archivo": "ESO3/tema06_sistemas_igualacion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Reducción",
+          "archivo": "ESO3/tema06_sistemas_reduccion.html"
+        }
+      ]
     }
   },
   "ESO2": {
@@ -35,6 +51,40 @@
         {
           "titulo": "Ecuaciones de segundo grado incompletas",
           "archivo": "ESO2/tema05_03.html"
+        }
+      ]
+    },
+    "tema06": {
+      "presentaciones": [
+        {
+          "titulo": "Sistemas de ecuaciones. Sustitución",
+          "archivo": "ESO2/tema06_sistemas_sustitucion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Igualación",
+          "archivo": "ESO2/tema06_sistemas_igualacion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Reducción",
+          "archivo": "ESO2/tema06_sistemas_reduccion.html"
+        }
+      ]
+    }
+  },
+  "ESO4": {
+    "tema05": {
+      "presentaciones": [
+        {
+          "titulo": "Sistemas de ecuaciones. Sustitución",
+          "archivo": "ESO4/tema05_sistemas_sustitucion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Igualación",
+          "archivo": "ESO4/tema05_sistemas_igualacion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Reducción",
+          "archivo": "ESO4/tema05_sistemas_reduccion.html"
         }
       ]
     }
