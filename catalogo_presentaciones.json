@@ -85,6 +85,14 @@
         {
           "titulo": "Sistemas de ecuaciones. Reducción",
           "archivo": "ESO4/tema05_sistemas_reduccion.html"
+        },
+        {
+          "titulo": "Sistemas de inecuaciones con una incógnita",
+          "archivo": "ESO4/tema05_sistemas_inecuaciones_una_incognita.html"
+        },
+        {
+          "titulo": "Sistemas de inecuaciones con dos incógnitas",
+          "archivo": "ESO4/tema05_sistemas_inecuaciones_dos_incognitas.html"
         }
       ]
     }
