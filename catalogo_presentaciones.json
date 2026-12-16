@@ -1,1 +1,20 @@
-{}
+{
+  "ESO3": {
+    "tema05": {
+      "presentaciones": [
+        {
+          "titulo": "Ecuaciones de primer grado",
+          "archivo": "ESO3/tema05_01.html"
+        },
+        {
+          "titulo": "Ecuaciones de segundo grado completas",
+          "archivo": "ESO3/tema05_02.html"
+        },
+        {
+          "titulo": "Ecuaciones de segundo grado incompletas",
+          "archivo": "ESO3/tema05_03.html"
+        }
+      ]
+    }
+  }
+}
