@@ -1,0 +1,276 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Razones trigonométricas · 4.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const OP='#a03982',AD='#1768bc',HI='#177d52',TA='#c65c13',INK='#173b80',GRAY='#9aaac0';
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const op=x=>'<span class="op">'+x+'</span>',ad=x=>'<span class="ad">'+x+'</span>',hi=x=>'<span class="hip">'+x+'</span>',tan=x=>'<span class="tan">'+x+'</span>';
+const box=(x,cls='')=>'<div class="box '+cls+'">'+x+'</div>';
+const formula=x=>'<div class="formula">'+x+'</div>';
+const legend=items=>'<div class="legend">'+items.map(([t,c])=>'<span class="key" style="--swatch:'+c+'">'+t+'</span>').join('')+'</div>';
+const triLegend=legend([['Cateto opuesto',OP],['Cateto contiguo',AD],['Hipotenusa',HI]]);
+const CAN=(mode,a=36.86989765,labels=['','',''],focus='all',ref='A')=>'<canvas width="720" height="490" data-mode="'+mode+'" data-angle="'+a+'" data-opp="'+labels[0]+'" data-adj="'+labels[1]+'" data-hyp="'+labels[2]+'" data-focus="'+focus+'" data-ref="'+ref+'" role="img" aria-label="Representación geométrica de las razones trigonométricas"></canvas>';
+const visual=(c,l='')=>'<div class="visual">'+c+l+'</div>';
+const pair=(c,t)=>'<div class="pair">'+c+'<div class="copy">'+t+'</div></div>';
+const g=(t,html)=>({kind:'theory',title:t,html});
+const sine=(a='α')=>op('sen '+a),cosine=(a='α')=>ad('cos '+a),tangent=(a='α')=>tan('tan '+a);
+const sform=(a='α')=>sine(a)+' = '+frac(op('cateto opuesto'),hi('hipotenusa'));
+const cform=(a='α')=>cosine(a)+' = '+frac(ad('cateto contiguo'),hi('hipotenusa'));
+const tform=(a='α')=>tangent(a)+' = '+frac(op('cateto opuesto'),ad('cateto contiguo'));
+const ANG=Math.atan2(3,4)*180/Math.PI;
+const slides=[
+{kind:'cover',title:'Razones trigonométricas',html:'<div class="coverwrap"><div><h1>Razones<br>trigonométricas</h1><p class="lead">Matemáticas · 4.º ESO</p><p class="box note">'+op('Seno')+' · '+ad('Coseno')+' · '+tan('Tangente')+'</p></div>'+visual(CAN('triangle',ANG,['3','4','5']),triLegend)+'</div>'},
+g('Los lados de un triángulo rectángulo',pair(visual(CAN('triangle',ANG,['','','']),triLegend),box('<b>Elegimos el ángulo agudo α.</b> A partir de él identificamos los lados:')+box(hi('Hipotenusa')+': lado opuesto al ángulo recto.<br>'+op('Cateto opuesto')+': lado que queda enfrente de α.<br>'+ad('Cateto contiguo')+': cateto que toca α.'))),
+g('El ángulo elegido cambia los catetos',pair(visual(CAN('compare',ANG)),box('En el mismo triángulo, al elegir el otro ángulo agudo, los catetos intercambian su nombre.')+box(hi('La hipotenusa siempre es la misma.'),'note')+box('<div class="small">Los colores identifican los lados respecto al ángulo marcado.</div>'))),
+g('Seno de un ángulo',pair(visual(CAN('triangle',ANG,['3','4','5'],'sin'),legend([['Cateto opuesto',OP],['Hipotenusa',HI]])),box(formula(sform())+'<p class="small">Comparamos la altura del triángulo con su lado más largo.</p>')+box(formula(sine()+' = '+frac(op('3'),hi('5'))+' = 0,6'),'note'))),
+g('Coseno de un ángulo',pair(visual(CAN('triangle',ANG,['3','4','5'],'cos'),legend([['Cateto contiguo',AD],['Hipotenusa',HI]])),box(formula(cform())+'<p class="small">Comparamos el cateto que toca α con el lado más largo.</p>')+box(formula(cosine()+' = '+frac(ad('4'),hi('5'))+' = 0,8'),'note'))),
+g('Tangente de un ángulo',pair(visual(CAN('triangle',ANG,['3','4','5'],'tan'),legend([['Cateto opuesto',OP],['Cateto contiguo',AD]])),box(formula(tform())+'<p class="small">Comparamos los dos catetos. La tangente indica cuánto sube por cada unidad horizontal.</p>')+box(formula(tangent()+' = '+frac(op('3'),ad('4'))+' = 0,75'),'note'))),
+g('Las tres razones trigonométricas',pair(visual(CAN('triangle',ANG,['','','']),triLegend),box('<div class="ratioList"><div class="ratioLine"><span>'+sine()+' =</span>'+frac(op('opuesto'),hi('hipotenusa'))+'</div><div class="ratioLine"><span>'+cosine()+' =</span>'+frac(ad('contiguo'),hi('hipotenusa'))+'</div><div class="ratioLine"><span>'+tangent()+' =</span>'+frac(op('opuesto'),ad('contiguo'))+'</div></div>')+box(formula(tangent()+' = '+frac(sine(),cosine()))+'<div class="small">El cociente entre seno y coseno elimina la hipotenusa.</div>','note'))),
+g('El tamaño del triángulo no cambia las razones',pair(visual(CAN('similar',ANG),triLegend),box('Los triángulos tienen el mismo ángulo α. Al duplicar sus lados, son semejantes.')+box(formula(sine()+' = '+frac(op('3'),hi('5'))+' = '+frac(op('6'),hi('10')))+'<div class="small">También se mantienen el coseno y la tangente: sus cocientes no cambian.</div>','note'))),
+{kind:'interactive',title:'Explora cómo cambian las tres razones',html:pair(visual(CAN('live',45),triLegend),box('<div class="valueangle"><label for="angle">Ángulo α</label><span id="angleValue">45°</span></div><input id="angle" class="slider" type="range" min="1" max="89" step="1" value="45"><div class="preset">'+[1,15,30,45,60,75,89].map(v=>'<button data-angle-set="'+v+'">'+v+'°</button>').join('')+'</div>','livecontrols')+box('<div class="small" style="color:#53647c">Valores redondeados a 3 decimales</div><div class="liveRead"><div class="ratioLine"><span class="op">sen α</span><span id="liveSin"></span></div><div class="ratioLine"><span class="ad">cos α</span><span id="liveCos"></span></div><div class="ratioLine"><span class="tan">tan α</span><span id="liveTan"></span></div></div>')+box('<span class="small" id="liveHint"></span>','note helptext'))},
+g('¿Qué ocurre al mover el ángulo?',pair(visual(CAN('triple'),triLegend),box(op('Seno')+': aumenta hacia 1.<br>'+ad('Coseno')+': disminuye hacia 0.<br>'+tan('Tangente')+': aumenta sin límite al acercarse α a 90°.')+box('<div class="small">En un triángulo rectángulo, α es agudo: 0° &lt; α &lt; 90°. Los tres cocientes son positivos.</div>','note'))),
+];
+const ex=(title,task,angle,labels,steps,focus='all',ref='A',mode='triangle')=>({kind:'example',title,task,angle,labels,steps,focus,ref,mode});
+slides.push(
+ex('Ejemplo 1: calcular las tres razones','Calcula las tres razones de α.',ANG,['3','4','5'],[
+['Identificamos los lados respecto a α.',op('Opuesto = 3')+' · '+ad('Contiguo = 4')+' · '+hi('Hipotenusa = 5')],
+['Dividimos el cateto opuesto entre la hipotenusa.',sine()+' = '+frac(op('3'),hi('5'))+' = 0,6'],
+['Dividimos el cateto contiguo entre la hipotenusa.',cosine()+' = '+frac(ad('4'),hi('5'))+' = 0,8'],
+['Dividimos los dos catetos.',tangent()+' = '+frac(op('3'),ad('4'))+' = 0,75']]),
+ex('Ejemplo 2: elegimos el otro ángulo','Calcula las tres razones de β.',ANG,['3','4','5'],[
+['La hipotenusa es 5. Ahora el cateto opuesto mide 4 y el contiguo 3.',op('Opuesto = 4')+' · '+ad('Contiguo = 3')],
+['Calculamos el seno.',sine('β')+' = '+frac(op('4'),hi('5'))+' = 0,8'],
+['Calculamos el coseno.',cosine('β')+' = '+frac(ad('3'),hi('5'))+' = 0,6'],
+['Calculamos la tangente.',tangent('β')+' = '+frac(op('4'),ad('3'))+' ≈ 1,3333']],'all','B'),
+ex('Ejemplo 3: falta la hipotenusa','Calcula las razones si los catetos miden 5 y 12.',Math.atan2(5,12)*180/Math.PI,['5','12','h'],[
+['Aplicamos el teorema de Pitágoras.',hi('h')+'² = 5² + 12² = 169'],
+['Calculamos la hipotenusa positiva.',hi('h')+' = √169 = 13'],
+['Calculamos seno y coseno.',sine()+' = '+frac(op('5'),hi('13'))+' &nbsp; '+cosine()+' = '+frac(ad('12'),hi('13'))],
+['Calculamos la tangente. Las tres razones son exactas.',tangent()+' = '+frac(op('5'),ad('12'))]]),
+g('Razones de 45°: triángulo isósceles',pair(visual(CAN('triangle',45,['1','1','√2']),triLegend),box('En un triángulo rectángulo isósceles, los catetos miden lo mismo. Si ambos miden 1, Pitágoras da una hipotenusa de √2.')+box('<div class="ratioList"><div class="ratioLine"><span>'+sine('45°')+' =</span><span>'+frac('1','√2')+' = '+frac('√2','2')+'</span></div><div class="ratioLine"><span>'+cosine('45°')+' =</span>'+frac('√2','2')+'</div><div class="ratioLine"><span>'+tangent('45°')+' =</span><span>1</span></div></div>','note'))),
+g('Razones de 30° y 60°',pair(visual(CAN('equilateral'),legend([['Opuesto a 30°',OP],['Contiguo a 30°',AD],['Hipotenusa',HI]])),box('Dividimos un triángulo equilátero de lado 2 por su altura. Obtenemos dos triángulos rectángulos con hipotenusa 2, base 1 y altura √(2² − 1²) = √3.')+box('<div class="ratioList"><div class="ratioLine"><span>'+sine('30°')+' =</span>'+frac('1','2')+'</div><div class="ratioLine"><span>'+cosine('30°')+' =</span>'+frac('√3','2')+'</div><div class="ratioLine"><span>'+tangent('30°')+' =</span>'+frac('√3','3')+'</div></div><div class="small">Para 60° se intercambian los catetos: sen 60° = cos 30°, cos 60° = sen 30°.</div>','note'))),
+{kind:'theory',title:'Tabla de razones de los ángulos notables',html:'<div class="equivgrid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.2vh">'+[[30,['1','√3','2']],[45,['1','1','√2']],[60,['√3','1','2']]].map(([a,l])=>'<div class="mini">'+CAN('triangle',a,l)+'<div class="formula">'+a+'°</div></div>').join('')+'</div><table class="ratTable" aria-label="Razones exactas"><thead><tr><th>Ángulo</th><th>30°</th><th>45°</th><th>60°</th></tr></thead><tbody><tr><th>'+op('Seno')+'</th><td>'+frac(1,2)+'</td><td>'+frac('√2',2)+'</td><td>'+frac('√3',2)+'</td></tr><tr><th>'+ad('Coseno')+'</th><td>'+frac('√3',2)+'</td><td>'+frac('√2',2)+'</td><td>'+frac(1,2)+'</td></tr><tr><th>'+tan('Tangente')+'</th><td>'+frac('√3',3)+'</td><td>1</td><td>√3</td></tr></tbody></table>'},
+ex('Ejemplo 4: hallar un cateto con el seno','Una escalera de 10 m forma 30° con el suelo. Halla la altura.',30,['x','', '10 m'],[
+['Conocemos la hipotenusa y buscamos el cateto opuesto.',sine('30°')+' = '+frac(op('x'),hi('10'))],
+['Sustituimos el valor de seno de 30°.',frac(1,2)+' = '+frac('x','10')],
+['Multiplicamos ambos miembros por 10.',op('x')+' = 10 · '+frac(1,2)],
+['La altura que alcanza la escalera es de 5 m.',op('x = 5 m')]],'sin'),
+ex('Ejemplo 5: hallar un cateto con el coseno','Una escalera de 8 m forma 60° con el suelo. Halla la distancia a la pared.',60,['','x','8 m'],[
+['Conocemos la hipotenusa y buscamos el cateto contiguo.',cosine('60°')+' = '+frac(ad('x'),hi('8'))],
+['Sustituimos el valor de coseno de 60°.',frac(1,2)+' = '+frac('x','8')],
+['Multiplicamos ambos miembros por 8.',ad('x')+' = 8 · '+frac(1,2)],
+['La base de la escalera está a 4 m de la pared.',ad('x = 4 m')]],'cos'),
+ex('Ejemplo 6: calcular una altura con la tangente','Desde un punto a 12 m del pie de una torre se ve su cima bajo 40°. Halla su altura.',40,['x','12 m',''],[
+['Conocemos el cateto contiguo y buscamos el opuesto.',tangent('40°')+' = '+frac(op('x'),ad('12'))],
+['Despejamos la altura.',op('x')+' = 12 · tan 40°'],
+['Calculamos con la calculadora en modo grados (DEG).','x ≈ 12 · 0,8391'],
+['La altura de la torre es aproximadamente 10,07 m.',op('x ≈ 10,07 m')]],'tan'),
+ex('Ejemplo 7: calcular el ángulo','Los catetos de un triángulo miden 6 y 8. Halla α.',ANG,['6','8',''],[
+['Conocemos ambos catetos, por eso usamos la tangente.',tangent()+' = '+frac(op('6'),ad('8'))],
+['Simplificamos la razón.','tan α = 0,75'],
+['Usamos la función inversa de la tangente en modo DEG.','α = arctan(0,75)'],
+['El ángulo mide aproximadamente 36,87°.', 'α ≈ 36,87°']],'tan'),
+);
+slides.push({kind:'circleLive',title:'En la circunferencia de radio 1',html:pair(visual(CAN('circle',45),legend([['Coordenada x = cos α',AD],['Coordenada y = sen α',OP],['Radio = 1',HI]])),box('<div class="valueangle"><label for="angle">Ángulo α</label><span id="angleValue">45°</span></div><input id="angle" class="slider" type="range" min="0" max="360" step="1" value="45"><div class="preset">'+[0,30,90,120,180,270,360].map(v=>'<button data-angle-set="'+v+'">'+v+'°</button>').join('')+'</div>','livecontrols')+box('<div class="small" style="color:#53647c">Valores redondeados a 3 decimales</div><div class="liveRead"><div class="ratioLine"><span class="op">sen α = y</span><span id="liveSin"></span></div><div class="ratioLine"><span class="ad">cos α = x</span><span id="liveCos"></span></div><div class="ratioLine"><span class="tan">tan α = '+frac('y','x')+'</span><span id="liveTan"></span></div></div>')+box('<span class="small" id="liveHint"></span>','note helptext'))});
+const row=(i,t)=>'<div class="exrow"><span class="exnum">'+i+'</span><span>'+t+'</span></div>';
+slides.push({kind:'theory',title:'Ejercicios',html:'<div class="exercisegrid">'+box('<b>Calcula las tres razones de α</b>'+row(1,'Cateto opuesto 8, contiguo 15.')+row(2,'Cateto opuesto 7, hipotenusa 25.')+row(3,'Cateto contiguo 9, hipotenusa 15.')+row(4,'Ángulo α = 60°.'))+box('<b>Resuelve los triángulos</b>'+row(5,'Hipotenusa 14 cm, α = 30°. Halla el opuesto.')+row(6,'Hipotenusa 10 cm, α = 60°. Halla el contiguo.')+row(7,'Contiguo 8 m, α = 45°. Halla el opuesto.')+row(8,'Opuesto 5, contiguo 12. Halla α.'))+'</div>'},
+{kind:'theory',title:'Soluciones de los ejercicios',html:'<div class="exercisegrid solution">'+box('<b>Razones trigonométricas</b>'+row(1,'h=√(8²+15²)=17<br>sen α='+frac(8,17)+', cos α='+frac(15,17)+', tan α='+frac(8,15))+row(2,'c=√(25²−7²)=24<br>sen α='+frac(7,25)+', cos α='+frac(24,25)+', tan α='+frac(7,24))+row(3,'o=√(15²−9²)=12<br>sen α='+frac(4,5)+', cos α='+frac(3,5)+', tan α='+frac(4,3))+row(4,'sen 60°='+frac('√3',2)+', cos 60°='+frac(1,2)+', tan 60°=√3'))+box('<b>Triángulos</b>'+row(5,'o=14·sen 30°=7 cm')+row(6,'c=10·cos 60°=5 cm')+row(7,'o=8·tan 45°=8 m')+row(8,'tan α='+frac(5,12)+'<br>α=arctan('+frac(5,12)+')≈22,62°'))+'</div>'},
+g('Resumen: elige la razón que necesitas',pair(visual(CAN('triangle',ANG,['','','']),triLegend),box(formula(sform())+formula(cform())+formula(tform()),'note')+box('<span class="small">Identifica el ángulo, localiza los lados y elige la razón que relaciona los datos conocidos con la incógnita.</span>')))
+);
+function draw(canvas){
+ const ctx=canvas.getContext('2d'),mode=canvas.dataset.mode,ang=Number(canvas.dataset.angle),a=ang*Math.PI/180;
+ const W=720,H=490;
+ ctx.clearRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
+ const line=(x,y,x2,y2,c,w=5,dash=[])=>{ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+ const arc=(x,y,r,s,e,c,w=4)=>{ctx.beginPath();ctx.arc(x,y,r,s,e);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
+ const dot=(x,y,c,r=5)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()};
+ const text=(t,x,y,c=INK,size=28,align='center',white=true)=>{
+   if(!t)return;ctx.font='bold '+size+'px Arial';ctx.textAlign=align;ctx.textBaseline='middle';
+   if(white){ctx.strokeStyle='white';ctx.lineWidth=7;ctx.strokeText(t,x,y)}
+   ctx.fillStyle=c;ctx.fillText(t,x,y);
+ };
+ const path=(points,c)=>{ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+ const right=(x,y,s)=>{line(x-s,y,x-s,y-s,INK,2);line(x-s,y-s,x,y-s,INK,2)};
+ const triangle=(x,y,L,t,labels=['','',''],focus='all',ref='A',size=30,mini=false,alphaLabel='')=>{
+   const dx=L*Math.cos(t),dy=L*Math.sin(t), X=x+dx,Y=y-dy;
+   const oc=ref==='B'?AD:OP,ac=ref==='B'?OP:AD;
+   const useO=focus==='all'||focus==='sin'||focus==='tan',useA=focus==='all'||focus==='cos'||focus==='tan',useH=focus==='all'||focus==='sin'||focus==='cos';
+   const colO=(ref==='B'?useA:useO)?oc:GRAY,colA=(ref==='B'?useO:useA)?ac:GRAY,colH=useH?HI:GRAY;
+   path([[x,y],[X,y],[X,Y]],'#edf3fd');
+   line(x,y,X,y,colA,mini?5:8);line(X,y,X,Y,colO,mini?5:8);line(x,y,X,Y,colH,mini?5:8);
+   if(Math.min(dx,dy)>16)right(X,y,Math.min(mini?14:22,dx*.23,dy*.23));
+   const ar=Math.min(mini?27:51,L*.21);
+   if(ref==='A'){
+     arc(x,y,ar,-t,0,TA,mini?3:4);
+     if(!mini&&t<.22)text(alphaLabel||'α',x-24,y-26,TA,size,'right');
+     else text(alphaLabel||'α',x+Math.cos(t/2)*(ar+21),y-Math.sin(t/2)*(ar+21),TA,mini?19:31);
+   }else{
+     const start=Math.PI/2,end=Math.PI-t;
+     arc(X,Y,ar,start,end,TA,mini?3:4);
+     text(alphaLabel||'β',X+Math.cos((start+end)/2)*(ar+19),Y+Math.sin((start+end)/2)*(ar+19),TA,mini?19:31);
+   }
+   dot(x,y,INK,mini?3:5);dot(X,Y,INK,mini?3:5);dot(X,y,INK,mini?3:5);
+   text(labels[1],x+dx/2,y+(mini?23:33),colA,size);
+   text(labels[0],X+(mini?15:23),y-dy/2,colO,size,'left');
+   text(labels[2],x+dx/2-Math.sin(t)*(mini?24:29),y-dy/2-Math.cos(t)*(mini?24:29),colH,size);
+ };
+ if(mode==='compare'){
+   triangle(44,287,244,a,['3','4','5'],'all','A',26,true);triangle(388,287,244,a,['3','4','5'],'all','B',26,true);
+   text('Respecto a α',171,60,INK,27);text('Respecto a β',515,60,INK,27);
+   text('3 = opuesto',171,356,OP,26);text('4 = contiguo',171,392,AD,26);
+   text('4 = opuesto',515,356,OP,26);text('3 = contiguo',515,392,AD,26);text('Hipotenusa = 5 en ambos',360,454,HI,28);return;
+ }
+ if(mode==='similar'){
+   triangle(55,375,180,a,['3','4','5'],'all','A',26,true);
+   triangle(320,375,360,a,['6','8','10'],'all','A',31,false);
+   text('Triángulo 1',130,92,INK,26);text('Triángulo 2',470,92,INK,26);
+   text('× 2',286,225,TA,36);return;
+ }
+ if(mode==='triple'){
+   [15,45,75].forEach((v,i)=>{triangle(45+i*235,315,180,v*Math.PI/180,['','',''],'all','A',22,true,'');text(v+'°',112+i*235,375,TA,28)});
+   text('Hipotenusa fija = 1',360,445,HI,27);return;
+ }
+ if(mode==='equilateral'){
+   const x=360,y=390,L=345,Y=y-L*Math.sqrt(3)/2;
+   path([[x-L/2,y],[x+L/2,y],[x,Y]],'#f1f5fb');path([[x,y],[x+L/2,y],[x,Y]],'#e3efff');
+   line(x-L/2,y,x,Y,GRAY,5);line(x-L/2,y,x,y,GRAY,5);
+   line(x,y,x+L/2,y,OP,8);line(x,y,x,Y,AD,8);line(x,Y,x+L/2,y,HI,8);
+   line(x,y-22,x+22,y-22,INK,2);line(x+22,y-22,x+22,y,INK,2);
+   arc(x,Y,57,Math.PI/3,Math.PI/2,TA,4);text('30°',x+30,Y+87,TA,28);
+   arc(x+L/2,y,48,Math.PI,4*Math.PI/3,TA,4);text('60°',x+L/2-78,y-50,TA,28);
+   text('1',x+L/4,y+30,OP,30);text('√3',x-28,(Y+y)/2,AD,30,'right');text('2',x+L/4+29,(Y+y)/2-12,HI,30);return;
+ }
+ if(mode==='circle'){
+   const x=359,y=245,r=170,X=x+r*Math.cos(a),Y=y-r*Math.sin(a);
+   line(110,y,610,y,'#b7c8dd',2);line(x,20,x,470,'#b7c8dd',2);
+   arc(x,y,r,0,Math.PI*2,'#b7c8dd',3);
+   text('1',x+r,y+25,INK,23);text('−1',x-r,y+25,INK,23);text('1',x-24,y-r,INK,23);text('−1',x-24,y+r,INK,23);text('x',622,y,INK,25);text('y',x,18,INK,25);
+   if(Math.abs(a)>0){ctx.beginPath();ctx.arc(x,y,44,0,-a,true);ctx.lineWidth=4;ctx.strokeStyle=TA;ctx.stroke()}
+   line(x,y,X,Y,HI,6);line(x,y,X,y,AD,8);line(X,y,X,Y,OP,8);
+   dot(X,Y,INK,6);dot(x,y,INK,5);
+   text('P',X+(Math.cos(a)>=0?22:-22),Y+(Math.sin(a)>=0?-20:20),INK,28);
+   if(Math.abs(X-x)>35)text('cos α',(x+X)/2,y+30,AD,25);
+   if(Math.abs(Y-y)>35)text('sen α',X+(X>=x?18:-18),(y+Y)/2,OP,25,X>=x?'left':'right');
+   return;
+ }
+ if(mode==='live'){
+   const L=325;let n=v=>v.toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3});
+   triangle(170,403,L,a,[n(Math.sin(a)),n(Math.cos(a)),'1'],'all','A',28);
+   return;
+ }
+ const ref=canvas.dataset.ref,focus=canvas.dataset.focus;
+ const labels=[canvas.dataset.opp,canvas.dataset.adj,canvas.dataset.hyp];
+ // Keep the triangle inside a fixed viewport while preserving its exact proportions.
+ const L=Math.min(440,300/Math.max(.001,Math.sin(a)),425/Math.max(.001,Math.cos(a)));
+ const dx=L*Math.cos(a),x=320-dx/2;
+ triangle(x,402,L,a,labels,focus,ref,33,false,ref==='B'?'β':'α');
+ if(mode==='triangle'&&!labels.some(Boolean)){
+   // Names are deliberately outside the diagram and match their colours in the legend.
+   const opp=ref==='B'?'contiguo':'opuesto',adj=ref==='B'?'opuesto':'contiguo';
+   text(adj,x+dx/2,443,ref==='B'?OP:AD,28);
+   text(opp,x+dx+20,402-L*Math.sin(a)/2,ref==='B'?AD:OP,28,'left');
+   text('hipotenusa',x+dx/2-Math.sin(a)*55,402-L*Math.sin(a)/2-Math.cos(a)*55,HI,27);
+ }
+}
+function drawAll(){stage.querySelectorAll('canvas').forEach(draw)}
+function exampleHTML(s){
+ return '<h1>'+s.title+'</h1><div class="guided-label">Procedimiento guiado</div><div class="pair examples"><div><div class="task">'+s.task+'</div><div class="gsteps">'+s.steps.map((r,i)=>'<div id="step'+i+'" class="gstep'+(i===s.steps.length-1?' final':'')+'"><p>'+r[0]+'</p><div class="mathline">'+r[1]+'</div></div>').join('')+'</div></div>'+visual(CAN(s.mode,s.angle,s.labels,s.focus,s.ref),triLegend)+'</div>';
+}
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example'){
+   for(let i=0;i<s.steps.length;i++)$('step'+i).classList.toggle('shown',i<revealed);
+   const cv=stage.querySelector('canvas'),original=s.labels, labels=original.slice();
+   if(s.title.startsWith('Ejemplo 3')&&revealed>=2)labels[2]='13';
+   if(revealed===s.steps.length){if(s.title.startsWith('Ejemplo 4'))labels[0]='5 m';if(s.title.startsWith('Ejemplo 5'))labels[1]='4 m';if(s.title.startsWith('Ejemplo 6'))labels[0]='10,07 m'}
+   if(cv){cv.dataset.opp=labels[0];cv.dataset.adj=labels[1];cv.dataset.hyp=labels[2];draw(cv)}
+ }
+}
+function updateLive(){
+ const a=Number($('angle').value),r=a*Math.PI/180,s=Math.sin(r),c=Math.cos(r),undefinedTan=Math.abs(c)<1e-10;
+ const format=n=>(Math.abs(n)<1e-10?0:n).toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3});
+ $('angleValue').textContent=a+'°';$('liveSin').innerHTML=op(format(s));$('liveCos').innerHTML=ad(format(c));$('liveTan').innerHTML=undefinedTan?tan('No definida'):tan(format(s/c));
+ $('liveHint').textContent=slides[current].kind==='circleLive'?(undefinedTan?'El coseno vale 0. No se puede dividir entre 0, por eso la tangente no está definida.':'Las coordenadas pueden ser positivas, negativas o cero, según el cuadrante.'):(a<45?'El seno es menor que el coseno. La tangente es menor que 1.':a===45?'Los catetos son iguales. Seno = coseno y tangente = 1.':'El seno es mayor que el coseno. La tangente es mayor que 1.');
+ const cv=stage.querySelector('canvas');cv.dataset.angle=a;draw(cv);
+}
+function render(){
+ const s=slides[current];revealed=0;stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):'<h1>'+s.title+'</h1>'+s.html;stage.scrollTop=0;drawAll();
+ if(s.kind==='interactive'||s.kind==='circleLive'){
+   $('angle').oninput=updateLive;stage.querySelectorAll('[data-angle-set]').forEach(x=>x.onclick=()=>{$('angle').value=x.dataset.angleSet;updateLive()});updateLive();
+ }
+ sync();
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>

@@ -1,0 +1,203 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grados y radianes · 4.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage'), D='#1768bc', R='#a03982', O='#e67e22', G='#177d52', INK='#173b80', TAU=2*Math.PI;
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const deg=x=>'<span class="grad">'+x+'°</span>', rad=x=>'<span class="rad">'+x+' rad</span>';
+const box=(x,cls='')=>'<div class="box '+cls+'">'+x+'</div>';
+const formula=(x)=>'<div class="formula">'+x+'</div>';
+const legend=(items)=>'<div class="legend">'+items.map(([t,c])=>'<span class="key" style="--swatch:'+c+'">'+t+'</span>').join('')+'</div>';
+const CAN=(mode,a=0,b='')=>'<canvas width="640" height="490" data-mode="'+mode+'" data-angle="'+a+'" data-label="'+b+'" role="img" aria-label="Representación geométrica de '+(mode==='radunit'?'un radián':mode==='zoom'?'un grado':mode==='segments'?'la circunferencia medida en radianes':'un ángulo de '+a+' grados')+'"></canvas>';
+const visual=(c,l='')=>'<div class="visual">'+c+l+'</div>';
+const pair=(c,text)=>'<div class="pair">'+c+'<div class="copy">'+text+'</div></div>';
+const commonLegend=legend([['Grados',D],['Radianes',R]]);
+function g(c,t){return {kind:'theory',title:t,html:c}}
+const slides=[
+{kind:'cover',title:'Grados y radianes',html:'<div class="coverwrap"><div><h1>Grados y<br>radianes</h1><p class="lead">Matemáticas · 4.º ESO</p><p class="box note">Dos unidades para medir el mismo ángulo.</p></div>'+visual(CAN('angle',120),'<div class="graphcaption">'+deg(120)+' = '+rad(frac('2π','3'))+'</div>'+commonLegend)+'</div>'},
+g(pair(visual(CAN('degrees',90),legend([['Giro de 90°',D],['Divisiones de 1°','#859bb8']])),box('<b>Un grado (1°)</b> es una de las 360 partes iguales en que se divide una vuelta completa.')+box(formula(deg(360)+' = una vuelta')+'<p class="small">Cada cuadrante contiene 90 grados.</p>','note')),'Los grados: 360 partes de una vuelta'),
+g(pair(visual(CAN('zoom',1),legend([['Sector de 1°',D]])),box('En la circunferencia de la izquierda, dos radios consecutivos forman 1°.')+box('El recuadro amplía 16 veces la zona del arco para distinguirlo.<br>'+formula('1° = '+frac('1','360')+' de vuelta'),'note')),'¿Qué tamaño tiene un grado?'),
+g(pair(visual(CAN('radunit',180/Math.PI),legend([['Radio r',D],['Arco de longitud r',R]])),box('<b>Un radián</b> es el ángulo central cuyo arco tiene la misma longitud que el radio.')+box(formula(rad(1)+' ⇔ s = r')+'<p class="small">El arco morado mide exactamente lo mismo que el radio azul. En general, la medida en radianes es '+frac('s','r')+'.</p>','note')),'El radián: comparamos un arco con el radio'),
+g(pair(visual(CAN('segments'),legend([['Cada arco entero = 1 rad',R],['Resto ≈ 0,283 rad',O]])),box('La longitud de una circunferencia es <b>2πr</b>. Si usamos el radio r como unidad de longitud, caben 2π radios en la vuelta.')+box(formula(deg(360)+' = '+rad('2π'))+'<div class="small">2π ≈ 6,283 radianes.</div>','note')),'¿Cuántos radianes tiene una vuelta?'),
+g(pair(visual(CAN('angle',180,'180° = π rad'),commonLegend),box('La media vuelta mide la mitad en ambas unidades.')+box(formula(deg(180)+' = '+rad('π')),'note')+box('<div class="small">Por tanto, 1 rad ≈ 57,30° y 1° ≈ 0,01745 rad. Los dos valores aproximados representan unidades distintas.</div>')),'La equivalencia fundamental'),
+{kind:'theory',title:'Ángulos habituales',html:'<div class="equivgrid">'+[[0,'0'],[30,'π/6'],[45,'π/4'],[60,'π/3'],[90,'π/2'],[180,'π'],[270,'3π/2'],[360,'2π']].map(([a,b])=>'<div class="mini">'+CAN('mini',a)+'<div class="formula">'+deg(a)+' = '+rad(b.includes('/')?frac(...b.split('/')):b)+'</div></div>').join('')+'</div>'},
+{kind:'interactive',title:'Explora el mismo ángulo en las dos unidades',html:pair(visual(CAN('live',60),commonLegend),box('<label for="angle">Amplitud del ángulo</label><input id="angle" class="slider" type="range" min="0" max="360" step="1" value="60"><div class="preset">'+[0,30,45,57,60,90,120,180,270,360].map(x=>'<button data-angle-set="'+x+'">'+x+'°</button>').join('')+'</div>')+box('<div id="liveDegrees" class="formula grad"></div><div id="liveRadians" class="formula rad"></div><div id="liveDecimal" class="small" style="text-align:center"></div>','note'))},
+{kind:'theory',title:'De grados a radianes',html:pair(visual(CAN('angle',180,'180° = π rad'),commonLegend),box('Partimos de la equivalencia <b>180° = π rad</b>. Dividimos ambos miembros entre 180.')+box(formula('1° = '+rad(frac('π','180')))+'<p class="small">Multiplicamos la amplitud en grados por el factor de conversión.</p>')+box(formula('Radianes = grados · '+frac('π','180')),'note'))},
+];
+const simplify=(x,y)=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);let g=gcd(x,y);return [x/g,y/g,g]};
+const piText=(n,d)=> n===0?'0':(d===1?(n===1?'π':n+'π'):frac(n===1?'π':n+'π',d));
+function exDeg(a){
+ const [n,d,k]=simplify(a,180);return {kind:'example',title:'Ejemplo: '+a+'° a radianes',angle:a,input:deg(a),output:rad(piText(n,d)),steps:[
+ ['Elegimos el factor que elimina los grados.',deg(a)+' · '+frac('π rad','180°')],
+ ['Cancelamos la unidad grado y multiplicamos los numeradores.',a+'<span class="cancel">°</span> · '+frac('π rad','180<span class="cancel">°</span>')+' = '+rad(frac(a+'π','180'))],
+ ['Simplificamos la fracción'+(k>1?' dividiendo numerador y denominador entre '+k:'')+'.',rad(frac(a+'π','180'))+' = '+rad(piText(n,d))],
+ ['Resultado exacto. El arco representa el mismo ángulo.',deg(a)+' = '+rad(piText(n,d))]]};
+}
+slides.push(exDeg(60),exDeg(135),exDeg(225),exDeg(20));
+slides.push(g(pair(visual(CAN('angle',180,'180° = π rad'),commonLegend),box('Partimos de <b>π rad = 180°</b>. Dividimos los dos miembros entre π.')+box(formula('1 rad = '+deg(frac('180','π')))+'<p class="small">Multiplicamos la medida en radianes por el factor inverso.</p>')+box(formula('Grados = radianes · '+frac('180','π')),'note')),'De radianes a grados'));
+function exRad(n,d){
+ const a=180*n/d;return {kind:'example',title:'Ejemplo: radianes a grados ('+(n===1?'':n)+'π'+(d===1?'':' entre '+d)+')',angle:a,input:rad(piText(n,d)),output:deg(a),steps:[
+ ['Elegimos el factor de conversión con radianes en el denominador.',rad(piText(n,d))+' · '+frac('180°','π rad')],
+ ['Multiplicamos numeradores y denominadores. Cancelamos π y la unidad rad.',frac((n===1?'':n)+'<span class="cancel">π rad</span> · 180°',d+' · <span class="cancel">π rad</span>')+' = '+deg(frac(n+' · 180',d))],
+ ['Hacemos la multiplicación y la división.',deg(frac(n*180,d))+' = '+deg(a)],
+ ['Resultado exacto. La apertura del ángulo se conserva.',rad(piText(n,d))+' = '+deg(a)]]};
+}
+slides.push(exRad(1,6),exRad(3,4),exRad(7,6));
+slides.push({kind:'example',title:'Ejemplo: 2 radianes a grados',angle:360/Math.PI,input:rad(2),output:deg('114,59'),steps:[
+ ['Multiplicamos por el factor de conversión.',rad(2)+' · '+frac('180°','π rad')],
+ ['Cancelamos la unidad radianes. No podemos cancelar π.', '2 <span class="cancel">rad</span> · '+frac('180°','π <span class="cancel">rad</span>')+' = '+deg(frac('360','π'))],
+ ['Usamos la calculadora para obtener una aproximación.',deg(frac('360','π'))+' ≈ '+deg('114,59')],
+ ['Resultado. Conservamos la forma exacta o indicamos que redondeamos.',rad(2)+' = '+deg(frac('360','π'))+' ≈ '+deg('114,59')]]});
+const tasksA=[30,120,150,300,75], tasksB=[[1,3],[5,6],[3,2],[7,4],[1,1]];
+const row=(i,t)=>'<div class="exrow"><span class="exnum">'+i+'</span><span>'+t+'</span></div>';
+slides.push({kind:'theory',title:'Practica las conversiones',html:'<div class="exercisegrid">'+box('<b>De grados a radianes</b>'+tasksA.map((a,i)=>row(i+1,deg(a))).join(''))+box('<b>De radianes a grados</b>'+tasksB.map(([n,d],i)=>row(i+6,rad(piText(n,d)))).join(''))+'</div>'+box('<span class="small">Expresa el resultado exacto y simplifica las fracciones.</span>','note')});
+slides.push({kind:'theory',title:'Soluciones de los ejercicios',html:'<div class="exercisegrid solution">'+box('<b>De grados a radianes</b>'+tasksA.map((a,i)=>{let [n,d]=simplify(a,180);return row(i+1,deg(a)+' · '+frac('π','180')+' = '+rad(piText(n,d)))}).join(''))+box('<b>De radianes a grados</b>'+tasksB.map(([n,d],i)=>row(i+6,rad(piText(n,d))+' · '+frac('180','π')+' = '+deg(180*n/d))).join(''))+'</div>'});
+slides.push(g(pair(visual(CAN('angle',180,'180° = π rad'),commonLegend),box(formula(deg(180)+' = '+rad('π')),'note')+box('<b>Grados a radianes</b>'+formula('· '+frac('π','180')))+box('<b>Radianes a grados</b>'+formula('· '+frac('180','π')))),'Resumen: dos factores inversos'));
+function draw(canvas){
+ const ctx=canvas.getContext('2d');const mode=canvas.dataset.mode, angle=Number(canvas.dataset.angle), a=angle*Math.PI/180;
+ const w=640,h=490;
+ ctx.clearRect(0,0,w,h);ctx.lineCap='round';ctx.lineJoin='round';
+ const line=(x,y,X,Y,color,width=4)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
+ const arc=(x,y,r,start,end,color,width=4)=>{ctx.beginPath();ctx.arc(x,y,r,-start,-end,true);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
+ const circle=(x,y,r,color='#d2ddeb',width=3)=>{ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
+ const dot=(x,y,color,r=5)=>{ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill()};
+ const txt=(t,x,y,color=INK,size=25,align='center',weight=750)=>{ctx.font=(weight>=600?'bold':'normal')+' '+size+'px Arial';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(t,x,y)};
+ const point=(x,y,r,t)=>[x+r*Math.cos(t),y-r*Math.sin(t)];
+ const radius=(x,y,r,t,color,width=4)=>line(x,y,...point(x,y,r,t),color,width);
+ const sector=(x,y,r,t,color)=>{if(t<=0)return;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,0,-t,true);ctx.closePath();ctx.fillStyle=color;ctx.fill()};
+ const base=(x,y,r)=>{circle(x,y,r);line(x-r-10,y,x+r+10,y,'#b7c8dd',2);line(x,y-r-10,x,y+r+10,'#b7c8dd',2)};
+ const tick=(x,y,r,t,l,c,ww=1)=>line(...point(x,y,r-l,t),...point(x,y,r,t),c,ww);
+ const turn=(x,y,r,t,dual=true)=>{
+   base(x,y,r);sector(x,y,r,t,'#cfe4fa');radius(x,y,r,0,INK,4);radius(x,y,r,t,INK,4);
+   if(t>0){arc(x,y,r,0,t,dual?R:D,7);arc(x,y,r*.54,0,t,D,5);}
+   dot(x,y,INK,5);dot(...point(x,y,r,t),INK,6);
+ };
+ if(mode==='mini'){turn(320,245,190,a,true);return}
+ if(mode==='degrees'){
+   const x=320,y=245,r=182;sector(x,y,r,Math.PI/2,'#d7eaff');circle(x,y,r);
+   for(let i=0;i<360;i++)tick(x,y,r,i*Math.PI/180,i%30===0?18:i%10===0?12:5,i%30===0?D:'#8297b2',i%30===0?2.2:1);
+   for(let i=0;i<4;i++)radius(x,y,r,i*Math.PI/2,'#9bacc3',2);
+   radius(x,y,r,0,D,5);radius(x,y,r,Math.PI/2,D,5);arc(x,y,r,0,Math.PI/2,D,7);dot(x,y,INK,5);
+   txt('90°',x+77,y-78,D,39);txt('90°',x,y-r-25,INK,23);txt('180°',x-r-38,y,INK,23);txt('270°',x,y+r+25,INK,23);txt('0° y 360°',x+r+58,y,INK,19);return;
+ }
+ if(mode==='zoom'){
+   const x=166,y=235,r=123;circle(x,y,r);radius(x,y,r,0,D,3);radius(x,y,r,Math.PI/180,D,3);arc(x,y,r,0,Math.PI/180,R,5);dot(x,y,INK,5);
+   ctx.strokeStyle=O;ctx.lineWidth=2;ctx.strokeRect(x+r-8,y-10,16,19);line(x+r+8,y-10,365,105,O,2);line(x+r+8,y+9,365,355,O,2);
+   ctx.fillStyle='#fff9e8';ctx.fillRect(365,105,245,250);ctx.strokeStyle=O;ctx.strokeRect(365,105,245,250);
+   // Exact 16× local enlargement, centred close to the rightmost point of the circle.
+   const scale=16, ox=480-r*scale, oy=235;
+   ctx.save();ctx.beginPath();ctx.rect(366,106,243,248);ctx.clip();
+   circle(ox,oy,r*scale,'#c2ccdb',4);line(ox,oy,480,oy,D,4);line(ox,oy,...point(ox,oy,r*scale,Math.PI/180),D,4);arc(ox,oy,r*scale,0,Math.PI/180,R,6);ctx.restore();
+   txt('Ampliación ×16',487,84,O,23);txt('1°',542,218,D,26);txt('360 partes iguales',166,402,INK,22);return;
+ }
+ if(mode==='radunit'){
+   const x=260,y=200,r=145,t=1;sector(x,y,r,t,'#f1dceb');circle(x,y,r);
+   radius(x,y,r,0,D,6);radius(x,y,r,t,D,6);arc(x,y,r,0,t,R,10);arc(x,y,56,0,t,O,4);dot(x,y,INK,5);
+   txt('r',x+70,y+22,D,30);txt('1 rad',x+95,y-47,O,26);txt('s = r',x+161,y-102,R,28);
+   txt('Misma longitud al estirar el arco',320,372,INK,23);
+   line(118,421,118+r,421,D,8);line(380,421,380+r,421,R,8);txt('radio r',190,453,D,24);txt('arco r',453,453,R,24);txt('=',320,421,INK,36);return;
+ }
+ if(mode==='segments'){
+   let x=320,y=243,r=168;circle(x,y,r);for(let i=0;i<6;i++){
+     sector(x,y,r,0,'transparent');radius(x,y,r,i,'#9baec8',2);
+     arc(x,y,r-.5,i+.018,i+1-.018,i%2? '#be6cb1':R,14);
+     let p=point(x,y,r*.74,i+.5);txt('1',...p,R,25);
+   }
+   radius(x,y,r,6,'#9baec8',2);arc(x,y,r-.5,6+.018,TAU-.018,O,14);dot(x,y,INK,6);
+   txt('6 rad + 0,283… rad = 2π rad',320,452,R,28);let p=point(x,y,r+31,6.14);txt('resto',...p,O,20);return;
+ }
+ turn(320,240,175,a,true);
+ if(angle!==0&&angle!==360){
+   let p=point(320,240,100,a/2);if(angle>12&&angle<345){txt('α',...p,INK,29)}
+ }
+ let label=canvas.dataset.label||'';
+ if(mode==='live') label=angle+'°';
+ if(label)txt(label,320,456,INK,27);
+}
+function drawAll(){stage.querySelectorAll('canvas').forEach(draw)}
+function exampleHTML(s){
+ return '<h1>'+s.title+'</h1><div class="guided-label">Procedimiento guiado</div><div class="pair"><div><div class="task">Convertimos '+s.input+'</div><div class="gsteps">'+s.steps.map((r,i)=>'<div id="step'+i+'" class="gstep'+(i===s.steps.length-1?' final':'')+'"><p>'+r[0]+'</p><div class="mathline">'+r[1]+'</div></div>').join('')+'</div></div>'+visual(CAN('angle',s.angle),'<div class="graphcaption">'+s.input+'<span id="resultGraphic"></span></div>'+commonLegend)+'</div>';
+}
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example'){
+   for(let i=0;i<s.steps.length;i++)$('step'+i).classList.toggle('shown',i<revealed);
+   $('resultGraphic').innerHTML=revealed===s.steps.length?(s.title.includes('2 radianes')?' ≈ '+deg('114,59'):' = '+s.output):'';
+ }
+}
+function updateLive(){
+ const a=Number($('angle').value),[n,d]=simplify(a,180);
+ $('liveDegrees').innerHTML=deg(a);$('liveRadians').innerHTML=rad(piText(n,d));
+ $('liveDecimal').textContent='≈ '+(a*Math.PI/180).toLocaleString('es-ES',{maximumFractionDigits:4})+' rad';
+ let c=stage.querySelector('canvas');c.dataset.angle=a;draw(c);
+}
+function render(){
+ const s=slides[current];revealed=0;stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):'<h1>'+s.title+'</h1>'+s.html;stage.scrollTop=0;drawAll();
+ if(s.kind==='interactive'){
+   $('angle').oninput=updateLive;stage.querySelectorAll('[data-angle-set]').forEach(x=>x.onclick=()=>{$('angle').value=x.dataset.angleSet;updateLive()});updateLive();
+ }
+ sync();
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>

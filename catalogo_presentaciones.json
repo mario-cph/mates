@@ -95,6 +95,18 @@
           "archivo": "ESO4/tema05_sistemas_inecuaciones_dos_incognitas.html"
         }
       ]
+    },
+    "tema06": {
+      "presentaciones": [
+        {
+          "titulo": "Grados y radianes",
+          "archivo": "ESO4/tema06_grados_y_radianes.html"
+        },
+        {
+          "titulo": "Seno, coseno y tangente",
+          "archivo": "ESO4/tema06_seno_coseno_tangente.html"
+        }
+      ]
     }
   }
 }
