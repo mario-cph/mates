@@ -1,0 +1,266 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resolución de triángulos rectángulos · 4.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+
+:root{--h:#a03982;--x:#1768bc;--other:#177d52}
+.h{color:var(--h);font-weight:850}.x{color:var(--x);font-weight:850}.other{color:var(--other);font-weight:850}
+.cards .visual canvas,.anglegrid .visual canvas{max-height:30vh}.cards .visual,.anglegrid .visual{padding:.35vh .35vw}.cards .visual .legend,.anglegrid .visual .legend{font-size:clamp(14px,1.1vw,20px);gap:.5vw}.problem .task{font-size:clamp(20px,1.9vw,33px);line-height:1.25;margin:0 0 1.15vh;color:#172033;font-weight:650}
+.problem{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.8vw}
+.problem .gstep{padding:.75vh .9vw}.problem .gstep p{font-size:clamp(16px,1.28vw,23px);line-height:1.22;margin:0 0 .3vh}.problem .gstep .mathline{font-size:clamp(21px,1.95vw,36px);line-height:1.22}
+.problem .visual{position:sticky;top:0}.problem .visual canvas{max-height:calc(100dvh - 275px)}
+.system{display:inline-grid;grid-template-columns: auto 1fr;align-items:center;text-align:left;gap:8px;vertical-align:middle}.system .brace{font-family:Georgia,serif;font-size:2.8em;line-height:.7;font-weight:400}.system .lines{display:grid;gap:.22em}
+.diagramnote{font-size:clamp(16px,1.4vw,25px);color:#45516a;margin:.5vh 0}
+#stage .coverwrap h1{font-size:clamp(42px,5.3vw,82px)!important}
+.practice .box{font-size:clamp(19px,1.66vw,29px);line-height:1.3}.practice .exrow{margin:.65vh 0;align-items:start}.practice .exrow>div{flex:1}
+@media(max-height:760px) and (min-width:851px){.problem .gstep{padding:.5vh .8vw}.problem .gstep p{font-size:clamp(15px,1.2vw,20px)}.problem .gstep .mathline{font-size:clamp(19px,1.8vw,30px)}.problem .task{font-size:clamp(18px,1.7vw,28px)}}
+@media(max-width:850px){.problem{grid-template-columns:1fr}.problem .visual{position:static}.problem .visual canvas{max-height:330px}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const H='#a03982',X='#1768bc',Z='#177d52',O='#b65b10',INK='#173b80';
+const F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const h=v=>'<span class="h">'+v+'</span>',x=v=>'<span class="x">'+v+'</span>',z=v=>'<span class="other">'+v+'</span>';
+const tg=a=>'tg '+a+'°',sen=a=>'sen '+a+'°',cos=a=>'cos '+a+'°';
+const sys=(a,b)=>'<span class="system"><span class="brace">{</span><span class="lines"><span>'+a+'</span><span>'+b+'</span></span></span>';
+const box=(v,c='')=>'<div class="box '+c+'">'+v+'</div>';
+const formula=v=>'<div class="formula compact">'+v+'</div>';
+const legend=(items)=>'<div class="legend">'+items.map(([l,c])=>'<span class="key" style="--swatch:'+c+'">'+l+'</span>').join('')+'</div>';
+const visual=(d,caption='')=>'<div class="visual"><canvas width="820" height="510" role="img" aria-label="Esquema geométrico del problema" data-d=\''+JSON.stringify(d)+'\'></canvas>'+legend([['Altura / cateto opuesto',H],['Distancia horizontal',X],['Hipotenusa / visual',Z]])+(caption?'<div class="diagramnote">'+caption+'</div>':'')+'</div>';
+const pair=(d,c,cap='')=>'<div class="pair">'+visual(d,cap)+'<div class="copy">'+c+'</div></div>';
+const g=(title,html)=>({kind:'theory',title,html});
+const ex=(title,task,d,steps)=>({kind:'example',title,task,d,steps});
+const tri=(a,v,b,c,opts={})=>({mode:'tri',a,v,b,c,...opts});
+const same=(a,b,d,eye=0,generic=false)=>({mode:'same',a,b,d,eye,generic});
+const opp=(a,b,d,generic=false)=>({mode:'opp',a,b,d,generic});
+const slides=[
+{kind:'cover',title:'Resolución de triángulos rectángulos',html:'<div class="coverwrap"><div><h1>Resolución de triángulos rectángulos</h1><p class="lead">Matemáticas · 4.º ESO B</p>'+box('Problemas de alturas y distancias. Sistemas de tangentes.','note')+'</div>'+visual(same(30,50,20))+'</div>'},
+g('¿Qué significa resolver un triángulo rectángulo?',pair(tri(36.87,'a','b','c'),box('Conocer las longitudes de sus tres lados y las medidas de sus tres ángulos.')+box('El ángulo recto mide <b>90°</b> y los dos ángulos agudos son complementarios.')+box(formula('α + β = 90°')+formula('c² = a² + b²'),'identitybox'),'Los catetos se identifican respecto al ángulo α.')),
+g('Elegimos la razón trigonométrica adecuada',pair(tri(36.87,'a','b','c'),box(formula('sen α = '+F(h('a'),z('c')))+formula('cos α = '+F(x('b'),z('c')))+formula('tg α = '+F(h('a'),x('b'))))+box('Si conocemos dos lados y buscamos un ángulo, utilizamos sen⁻¹, cos⁻¹ o tg⁻¹ en la calculadora. Comprueba que está en modo <b>DEG</b> (grados).','note'))),
+ex('Ejemplo 1 · Conocemos un lado y un ángulo','Un triángulo rectángulo tiene una hipotenusa de 12 cm y un ángulo agudo de 35°. Calcula los catetos y el otro ángulo.',tri(35,'a','b','12 cm'),[
+['Situamos los datos y hallamos el ángulo que falta.','β = 90° − 35° = 55°'],
+['Usamos el seno para hallar el cateto opuesto.',sen(35)+' = '+F(h('a'),'12')],
+['Despejamos y calculamos.',h('a')+' = 12 · '+sen(35)+' ≈ 6,88 cm'],
+['Usamos el coseno para hallar el cateto contiguo.',cos(35)+' = '+F(x('b'),'12')],
+['Despejamos y reunimos los resultados.',x('b')+' = 12 · '+cos(35)+' ≈ 9,83 cm<br><span class="small">a ≈ 6,88 cm · β = 55°</span>']
+]),
+ex('Ejemplo 2 · Conocemos dos lados','Una escalera de 5 m alcanza una altura de 3 m en una pared vertical. Calcula la distancia del pie de la escalera a la pared y el ángulo que forma con el suelo.',tri(36.87,'3 m','x','5 m',{object:'wall'}),[
+['Aplicamos Pitágoras para calcular la distancia horizontal.','5² = 3² + '+x('x²')],
+['Despejamos la longitud positiva.',x('x')+' = √(25 − 9) = 4 m'],
+['Conocemos el cateto opuesto y la hipotenusa.','sen α = '+F('3','5')+' = 0,6'],
+['Utilizamos la función inversa del seno.','α = sen⁻¹(0,6) ≈ 36,87°'],
+['La distancia y el ángulo son:',x('x = 4 m')+' · α ≈ 36,87°']
+]),
+g('Ángulos de elevación y de depresión', '<div class="cards">'+box('<b>Elevación</b>'+visual(tri(30,'h','40 m','',{object:'tower'}))+'Se mide desde la horizontal, mirando hacia arriba.')+box('<b>Depresión</b>'+visual({mode:'depression',a:35,v:'h',b:'x'})+'Se mide desde la horizontal superior, mirando hacia abajo. Coincide con el ángulo de elevación desde abajo.')+'</div>'),
+ex('Ejemplo 3 · Altura con una tangente','Desde un punto del suelo situado a 40 m de una torre se observa su cima con un ángulo de elevación de 30°. Calcula la altura.',tri(30,'h','40 m','',{object:'tower'}),[
+['Dibujamos el triángulo y llamamos h a la altura.','Cateto opuesto: '+h('h')+' · Contiguo: '+x('40 m')],
+['Elegimos la tangente: relaciona los dos catetos.',tg(30)+' = '+F(h('h'),'40')],
+['Despejamos multiplicando por 40.',h('h')+' = 40 · '+tg(30)],
+['Calculamos en grados y redondeamos al final.',h('h')+' ≈ 23,09 m']
+]),
+ex('Ejemplo 4 · Distancia con un ángulo de depresión','Desde lo alto de un acantilado vertical de 24 m se observa una barca con un ángulo de depresión de 35°. Calcula la distancia horizontal entre la barca y el pie del acantilado.',{mode:'depression',a:35,v:'24 m',b:'x'},[
+['La horizontal superior y la inferior son paralelas. El ángulo de elevación desde la barca también mide 35°.','α = 35°'],
+['Relacionamos la altura conocida con la distancia buscada.',tg(35)+' = '+F('24',x('x'))],
+['Multiplicamos por x y dividimos por la tangente.',x('x')+' = '+F('24',tg(35))],
+['Calculamos en grados y redondeamos.',x('x')+' ≈ 34,28 m']
+]),
+g('Cuando una sola tangente no basta',pair(same(30,50,20),box('A veces sabemos la distancia <b>entre dos puntos de observación</b>, pero no su distancia al objeto ni la altura.')+box('Se forman <b>dos triángulos rectángulos</b> que comparten la misma altura '+h('h')+'. Escribimos una tangente para cada triángulo.')+box('Dos ecuaciones, dos incógnitas: necesitamos resolver un <b>sistema</b>.','note'))),
+g('Sistema de tangentes · Puntos en el mismo lado',pair(same(30,50,20,0,true),box('El punto cercano B está a '+x('x')+' de la base. El punto lejano A está a '+x('x + d')+'.')+box(formula(sys('tg α = '+F(h('h'),x('x + d')),'tg β = '+F(h('h'),x('x')))))+box('Despejamos la altura en ambas ecuaciones e igualamos. El ángulo del punto cercano es mayor.','note'),'A: punto lejano · B: punto cercano · C: base')),
+ex('Ejemplo 5 · Dos observaciones desde el mismo lado','Desde A se ve la cima de una torre bajo 30°. Avanzamos 20 m en línea recta hacia la torre hasta B y el ángulo pasa a ser 50°. Calcula la altura y la distancia de B a la base.',same(30,50,20),[
+['Definimos las incógnitas: h es la altura, x la distancia desde B. Desde A hay x + 20 metros.',x('BC = x')+' · AC = '+x('x + 20')],
+['Escribimos una tangente por cada triángulo.',sys(tg(30)+' = '+F(h('h'),x('x + 20')),tg(50)+' = '+F(h('h'),x('x')))],
+['Despejamos h en las dos ecuaciones.',sys(h('h')+' = (x + 20) · '+tg(30),h('h')+' = x · '+tg(50))],
+['Igualamos, desarrollamos y agrupamos las x.','(x + 20) · '+tg(30)+' = x · '+tg(50)+'<br>x · (tg 50° − tg 30°) = 20 · tg 30°'],
+['Aislamos x. Mantenemos las tangentes sin redondearlas.',x('x')+' = '+F('20 · tg 30°','tg 50° − tg 30°')+' ≈ 18,79 m'],
+['Sustituimos en la segunda ecuación para hallar la altura.',h('h')+' = x · '+tg(50)+' ≈ 22,40 m<br><span class="small">B está a 18,79 m de la base.</span>']
+]),
+g('Sistema de tangentes · Puntos a ambos lados',pair(opp(35,55,40,true),box('Ahora la base C queda <b>entre A y B</b>. Si la distancia total es d, los dos tramos miden '+x('x')+' y '+x('d − x')+'.')+box(formula(sys('tg α = '+F(h('h'),x('x')),'tg β = '+F(h('h'),x('d − x')))))+box('La altura sigue siendo común. Esta vez las distancias <b>suman d</b>.','note'),'A y B: puntos de observación · C: base')),
+ex('Ejemplo 6 · Observadores a ambos lados','Dos puntos A y B están separados 40 m. Entre ellos hay una torre. Desde A se ve la cima bajo 35° y desde B bajo 55°. Calcula la altura y las distancias a su base.',opp(35,55,40),[
+['Llamamos x a la distancia AC. La distancia CB es 40 − x.',x('AC = x')+' · '+x('CB = 40 − x')],
+['Escribimos las tangentes de ambos ángulos.',sys(tg(35)+' = '+F(h('h'),x('x')),tg(55)+' = '+F(h('h'),x('40 − x')))],
+['Despejamos la altura en las dos ecuaciones.',sys(h('h')+' = x · '+tg(35),h('h')+' = (40 − x) · '+tg(55))],
+['Igualamos, distribuimos y agrupamos.','x · tg 35° = (40 − x) · tg 55°<br>x · (tg 35° + tg 55°) = 40 · tg 55°'],
+['Despejamos x y hallamos la otra distancia.',x('x')+' = '+F('40 · tg 55°','tg 35° + tg 55°')+' ≈ 26,84 m<br>40 − x ≈ 13,16 m'],
+['Sustituimos el valor sin redondear para calcular la altura.',h('h')+' = x · tg 35° ≈ 18,79 m<br><span class="small">AC ≈ 26,84 m · CB ≈ 13,16 m</span>']
+]),
+g('Si observamos desde la altura de los ojos',pair(same(28,42,15,1.6),box('Los ángulos se miden desde la horizontal que pasa por los ojos, no desde el suelo.')+box('Las tangentes calculan la altura '+h('h')+' <b>por encima de los ojos</b>.')+box(formula('Altura total = '+h('h')+' + 1,60 m'),'identitybox'),'Supongamos que ambos puntos están al mismo nivel.')),
+ex('Ejemplo 7 · Altura de un edificio desde los ojos','Una persona, con los ojos a 1,60 m del suelo, observa la parte superior de un edificio bajo 28°. Se acerca 15 m en línea recta y mide 42°. Calcula la altura total del edificio.',same(28,42,15,1.6),[
+['Llamamos h a la altura sobre los ojos y x a la distancia desde B.',x('BC = x')+' · AC = '+x('x + 15')],
+['Planteamos las dos tangentes.',sys(tg(28)+' = '+F(h('h'),x('x + 15')),tg(42)+' = '+F(h('h'),x('x')))],
+['Despejamos h e igualamos.', '(x + 15) · tg 28° = x · tg 42°'],
+['Desarrollamos y despejamos la distancia.',x('x')+' = '+F('15 · tg 28°','tg 42° − tg 28°')+' ≈ 21,63 m'],
+['Hallamos la altura por encima de los ojos.',h('h')+' = x · tg 42° ≈ 19,48 m'],
+['Añadimos la altura de los ojos al resultado.','Altura total = '+h('h')+' + 1,60 ≈ <span class="h">21,08 m</span>']
+]),
+g('Resumen · ¿Sumamos o restamos?', '<div class="anglegrid">'+box('<b>Mismo lado</b>'+visual(same(30,50,20,0,true))+formula('AC = x + d')+formula('x = '+F('d · tg α','tg β − tg α')))+box('<b>Lados opuestos</b>'+visual(opp(35,55,40,true))+formula('CB = d − x')+formula('x = '+F('d · tg β','tg α + tg β')))+'</div>'+box('<span class="small">En ambos casos, comprueba el dibujo, plantea las dos tangentes y calcula la altura sustituyendo x. No memorices las fórmulas sin entender qué representa x.</span>','note')),
+g('Ejercicios de práctica · 15 minutos','<div class="exercisegrid practice">'+box('<div class="exrow"><span class="exnum">1</span><div>Un triángulo rectángulo tiene hipotenusa de 10 cm y ángulo agudo de 40°. Calcula los catetos y el otro ángulo.</div></div><div class="exrow"><span class="exnum">2</span><div>Una escalera de 13 m llega a 12 m de altura. Calcula la distancia de su pie a la pared y el ángulo con el suelo.</div></div><div class="exrow"><span class="exnum">3</span><div>Desde 25 m de la base de una torre se observa su cima bajo 38°. Calcula su altura.</div></div>')+box('<div class="exrow"><span class="exnum">4</span><div>Desde A se ve una torre bajo 25°. Al acercarnos 30 m hasta B, se ve bajo 40°. Calcula la altura y la distancia de B a la base.</div></div><div class="exrow"><span class="exnum">5</span><div>Dos observadores situados a ambos lados de una torre están separados 18 m. Miden 32° y 48°. Calcula la altura y las distancias a la base.</div></div><div class="exrow"><span class="exnum">6</span><div>Repite el ejercicio 4 suponiendo que los ángulos se midieron con los ojos a 1,70 m del suelo. Calcula la altura total.</div></div>')+'</div>'),
+g('Soluciones de los ejercicios','<div class="exercisegrid practice">'+box('<div class="exrow"><span class="exnum">1</span><div>β = 50°<br>a = 10 · sen 40° ≈ <b>6,43 cm</b><br>b = 10 · cos 40° ≈ <b>7,66 cm</b></div></div><div class="exrow"><span class="exnum">2</span><div>x = √(13² − 12²) = <b>5 m</b><br>α = sen⁻¹('+F(12,13)+') ≈ <b>67,38°</b></div></div><div class="exrow"><span class="exnum">3</span><div>h = 25 · tg 38° ≈ <b>19,53 m</b></div></div>')+box('<div class="exrow"><span class="exnum">4</span><div>(x + 30) · tg 25° = x · tg 40°<br>x = '+F('30 · tg 25°','tg 40° − tg 25°')+' ≈ <b>37,53 m</b><br>h = x · tg 40° ≈ <b>31,49 m</b></div></div><div class="exrow"><span class="exnum">5</span><div>x · tg 32° = (18 − x) · tg 48°<br>x = '+F('18 · tg 48°','tg 32° + tg 48°')+' ≈ <b>11,52 m</b><br>18 − x ≈ <b>6,48 m</b><br>h = x · tg 32° ≈ <b>7,20 m</b></div></div><div class="exrow"><span class="exnum">6</span><div>Altura total = 31,49 + 1,70 ≈ <b>33,19 m</b></div></div>')+'</div>')
+];
+const rad=a=>a*Math.PI/180, tan=a=>Math.tan(rad(a));
+function draw(cv){
+ const d=JSON.parse(cv.dataset.d),c=cv.getContext('2d'); c.clearRect(0,0,820,510);
+ const line=(a,b,u,v,col,w=5,dash=[])=>{c.beginPath();c.setLineDash(dash);c.moveTo(a,b);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke();c.setLineDash([])};
+ const fill=(pts,col)=>{c.beginPath();pts.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.closePath();c.fillStyle=col;c.fill()};
+ const txt=(s,a,b,col=INK,size=28,align='center')=>{if(!s)return;c.font='bold '+size+'px Arial';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(s,a,b)};
+ const dot=(a,b)=>{c.beginPath();c.arc(a,b,5,0,Math.PI*2);c.fillStyle=INK;c.fill()};
+ const arc=(a,b,r,p,q,col=O)=>{c.beginPath();c.arc(a,b,r,p,q);c.strokeStyle=col;c.lineWidth=4;c.stroke()};
+ const marker=(a,b,dir=-1)=>{line(a+dir*23,b,a+dir*23,b-23,INK,2);line(a+dir*23,b-23,a,b-23,INK,2)};
+ const dim=(a,b,y,s)=>{line(a,y,b,y,X,2);line(a,y-8,a,y+8,X,2);line(b,y-8,b,y+8,X,2);txt(s,(a+b)/2,y+22,X,27)};
+ if(d.mode==='tri'){
+   let a=rad(d.a),base=Math.min(520,305/Math.tan(a)),l=410-base/2,r=l+base,y=400,top=y-base*Math.tan(a);
+   fill([[l,y],[r,y],[r,top]],'#e5efff');
+   if(d.object==='tower'||d.object==='wall'){fill([[r,y],[r+33,y],[r+33,top],[r,top]],'#ced9e7');line(r+33,top,r+33,y,'#8e9eb3',3)}
+   line(l,y,r,y,X,7);line(r,y,r,top,H,7);line(l,y,r,top,Z,7);marker(r,y);
+   arc(l,y,54,-a,0);txt(d.object==='wall'?'α':d.object?d.a+'°':d.a===36.87&&d.v==='a'?'α':d.a+'°',l+78,y-23,O,26);
+   if(!d.object){arc(r,top,37,Math.PI/2,Math.PI/2+Math.PI/2-a);txt('β',r-31,top+67,O,25)}
+   txt(d.b,(l+r)/2,y+35,X,31);txt(d.v,r+45,(top+y)/2,H,31,'left');
+   txt(d.c,(l+r)/2-18,(top+y)/2-35,Z,31);
+   dot(l,y);dot(r,top);return;
+ }
+ if(d.mode==='depression'){
+   const l=140,r=650,y=400,top=y-(r-l)*tan(d.a);
+   fill([[l,top],[l,y],[r,y]],'#e5efff');line(l,top,l,y,H,7);line(l,y,r,y,X,7);line(l,top,r,y,Z,7);
+   line(l,top,r,top,'#8a9ab2',3,[10,8]);arc(l,top,75,0,rad(d.a));arc(r,y,65,Math.PI,Math.PI+rad(d.a));
+   txt(d.a+'°',l+105,top+28,O);txt(d.a+'°',r-95,y-28,O);txt(d.v||'h',l-15,(top+y)/2,H,26,'right');txt(d.b||'x',(l+r)/2,y+30,X);marker(l,y,1);return;
+ }
+ const ta=tan(d.a),tb=tan(d.b);
+ const xx=d.mode==='same'?d.d*ta/(tb-ta):d.d*tb/(ta+tb);
+ const height=d.mode==='same'?xx*tb:xx*ta;
+ const y=d.eye?315:385,ground=d.eye?356:y;
+ if(d.mode==='same'){
+   const scale=Math.min(540/(xx+d.d),280/height);
+   const A=80,B=A+d.d*scale,C=B+xx*scale,T=y-height*scale;
+   fill([[A,y],[C,y],[C,T]],'#e7f0ff');fill([[B,y],[C,y],[C,T]],'#e4f5ea');
+   fill([[C,T],[C+27,T],[C+27,ground],[C,ground]],'#d5deeb');
+   line(A,y,C,y,X,6);line(C,y,C,T,H,7);line(A,y,C,T,Z,5);line(B,y,C,T,O,6);marker(C,y);
+   arc(A,y,62,-rad(d.a),0,Z);arc(B,y,53,-rad(d.b),0,O);
+   txt(d.generic?'α':d.a+'°',A+87,y-20,Z,25);txt(d.generic?'β':d.b+'°',B+75,y-29,O,25);
+   txt('h',C+37,(T+y)/2,H,34,'left');txt('T',C,T-22,INK,25);
+   txt('A',A,y+17,INK,24);txt('B',B,y+17,INK,24);txt('C',C,y+17,INK,24);
+   const dy=d.eye?65:41;dim(A,B,y+dy,d.generic?'d':d.d+' m');dim(B,C,y+dy,'x');dim(A,C,y+dy+46,d.generic?'x + d':'x + '+d.d+' m');
+   if(d.eye){line(30,ground,780,ground,'#8797ad',3,[8,7]);line(C,y,C,ground,H,5);txt('1,60 m',C+38,ground-11,H,22,'left');line(A,y,A,ground,'#8293ad',3,[6,5]);line(B,y,B,ground,'#8293ad',3,[6,5])}
+   dot(A,y);dot(B,y);dot(C,T);
+ }else{
+   const scale=Math.min(620/d.d,278/height),A=100,B=A+scale*d.d,C=A+scale*xx,T=y-scale*height;
+   fill([[A,y],[C,y],[C,T]],'#e7f0ff');fill([[C,y],[B,y],[C,T]],'#e4f5ea');fill([[C-10,T],[C+10,T],[C+10,y],[C-10,y]],'#d5deeb');
+   line(A,y,B,y,X,6);line(C,y,C,T,H,7);line(A,y,C,T,Z,6);line(B,y,C,T,O,6);marker(C,y);
+   arc(A,y,60,-rad(d.a),0,Z);arc(B,y,57,Math.PI,Math.PI+rad(d.b),O);
+   txt(d.generic?'α':d.a+'°',A+83,y-25,Z,25);txt(d.generic?'β':d.b+'°',B-78,y-29,O,25);
+   txt('h',C+20,(T+y)/2,H,33,'left');txt('T',C,T-24,INK,25);
+   txt('A',A,y+18,INK,24);txt('C',C,y+18,INK,24);txt('B',B,y+18,INK,24);
+   dim(A,C,y+44,'x');dim(C,B,y+44,(d.generic?'d':d.d)+' − x');dim(A,B,y+90,d.generic?'d':d.d+' m');
+   dot(A,y);dot(B,y);dot(C,T);
+ }
+}
+function drawAll(){stage.querySelectorAll('canvas').forEach(draw)}
+function exampleHTML(s){return '<h1>'+s.title+'</h1><div class="guided-label">Procedimiento guiado</div><div class="problem pair">'+visual(s.d,'Esquema de los datos y las incógnitas')+'<div><div class="task">'+s.task+'</div><div class="gsteps">'+s.steps.map((r,i)=>'<div id="step'+i+'" class="gstep'+(i===s.steps.length-1?' final':'')+'"><p>'+r[0]+'</p><div class="mathline">'+r[1]+'</div></div>').join('')+'</div></div></div>'}
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example')for(let i=0;i<s.steps.length;i++)$('step'+i).classList.toggle('shown',i<revealed);
+}
+function render(){
+ const s=slides[current];revealed=0;stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):'<h1>'+s.title+'</h1>'+s.html;stage.scrollTop=0;drawAll();sync();
+}
+
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>
