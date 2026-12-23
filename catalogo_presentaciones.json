@@ -105,6 +105,10 @@
         {
           "titulo": "Seno, coseno y tangente",
           "archivo": "ESO4/tema06_seno_coseno_tangente.html"
+        },
+        {
+          "titulo": "Signos y reducción de ángulos",
+          "archivo": "ESO4/tema06_signos_y_reduccion_angulos.html"
         }
       ]
     }
