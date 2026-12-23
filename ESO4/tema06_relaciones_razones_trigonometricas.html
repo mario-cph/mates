@@ -1,0 +1,274 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relaciones entre las razones trigonométricas · 4.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const S='#a03982',C='#1768bc',T='#b65b10',G='#177d52',INK='#173b80',TAU=2*Math.PI;
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const sin=x=>'<span class="sin">'+x+'</span>',cos=x=>'<span class="cos">'+x+'</span>',tg=x=>'<span class="tang">'+x+'</span>';
+const se=sin('sen α'),co=cos('cos α'),ta=tg('tg α'),s2=sin('sen² α'),c2=cos('cos² α'),t2=tg('tg² α');
+const f1=ta+' = '+frac(se,co),f2=s2+' + '+c2+' = 1',f3=t2+' + 1 = '+frac('1',c2);
+const box=(x,cls='')=>'<div class="box '+cls+'">'+x+'</div>';
+const formula=x=>'<div class="formula compact">'+x+'</div>';
+const math=(...xs)=>'<div class="mathcol">'+xs.map(formula).join('')+'</div>';
+const legend=items=>'<div class="legend">'+items.map(([t,c])=>'<span class="key" style="--swatch:'+c+'">'+t+'</span>').join('')+'</div>';
+const CAN=(mode,a=36.86989765)=>'<canvas width="760" height="530" data-mode="'+mode+'" data-angle="'+a+'" role="img" aria-label="Representación geométrica de las relaciones trigonométricas"></canvas>';
+const visual=(c,l='')=>'<div class="visual">'+c+l+'</div>';
+const pair=(c,t)=>'<div class="pair">'+c+'<div class="copy">'+t+'</div></div>';
+const diag=(mode,a=36.86989765,extra='')=>visual(CAN(mode,a),legend(mode==='triangle'?[['Cateto opuesto',S],['Cateto contiguo',C],['Hipotenusa',G]]:mode==='unit'?[['Seno',S],['Coseno',C],['Radio = 1',G]]:[['Seno',S],['Coseno',C],['Tangente',T]])+extra);
+const g=(title,html)=>({kind:'theory',title,html});
+const ang=(s,c)=>Math.atan2(s,c)*180/Math.PI;
+const card=(title,f,desc)=>'<div class="idcard"><h2>'+title+'</h2>'+formula(f)+'<div class="small">'+desc+'</div></div>';
+const slides=[
+{kind:'cover',title:'Relaciones entre las razones trigonométricas',html:'<div class="coverwrap"><div><h1>Relaciones entre las<br>razones trigonométricas</h1><p class="lead">Matemáticas · 4.º ESO B</p><p class="box note">Tres identidades para calcular seno, coseno y tangente.</p></div>'+diag('tangent',36.86989765)+'</div>'},
+g('Las tres relaciones fundamentales','<div class="idgrid">'+card('Cociente',f1,'Relaciona las tres razones.')+card('Identidad fundamental',f2,'Relaciona el seno y el coseno.')+card('Identidad de la tangente',f3,'Relaciona tangente y coseno.')+'</div>'+box('Para un ángulo agudo α, las tres razones son positivas y el coseno no es cero.','note')+box('<div class="small">sen² α significa (sen α)². Es lo mismo para cos² α y tg² α. Usamos tg α, que también se escribe tan α.</div>')),
+g('1. Tangente: seno dividido entre coseno',pair(diag('triangle',ang(3,4)),box('<b>Recordamos las definiciones.</b> En un triángulo rectángulo de catetos a, b e hipotenusa h:', 'proof')+box(math(se+' = '+frac(sin('a'),'h'),co+' = '+frac(cos('b'),'h'),ta+' = '+frac(sin('a'),cos('b'))))+box('<span class="small">a es el cateto opuesto y b el contiguo al ángulo α.</span>','note'))),
+g('Demostración de la primera relación',pair(diag('triangle',ang(3,4)),box('Dividimos el seno entre el coseno.')+box(math(frac(se,co)+' = '+frac(frac('a','h'),frac('b','h')),frac('a','h')+' · '+frac('h','b')+' = '+frac('a','b')+' = '+ta))+box(formula(f1),'identitybox'))),
+];
+const ex=(title,task,a,steps,vals,mode='unit')=>({kind:'example',title,task,a,steps,vals,mode});
+const val=(s,c,t)=>[s,c,t];
+const F=frac;
+slides.push(
+ex('Ejemplo 1: calcula la tangente','Si sen α = '+F(3,5)+' y cos α = '+F(4,5)+', calcula tg α.',ang(3,4),[
+['Usamos la relación entre las tres razones.',f1],
+['Sustituimos los valores conocidos.',ta+' = '+F(F(3,5),F(4,5))],
+['Dividimos fracciones: multiplicamos por la inversa.',ta+' = '+F(3,5)+' · '+F(5,4)],
+['Simplificamos.',ta+' = '+F(3,4)]
+],{initial:val(F(3,5),F(4,5),'?'),final:val(F(3,5),F(4,5),F(3,4))}),
+ex('Ejemplo 2: calcula el seno','Si cos α = '+F(12,13)+' y tg α = '+F(5,12)+', calcula sen α.',ang(5,12),[
+['Partimos de la primera relación.',f1],
+['Despejamos el seno.',se+' = '+ta+' · '+co],
+['Sustituimos.',se+' = '+F(5,12)+' · '+F(12,13)],
+['Multiplicamos y simplificamos.',se+' = '+F(5,13)]
+],{initial:val('?',F(12,13),F(5,12)),final:val(F(5,13),F(12,13),F(5,12))}),
+g('2. Identidad fundamental: el teorema de Pitágoras',pair(diag('unit',ang(3,4)),box('En la circunferencia de radio 1, el punto P tiene coordenadas (cos α, sen α). Formamos un triángulo rectángulo.')+box(math('Hipotenusa² = cateto² + cateto²','1² = '+c2+' + '+s2))+box(formula(f2),'identitybox'))),
+g('Cómo despejar el seno o el coseno',pair(diag('unit',ang(3,4)),box(math(f2,c2+' = 1 − '+s2,co+' = √(1 − sen² α)'))+box(math(s2+' = 1 − '+c2,se+' = √(1 − cos² α)'))+box('<div class="small">Como α es agudo, tomamos la raíz positiva. Para otros cuadrantes habría que estudiar el signo.</div>','note'))),
+ex('Ejemplo 3: calcula el coseno','Si sen α = '+F(5,13)+', calcula cos α.',ang(5,12),[
+['Usamos la identidad fundamental.',f2],
+['Sustituimos y despejamos el cuadrado.',c2+' = 1 − '+F('25','169')],
+['Escribimos 1 con el mismo denominador y restamos.',c2+' = '+F('169 − 25','169')+' = '+F(144,169)],
+['Tomamos la raíz positiva porque α es agudo.',co+' = '+F('√144','√169')+' = '+F(12,13)]
+],{initial:val(F(5,13),'?','—'),final:val(F(5,13),F(12,13),'—')}),
+ex('Ejemplo 4: calcula el seno','Si cos α = '+F(8,17)+', calcula sen α.',ang(15,8),[
+['Despejamos el cuadrado del seno.',s2+' = 1 − '+c2],
+['Sustituimos y elevamos al cuadrado.',s2+' = 1 − '+F(64,289)],
+['Restamos las fracciones.',s2+' = '+F('289 − 64',289)+' = '+F(225,289)],
+['Tomamos la raíz positiva.',se+' = '+F('√225','√289')+' = '+F(15,17)]
+],{initial:val('?',F(8,17),'—'),final:val(F(15,17),F(8,17),'—')}),
+g('3. Identidad de la tangente',pair(diag('tangent',ang(3,4)),box('<b>Partimos de la identidad fundamental.</b> Dividimos todos sus términos entre cos² α, que no es cero para un ángulo agudo.')+box(math(frac(s2,c2)+' + '+frac(c2,c2)+' = '+frac('1',c2),t2+' + 1 = '+frac('1',c2)),'identitybox')+box('<div class="small">En el dibujo, el triángulo grande tiene catetos 1 y tg α. Su hipotenusa mide 1 dividido entre cos α.</div>','note'))),
+g('Cómo despejar el coseno o la tangente',pair(diag('tangent',ang(3,4)),box(math(f3,c2+' = '+F(1,t2+' + 1'),co+' = '+F(1,'√(tg² α + 1)')))+box(math(t2+' = '+F(1,c2)+' − 1',ta+' = √('+F(1,c2)+' − 1)'))+box('<div class="small">Los resultados son positivos para un ángulo agudo.</div>','note'))),
+ex('Ejemplo 5: calcula el coseno con la tangente','Si tg α = '+F(3,4)+', calcula cos α.',ang(3,4),[
+['Usamos la tercera identidad.',f3],
+['Sustituimos la tangente al cuadrado.',F(9,16)+' + 1 = '+F(1,c2)],
+['Sumamos y despejamos el cuadrado del coseno.',F(25,16)+' = '+F(1,c2)+'　⇒　'+c2+' = '+F(16,25)],
+['Tomamos la raíz positiva.',co+' = '+F(4,5)]
+],{initial:val('—','?',F(3,4)),final:val('—',F(4,5),F(3,4))},'tangent'),
+ex('Ejemplo 6: calcula la tangente con el coseno','Si cos α = '+F(5,13)+', calcula tg α.',ang(12,5),[
+['Despejamos el cuadrado de la tangente.',t2+' = '+F(1,c2)+' − 1'],
+['Sustituimos el coseno al cuadrado.',t2+' = '+F(169,25)+' − 1'],
+['Restamos.',t2+' = '+F('169 − 25',25)+' = '+F(144,25)],
+['Tomamos la raíz positiva.',ta+' = '+F(12,5)]
+],{initial:val('—',F(5,13),'?'),final:val('—',F(5,13),F(12,5))},'tangent'),
+ex('Ejemplo 7: calcula las dos razones restantes','Si tg α = 2, calcula cos α y sen α.',ang(2,1),[
+['Usamos la tercera relación.',t2+' + 1 = '+F(1,c2)],
+['Sustituimos y despejamos.', '4 + 1 = '+F(1,c2)+'　⇒　'+c2+' = '+F(1,5)],
+['Obtenemos el coseno y racionalizamos.',co+' = '+F(1,'√5')+' = '+F('√5',5)],
+['Usamos la primera relación para hallar el seno.',se+' = 2 · '+F('√5',5)+' = '+F('2√5',5)]
+],{initial:val('?','?','2'),final:val(F('2√5',5),F('√5',5),'2')},'tangent'),
+ex('Ejemplo 8: calcula las dos razones restantes','Si sen α = '+F(7,25)+', calcula cos α y tg α.',ang(7,24),[
+['Primero utilizamos la identidad fundamental.',c2+' = 1 − '+F(49,625)],
+['Restamos.',c2+' = '+F(576,625)],
+['Obtenemos el coseno positivo.',co+' = '+F(24,25)],
+['Calculamos la tangente mediante el cociente.',ta+' = '+F(F(7,25),F(24,25))+' = '+F(7,24)]
+],{initial:val(F(7,25),'?','?'),final:val(F(7,25),F(24,25),F(7,24))})
+);
+slides.push({kind:'interactive',title:'Comprueba las identidades moviendo el ángulo',html:pair(diag('tangent',45),box('<div class="valueangle"><label for="angle">Ángulo agudo α</label><span id="angleValue">45°</span></div><input id="angle" class="slider" type="range" min="10" max="80" step="1" value="45"><div class="preset">'+[15,30,45,60,75].map(x=>'<button data-angle-set="'+x+'">'+x+'°</button>').join('')+'</div>','livecontrols')+box('<div id="liveValues" class="results"></div><div class="mathcol"><div id="live1" class="formula compact"></div><div id="live2" class="formula compact"></div><div id="live3" class="formula compact"></div></div>')+box('<div class="small">Las cifras están redondeadas. Las identidades se cumplen exactamente.</div>','note'))});
+slides.push(g('¿Qué relación conviene utilizar?','<div class="idgrid">'+card('Conozco sen y cos',f1,'Calcula tg. También permite despejar cualquiera de las tres si conoces las otras dos.')+card('Conozco sen o cos',f2,'Calcula la otra razón mediante una raíz cuadrada.')+card('Conozco tg o cos',f3,'Calcula la otra. Después puedes hallar el seno con la primera relación.')+'</div>'+box('Para un ángulo agudo, toda raíz cuadrada que representa una razón se toma con signo positivo.','note')));
+const row=(i,t)=>'<div class="exrow"><span class="exnum">'+i+'</span><span>'+t+'</span></div>';
+slides.push({kind:'theory',title:'Ejercicios (10–15 minutos)',html:'<div class="exercisegrid">'+box('<b>Utiliza las relaciones:</b>'+row(1,'sen α = '+F(8,17)+', cos α = '+F(15,17)+'. Calcula tg α.')+row(2,'cos α = '+F(24,25)+', tg α = '+F(7,24)+'. Calcula sen α.')+row(3,'sen α = '+F(9,41)+'. Calcula cos α.'))+box('<b>Calcula las razones que faltan:</b>'+row(4,'cos α = '+F(3,5)+'. Calcula sen α y tg α.')+row(5,'tg α = '+F(5,12)+'. Calcula cos α y sen α.')+row(6,'tg α = 3. Calcula cos α y sen α.'))+'</div>'+box('<span class="small">En todos los ejercicios α es un ángulo agudo. Da resultados exactos y simplifica las fracciones.</span>','note')});
+slides.push({kind:'theory',title:'Soluciones de los ejercicios',html:'<div class="exercisegrid solution exsol">'+box(row(1,ta+' = '+F(F(8,17),F(15,17))+' = '+F(8,15))+row(2,se+' = '+F(24,25)+' · '+F(7,24)+' = '+F(7,25))+row(3,c2+' = 1 − '+F(81,1681)+' = '+F(1600,1681)+'<br>'+co+' = '+F(40,41)))+box(row(4,s2+' = '+F(16,25)+'<br>'+se+' = '+F(4,5)+'　'+ta+' = '+F(4,3))+row(5,c2+' = '+F(144,169)+'<br>'+co+' = '+F(12,13)+'　'+se+' = '+F(5,13))+row(6,c2+' = '+F(1,10)+'<br>'+co+' = '+F('√10',10)+'　'+se+' = '+F('3√10',10)))+'</div>'});
+function draw(canvas){
+ const ctx=canvas.getContext('2d'),mode=canvas.dataset.mode,a=Number(canvas.dataset.angle)*Math.PI/180;
+ ctx.clearRect(0,0,760,530);ctx.lineCap='round';ctx.lineJoin='round';
+ const line=(x,y,X,Y,c,w=5,d=[])=>{ctx.beginPath();ctx.setLineDash(d);ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+ const arc=(x,y,r,s,e,c,w=3)=>{ctx.beginPath();ctx.arc(x,y,r,s,e);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
+ const dot=(x,y,c,r=5)=>{ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=c;ctx.fill()};
+ const txt=(t,x,y,c=INK,size=28,align='center')=>{ctx.font='bold '+size+'px Arial';ctx.textAlign=align;ctx.textBaseline='middle';ctx.strokeStyle='white';ctx.lineWidth=7;ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)};
+ const fill=(pts,c)=>{ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+ const right=(x,y,s)=>{if(s<8)return;line(x-s,y,x-s,y-s,INK,2);line(x-s,y-s,x,y-s,INK,2)};
+ if(mode==='unit'){
+   const x=356,y=270,r=205,X=x+r*Math.cos(a),Y=y-r*Math.sin(a);
+   line(86,y,686,y,'#b7c8dd',2);line(x,30,x,508,'#b7c8dd',2);
+   arc(x,y,r,0,TAU,'#b7c8dd',3);
+   fill([[x,y],[X,y],[X,Y]],'#eaf2fe');
+   line(x,y,X,y,C,8);line(X,y,X,Y,S,8);line(x,y,X,Y,G,7);
+   line(x,Y,X,Y,S,2,[7,7]);
+   right(X,y,Math.min(21,(X-x)*.25,(y-Y)*.25));dot(x,y,INK,5);dot(X,Y,G,7);
+   arc(x,y,52,-a,0,T,4);
+   txt('α',x+Math.cos(a/2)*75,y-Math.sin(a/2)*75,T,28);
+   txt('P',X+18,Y-20,G,27,'left');txt('1',(x+X)/2-Math.sin(a)*27,(y+Y)/2-Math.cos(a)*27,G,30);
+   txt('cos α',(x+X)/2,y+33,C,28);
+   txt('sen α',X+20,(Y+y)/2,S,28,'left');
+   txt('X',700,y,INK,24);txt('Y',x+20,22,INK,24);return;
+ }
+ if(mode==='tangent'){
+   const x=175,y=417,t=Math.tan(a),base=Math.min(355,310/Math.max(.15,t)),X=x+base,Y=y-base*t;
+   const px=x+base*Math.cos(a),py=y-base*Math.sin(a);
+   fill([[x,y],[X,y],[X,Y]],'#fff4dc');
+   fill([[x,y],[px,y],[px,py]],'#e3efff');
+   arc(x,y,base,-Math.PI/2,0,'#a8b7cd',3);
+   line(x,y,X,y,C,6);line(X,y,X,Y,T,8);
+   line(x,y,X,Y,G,6);line(px,y,px,py,S,7);
+   line(x,y,px,y,C,9);right(X,y,Math.min(20,base*.22,base*t*.22));right(px,y,Math.min(12,(px-x)*.23,(y-py)*.23));
+   dot(x,y,INK,5);dot(px,py,G,7);dot(X,Y,G,7);
+   arc(x,y,Math.min(40,base*.36),-a,0,T,4);
+   txt('α',x+Math.cos(a/2)*(Math.min(40,base*.36)+24),y-Math.sin(a/2)*(Math.min(40,base*.36)+24),T,26);
+   txt('1',(x+X)/2,y+35,C,32);
+   txt('tg α',X+27,(Y+y)/2,T,32,'left');
+   // Vertical fraction on the hypotenuse label, kept away from the segment.
+   const hx=(x+X)/2-Math.sin(a)*45-25,hy=(Y+y)/2-Math.cos(a)*38;
+   txt('1',hx,hy-19,G,26);line(hx-42,hy,hx+42,hy,G,2.5);txt('cos α',hx,hy+20,G,25);
+   if(base>145){txt('P',px+12,py-17,G,24,'left')}
+   txt('Triángulo con cateto contiguo 1',380,490,INK,24);
+   return;
+ }
+ // Triangle with generic side labels and opposite/adjacent colours.
+ const L=Math.min(470,320/Math.sin(a),420/Math.cos(a)),dx=L*Math.cos(a),dy=L*Math.sin(a),x=350-dx/2,y=427,X=x+dx,Y=y-dy;
+ fill([[x,y],[X,y],[X,Y]],'#eaf2fe');
+ line(x,y,X,y,C,8);line(X,y,X,Y,S,8);line(x,y,X,Y,G,8);
+ right(X,y,23);dot(x,y,INK);arc(x,y,53,-a,0,T,4);
+ txt('α',x+Math.cos(a/2)*77,y-Math.sin(a/2)*77,T,30);
+ txt('b',(x+X)/2,y+33,C,35);txt('a',X+28,(y+Y)/2,S,35);txt('h',(x+X)/2-Math.sin(a)*38,(y+Y)/2-Math.cos(a)*38,G,35);
+}
+function drawAll(){stage.querySelectorAll('canvas').forEach(draw)}
+function resultHTML(v){return ['<b class="sin">sen α</b>','<b class="cos">cos α</b>','<b class="tang">tg α</b>'].map((l,i)=>'<div class="resultCell">'+l+v[i]+'</div>').join('')}
+function exampleHTML(s){
+ return '<h1>'+s.title+'</h1><div class="guided-label">Procedimiento guiado</div><div class="pair examples"><div><div class="task">'+s.task+'</div><div class="gsteps">'+s.steps.map((r,i)=>'<div id="step'+i+'" class="gstep'+(i===s.steps.length-1?' final':'')+'"><p>'+r[0]+'</p><div class="mathline">'+r[1]+'</div></div>').join('')+'</div></div>'+diag(s.mode,s.a,'<div id="exValues" class="results">'+resultHTML(s.vals.initial)+'</div>')+'</div>';
+}
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example'){
+   for(let i=0;i<s.steps.length;i++)$('step'+i).classList.toggle('shown',i<revealed);
+   $('exValues').innerHTML=resultHTML(revealed===s.steps.length?s.vals.final:s.vals.initial);
+ }
+}
+const fmt=x=>x.toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3});
+function updateLive(){
+ const a=Number($('angle').value),r=a*Math.PI/180,s=Math.sin(r),c=Math.cos(r),t=Math.tan(r);
+ $('angleValue').textContent=a+'°';$('liveValues').innerHTML=resultHTML([fmt(s),fmt(c),fmt(t)]);
+ $('live1').innerHTML=frac(se,co)+' ≈ '+tg(fmt(t));
+ $('live2').innerHTML=sin(fmt(s*s))+' + '+cos(fmt(c*c))+' ≈ 1';
+ $('live3').innerHTML=t2+' + 1 = '+frac('1',c2)+' ≈ '+fmt(1/(c*c));
+ const cv=stage.querySelector('canvas');cv.dataset.angle=a;draw(cv);
+}
+function render(){
+ const s=slides[current];revealed=0;stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):'<h1>'+s.title+'</h1>'+s.html;stage.scrollTop=0;drawAll();
+ if(s.kind==='interactive'){
+   $('angle').oninput=updateLive;stage.querySelectorAll('[data-angle-set]').forEach(x=>x.onclick=()=>{$('angle').value=x.dataset.angleSet;updateLive()});updateLive();
+ }
+ sync();
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>

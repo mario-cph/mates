@@ -109,6 +109,10 @@
         {
           "titulo": "Signos y reducción de ángulos",
           "archivo": "ESO4/tema06_signos_y_reduccion_angulos.html"
+        },
+        {
+          "titulo": "Relaciones entre seno, coseno y tangente",
+          "archivo": "ESO4/tema06_relaciones_razones_trigonometricas.html"
         }
       ]
     }
