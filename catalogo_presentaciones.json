@@ -117,6 +117,10 @@
         {
           "titulo": "Resolución de triángulos rectángulos. Sistemas de tangentes",
           "archivo": "ESO4/tema06_triangulos_rectangulos_sistemas_tangentes.html"
+        },
+        {
+          "titulo": "Arcoseno (sin⁻¹), arcocoseno (cos⁻¹) y arcotangente (tan⁻¹)",
+          "archivo": "ESO4/tema06_arcoseno_arcocoseno_arcotangente.html"
         }
       ]
     }

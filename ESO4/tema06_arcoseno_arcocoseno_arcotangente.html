@@ -1,0 +1,276 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcoseno, arcocoseno y arcotangente · 4.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+
+:root{--h:#a03982;--x:#1768bc;--other:#177d52}
+.h{color:var(--h);font-weight:850}.x{color:var(--x);font-weight:850}.other{color:var(--other);font-weight:850}
+.cards .visual canvas,.anglegrid .visual canvas{max-height:30vh}.cards .visual,.anglegrid .visual{padding:.35vh .35vw}.cards .visual .legend,.anglegrid .visual .legend{font-size:clamp(14px,1.1vw,20px);gap:.5vw}.problem .task{font-size:clamp(20px,1.9vw,33px);line-height:1.25;margin:0 0 1.15vh;color:#172033;font-weight:650}
+.problem{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.8vw}
+.problem .gstep{padding:.75vh .9vw}.problem .gstep p{font-size:clamp(16px,1.28vw,23px);line-height:1.22;margin:0 0 .3vh}.problem .gstep .mathline{font-size:clamp(21px,1.95vw,36px);line-height:1.22}
+.problem .visual{position:sticky;top:0}.problem .visual canvas{max-height:calc(100dvh - 275px)}
+.system{display:inline-grid;grid-template-columns: auto 1fr;align-items:center;text-align:left;gap:8px;vertical-align:middle}.system .brace{font-family:Georgia,serif;font-size:2.8em;line-height:.7;font-weight:400}.system .lines{display:grid;gap:.22em}
+.diagramnote{font-size:clamp(16px,1.4vw,25px);color:#45516a;margin:.5vh 0}
+#stage .coverwrap h1{font-size:clamp(42px,5.3vw,82px)!important}
+.practice .box{font-size:clamp(19px,1.66vw,29px);line-height:1.3}.practice .exrow{margin:.65vh 0;align-items:start}.practice .exrow>div{flex:1}
+@media(max-height:760px) and (min-width:851px){.problem .gstep{padding:.5vh .8vw}.problem .gstep p{font-size:clamp(15px,1.2vw,20px)}.problem .gstep .mathline{font-size:clamp(19px,1.8vw,30px)}.problem .task{font-size:clamp(18px,1.7vw,28px)}}
+@media(max-width:850px){.problem{grid-template-columns:1fr}.problem .visual{position:static}.problem .visual canvas{max-height:330px}}
+
+.invGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}.invCard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.3vh 1vw;text-align:center}.invCard h2{font-size:clamp(23px,2.4vw,39px);margin:0 0 1vh}.invCard .formula{font-size:clamp(21px,2.1vw,36px)}.invCard .small{margin:.8vh 0}
+.invCard canvas{width:100%;height:auto;max-height:28vh}.invvisual{padding:.5vh .7vw}.invvisual canvas{max-height:calc(100dvh - 250px)}.invvisual .diagramnote{font-weight:750}.problem .visual{position:static}.problem .gstep .mathline{font-size:clamp(21px,2.15vw,36px)}.problem .gstep p{font-size:clamp(17px,1.4vw,24px)}
+.modes{display:flex;gap:8px;flex-wrap:wrap}.modes button{flex:1;background:#e2edff;color:#173b80;font-size:clamp(16px,1.6vw,27px);padding:10px 6px}.modes button.active{background:#173b80;color:white}.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readout .box{font-size:clamp(20px,2vw,34px);text-align:center;padding:1vh 1vw}.readout b{display:block;font-size:.73em}.livecanvas canvas{max-height:calc(100dvh - 310px);min-height:180px}.keys{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.calcKey{display:inline-block;background:#293b56;color:white;border:2px solid #15243b;border-radius:9px;padding:.3em .65em;box-shadow:0 3px #acb7c8;font-size:.85em;font-weight:800}.calcKey.shift{background:#d49b13;color:#172033}.graphsmall{font-size:clamp(15px,1.35vw,23px)}
+@media(max-width:850px){.invGrid{grid-template-columns:1fr}.invCard canvas{max-height:220px}.livecanvas canvas{max-height:260px}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const S='#a03982',C='#1768bc',T='#b65b10',G='#177d52',INK='#173b80';
+const F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const sn=x=>'<span class="sin">'+x+'</span>',cs=x=>'<span class="cos">'+x+'</span>',tg=x=>'<span class="tang">'+x+'</span>';
+const fn={sin:'arcsen',cos:'arccos',tan:'arctg'}, direct={sin:'sen',cos:'cos',tan:'tg'}, colors={sin:S,cos:C,tan:T};
+const names={sin:'Arcoseno',cos:'Arcocoseno',tan:'Arcotangente'};
+const bounds={sin:'−90° ≤ α ≤ 90°',cos:'0° ≤ α ≤ 180°',tan:'−90° < α < 90°'};
+const box=(v,c='')=>'<div class="box '+c+'">'+v+'</div>';
+const formula=v=>'<div class="formula compact">'+v+'</div>';
+const cv=d=>'<canvas width="820" height="510" role="img" aria-label="Representación geométrica o gráfica de la función inversa" data-d=\''+JSON.stringify(d)+'\'></canvas>';
+const visual=(d,caption='')=>'<div class="visual invvisual">'+cv(d)+(caption?'<div class="diagramnote">'+caption+'</div>':'')+'</div>';
+const pair=(d,c,cap='')=>'<div class="pair">'+visual(d,cap)+'<div class="copy">'+c+'</div></div>';
+const g=(title,html)=>({kind:'theory',title,html});
+const ex=(title,task,d,steps)=>({kind:'example',title,task,d,steps});
+const tri=(a,labels)=>({mode:'tri',a,labels});
+const circle=(f,v,extra={})=>({mode:'circle',f,v,...extra});
+const graph=f=>({mode:'graph',f});
+const card=(f,ratio,range)=>'<div class="invCard" style="border-top:7px solid '+colors[f]+'"><h2 style="color:'+colors[f]+'">'+names[f]+'</h2>'+formula(fn[f]+'(r) = α')+cv(graph(f))+'<div class="small">'+ratio+'</div><div class="small"><b>'+range+'</b></div></div>';
+const slides=[
+{kind:'cover',title:'Arcoseno, arcocoseno y arcotangente',html:'<div class="coverwrap"><div><h1>Arcoseno, arcocoseno y arcotangente</h1><p class="lead">Matemáticas · 4.º ESO B</p>'+box('De una razón trigonométrica a su ángulo.','note')+'</div>'+visual(circle('sin',0.6))+'</div>'},
+g('¿Qué significa una función trigonométrica inversa?',pair(tri(30,['a','b','c']),box('<b>Antes:</b> conocemos el ángulo y calculamos una razón.')+box(formula('30° → '+sn('sen 30°')+' = '+F(1,2)))+box('<b>Ahora:</b> conocemos la razón y buscamos el ángulo.')+box(formula(F(1,2)+' → '+sn('arcsen('+F(1,2)+')')+' = 30°'),'identitybox'),'La operación inversa devuelve un ángulo.')),
+g('Las tres funciones inversas','<div class="invGrid">'+card('sin','Si sen α = r, calculamos arcsen(r).','−1 ≤ r ≤ 1')+card('cos','Si cos α = r, calculamos arccos(r).','−1 ≤ r ≤ 1')+card('tan','Si tg α = r, calculamos arctg(r).','r puede ser cualquier número real')+'</div>'+box('<span class="small">También se escriben sen⁻¹, cos⁻¹ y tg⁻¹. No significan el recíproco: sen⁻¹(r) es un ángulo, no '+F('1','sen r')+'.</span>','note')),
+g('Cómo utilizarlas en la calculadora', '<div class="cards">'+box('<b>1. Selecciona grados (DEG)</b><p>En el modo RAD, el resultado se expresa en radianes. En estos problemas necesitamos grados.</p>'+formula('DEG → ángulo en °'))+box('<b>2. Busca la función inversa</b><p>En muchas calculadoras está sobre la tecla de la razón trigonométrica.</p><div class="keys"><span class="calcKey shift">SHIFT</span> → <span class="calcKey">sin</span> → <span class="calcKey">0,5</span> → <span class="calcKey">=</span></div>'+formula('sen⁻¹(0,5) = 30°'))+box('<b>3. Elige la función adecuada</b><p>Si conoces el seno: arcsen. Si conoces el coseno: arccos. Si conoces la tangente: arctg.</p>')+box('<b>4. Redondea al final</b><p>Si el resultado no es exacto, escribe el símbolo ≈ y redondea según se pida (por ejemplo, a dos decimales).</p>')+'</div>'),
+g('Arcoseno: conocemos el seno',pair(circle('sin',0.6),box('El seno es la coordenada vertical de P en la circunferencia de radio 1.')+box(formula(sn('sen α')+' = r')+formula('α = '+sn('arcsen(r)')))+box('El arcoseno solo admite números entre −1 y 1. Devuelve un ángulo principal entre −90° y 90°.', 'note'),'El segmento morado representa el seno (con su signo).')),
+ex('Ejemplo 1 · Calcula un ángulo con el arcoseno','Un triángulo rectángulo tiene una hipotenusa de 5 cm y el cateto opuesto al ángulo α mide 3 cm. Calcula α.',tri(36.86989765,['3 cm','b','5 cm']),[
+['Identificamos los lados respecto al ángulo α.','Opuesto = 3 cm · Hipotenusa = 5 cm'],
+['Elegimos el seno, que relaciona esos dos lados.',sn('sen α')+' = '+F(3,5)+' = 0,6'],
+['Aplicamos la función inversa del seno.','α = '+sn('arcsen(0,6)')],
+['Calculamos en modo grados.','α ≈ <span class="sin">36,87°</span>']
+]),
+g('Arcocoseno: conocemos el coseno',pair(circle('cos',0.4),box('El coseno es la coordenada horizontal de P en la circunferencia de radio 1.')+box(formula(cs('cos α')+' = r')+formula('α = '+cs('arccos(r)')))+box('El arcocoseno admite números entre −1 y 1. Devuelve un ángulo principal entre 0° y 180°.', 'note'),'El segmento azul representa el coseno (con su signo).')),
+ex('Ejemplo 2 · Calcula un ángulo con el arcocoseno','El cateto contiguo a α mide 4 m y la hipotenusa mide 10 m. Calcula α.',tri(66.42182152,['a','4 m','10 m']),[
+['Conocemos el cateto contiguo y la hipotenusa.','Contiguo = 4 m · Hipotenusa = 10 m'],
+['Escribimos la relación del coseno.',cs('cos α')+' = '+F(4,10)+' = 0,4'],
+['Aplicamos el arcocoseno.','α = '+cs('arccos(0,4)')],
+['Calculamos en grados.','α ≈ <span class="cos">66,42°</span>']
+]),
+g('Arcotangente: conocemos la tangente',pair(circle('tan',5/12),box('La tangente relaciona el cateto opuesto con el contiguo. En la circunferencia, equivale a la altura con signo de la recta del ángulo cuando x = 1.')+box(formula(tg('tg α')+' = r')+formula('α = '+tg('arctg(r)')))+box('La arcotangente admite cualquier número real. Devuelve un ángulo principal estrictamente entre −90° y 90°.', 'note'),'El segmento naranja representa la tangente.')),
+ex('Ejemplo 3 · Calcula un ángulo con la arcotangente','Una rampa sube 5 m por cada 12 m de distancia horizontal. Calcula el ángulo α que forma con la horizontal.',tri(22.61986495,['5 m','12 m','c']),[
+['Identificamos ambos catetos.','Opuesto = 5 m · Contiguo = 12 m'],
+['Elegimos la tangente.',tg('tg α')+' = '+F(5,12)],
+['Aplicamos la arcotangente sin redondear la fracción.','α = '+tg('arctg('+F(5,12)+')')],
+['Calculamos en grados.','α ≈ <span class="tang">22,62°</span>']
+]),
+g('¿Por qué las inversas devuelven un solo ángulo?',pair(circle('sin',0.5,{other:true}),box('Por ejemplo, sen 30° = sen 150° = 0,5. Si solo conocemos ese seno, existen varios ángulos posibles.')+box('Para que el arcoseno sea una función, se elige un único resultado en un intervalo fijo: el <b>ángulo principal</b>.')+box(formula('arcsen(0,5) = 30°')+'<div class="small">150° también tiene seno 0,5, pero no es el resultado principal del arcoseno.</div>','note'),'Mismo seno en el primer y segundo cuadrante.')),
+g('Qué valores devuelve cada función','<div class="invGrid">'+card('sin','Entrada: −1 ≤ r ≤ 1',bounds.sin)+card('cos','Entrada: −1 ≤ r ≤ 1',bounds.cos)+card('tan','Entrada: cualquier real','−90° &lt; α &lt; 90°')+'</div>'+box('<span class="small">Los extremos ±1 sí se admiten para seno y coseno. Por ejemplo, arcsen(−1) = −90° y arccos(−1) = 180°. La tangente no está definida para ±90°.</span>','note')),
+ex('Ejemplo 4 · Arcoseno de un número negativo','Calcula arcsen(−0,5). Después encuentra los ángulos entre 0° y 360° (sin incluir 360°) cuyo seno es −0,5.',circle('sin',-0.5,{other:true}),[
+['Introducimos un seno negativo. El arcoseno devuelve un ángulo principal entre −90° y 90°.','α = '+sn('arcsen(−0,5)')+' = −30°'],
+['El ángulo principal es negativo: lo expresamos entre 0° y 360° sumando una vuelta.','α₁ = −30° + 360° = 330°'],
+['El seno también es negativo en el tercer cuadrante.','α₂ = 180° − (−30°) = 210°'],
+['Estas son las dos soluciones en el intervalo solicitado.','α = <span class="sin">210° o 330°</span>']
+]),
+ex('Ejemplo 5 · Arcocoseno de un número negativo','Calcula arccos(−0,5). Después encuentra los ángulos entre 0° y 360° (sin incluir 360°) cuyo coseno es −0,5.',circle('cos',-0.5,{other:true}),[
+['El arcocoseno devuelve un ángulo entre 0° y 180°.','α = '+cs('arccos(−0,5)')+' = 120°'],
+['El principal pertenece al segundo cuadrante.','α₁ = 120°'],
+['El mismo coseno aparece en el tercer cuadrante por simetría respecto al eje horizontal.','α₂ = 360° − 120° = 240°'],
+['Las dos soluciones son:','α = <span class="cos">120° o 240°</span>']
+]),
+ex('Ejemplo 6 · Arcotangente de un número negativo','Calcula arctg(−1). Después encuentra los ángulos entre 0° y 360° (sin incluir 360°) cuya tangente es −1.',circle('tan',-1,{other:true}),[
+['La arcotangente devuelve un ángulo entre −90° y 90°.','α = '+tg('arctg(−1)')+' = −45°'],
+['Lo expresamos como un ángulo positivo.','α₁ = −45° + 360° = 315°'],
+['La tangente se repite cada 180°.','α₂ = −45° + 180° = 135°'],
+['Las dos soluciones son:','α = <span class="tang">135° o 315°</span>']
+]),
+g('Valores que no son posibles','<div class="cards">'+box(formula(sn('arcsen(1,2)'))+'<b>No existe un ángulo real.</b> El seno nunca es mayor que 1.')+box(formula(cs('arccos(−1,4)'))+'<b>No existe un ángulo real.</b> El coseno nunca es menor que −1.')+box(formula(tg('arctg(3)')+' ≈ 71,57°')+'<b>Sí existe.</b> La tangente no tiene esa limitación.')+box(formula('arcsen(0) = 0°')+formula('arccos(0) = 90°')+formula('arctg(0) = 0°')+'Son valores válidos y diferentes según la función.','identitybox')+'</div>'),
+{kind:'interactive',title:'Explora las funciones inversas',html:'<div class="pair"><div class="visual livecanvas">'+cv(circle('sin',0.5))+'<div class="diagramnote" id="livecap"></div></div><div class="copy"><div class="box"><div class="modes">'+['sin','cos','tan'].map(f=>'<button data-mode="'+f+'">'+names[f]+'</button>').join('')+'</div><div class="valueangle"><label for="ratio">Razón trigonométrica</label><span id="ratioVal"></span></div><input class="slider" type="range" id="ratio" min="-1" max="1" step="0.01" value="0.5"><div class="preset" id="presets"></div></div><div class="readout"><div class="box"><b>Entrada</b><span id="liveInput"></span></div><div class="box identitybox"><b>Ángulo principal</b><span id="liveAngle"></span></div></div><div class="box"><div class="formula compact" id="liveEq"></div><div class="small" id="liveRange"></div></div></div></div>'},
+g('Ejercicios de práctica · 10–15 minutos','<div class="exercisegrid practice">'+box('<div class="exrow"><span class="exnum">1</span><div>Calcula arcsen(0,8), arccos(0,8) y arctg(0,8) en grados.</div></div><div class="exrow"><span class="exnum">2</span><div>En un triángulo rectángulo, el cateto opuesto a α mide 7 cm y la hipotenusa 25 cm. Calcula α.</div></div><div class="exrow"><span class="exnum">3</span><div>Una escalera de 6 m tiene su pie a 2 m de la pared. Calcula el ángulo con el suelo.</div></div>')+box('<div class="exrow"><span class="exnum">4</span><div>Una rampa sube 4 m y avanza 9 m horizontalmente. Calcula su ángulo de inclinación.</div></div><div class="exrow"><span class="exnum">5</span><div>Calcula arcsen(−'+F(1,2)+'), arccos(−'+F(1,2)+') y arctg(−1).</div></div><div class="exrow"><span class="exnum">6</span><div>Encuentra los ángulos en [0°, 360°) con cos α = 0,5. ¿Existe arcsen(1,5)?</div></div>')+'</div>'),
+g('Soluciones de los ejercicios','<div class="exercisegrid practice">'+box('<div class="exrow"><span class="exnum">1</span><div>arcsen(0,8) ≈ <b>53,13°</b><br>arccos(0,8) ≈ <b>36,87°</b><br>arctg(0,8) ≈ <b>38,66°</b></div></div><div class="exrow"><span class="exnum">2</span><div>sen α = '+F(7,25)+'<br>α = arcsen('+F(7,25)+') ≈ <b>16,26°</b></div></div><div class="exrow"><span class="exnum">3</span><div>cos α = '+F(2,6)+'<br>α = arccos('+F(1,3)+') ≈ <b>70,53°</b></div></div>')+box('<div class="exrow"><span class="exnum">4</span><div>tg α = '+F(4,9)+'<br>α = arctg('+F(4,9)+') ≈ <b>23,96°</b></div></div><div class="exrow"><span class="exnum">5</span><div>arcsen(−'+F(1,2)+') = <b>−30°</b><br>arccos(−'+F(1,2)+') = <b>120°</b><br>arctg(−1) = <b>−45°</b></div></div><div class="exrow"><span class="exnum">6</span><div>arccos(0,5) = 60°<br>α = <b>60° o 300°</b><br>arcsen(1,5) no existe en los números reales.</div></div>')+'</div>')
+];
+const deg=r=>r*180/Math.PI;
+const inv=(f,v)=>f==='sin'?Math.asin(v):f==='cos'?Math.acos(v):Math.atan(v);
+const fmt=(n,d=2)=>Number(Math.abs(n)<1e-10?0:n).toLocaleString('es-ES',{maximumFractionDigits:d});
+function draw(canvas){
+ const d=JSON.parse(canvas.dataset.d),c=canvas.getContext('2d');c.clearRect(0,0,820,510);
+ const line=(x,y,u,v,col,w=4,dash=[])=>{c.beginPath();c.setLineDash(dash);c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke();c.setLineDash([])};
+ const txt=(s,x,y,col=INK,size=28,align='center')=>{if(!s)return;c.font='bold '+size+'px Arial';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)};
+ const dot=(x,y,col=INK,r=7)=>{c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=col;c.fill()};
+ const arc=(x,y,r,p,q,col=T,w=4)=>{c.beginPath();c.arc(x,y,r,p,q);c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+ const fill=(pts,col)=>{c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill()};
+ if(d.mode==='tri'){
+   const a=d.a*Math.PI/180,base=Math.min(490,295/Math.tan(a)),l=390-base/2,r=l+base,y=400,top=y-base*Math.tan(a);
+   fill([[l,y],[r,y],[r,top]],'#e5efff');line(l,y,r,y,C,8);line(r,y,r,top,S,8);line(l,y,r,top,G,8);
+   line(r-22,y,r-22,y-22,INK,2);line(r-22,y-22,r,y-22,INK,2);
+   arc(l,y,52,-a,0);txt('α',l+78,y-22,T,34);
+   txt(d.labels[1],(l+r)/2,y+38,C,34);txt(d.labels[0],r+32,(top+y)/2,S,34,'left');txt(d.labels[2],(l+r)/2-26,(top+y)/2-34,G,34);
+   return;
+ }
+ if(d.mode==='graph'){
+   const f=d.f,col=colors[f],xMax=f==='tan'?4:1.16;
+   const lower=f==='cos'?-12:-105,upper=f==='cos'?192:105;
+   const L=112,R=765,U=40,B=438,X=x=>L+(x+xMax)/(2*xMax)*(R-L),Y=y=>B-(y-lower)/(upper-lower)*(B-U);
+   const ticks=f==='cos'?[0,45,90,135,180]:[-90,-45,0,45,90];
+   for(let v of ticks){line(L,Y(v),R,Y(v),'#d9e3f2',2);txt(v+'°',L-15,Y(v),INK,24,'right')}
+   const xt=f==='tan'?[-4,-2,0,2,4]:[-1,-.5,0,.5,1];
+   for(let v of xt){line(X(v),U,X(v),B,'#d9e3f2',2);txt(fmt(v),X(v),B+29,INK,25)}
+   line(L,Y(0),R,Y(0),INK,3);line(X(0),U,X(0),B,INK,3);
+   if(f==='tan'){line(L,Y(90),R,Y(90),T,3,[10,7]);line(L,Y(-90),R,Y(-90),T,3,[10,7])}
+   c.beginPath();for(let i=0;i<=300;i++){let v=f==='tan'?-xMax+2*xMax*i/300:-1+2*i/300;let xx=X(v),yy=Y(deg(inv(f,v)));i?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.strokeStyle=col;c.lineWidth=7;c.stroke();
+   if(f!=='tan'){for(let v of [-1,1])dot(X(v),Y(deg(inv(f,v))),col,7)}
+   txt('Razón (r)',(L+R)/2,492,INK,25);
+   txt('Ángulo',L+18,18,INK,25,'left');return;
+ }
+ const f=d.f,v=d.v,a=inv(f,v),x0=355,y0=252,R=f==='tan'?Math.min(190,190/Math.max(1,Math.abs(v))):195;
+ const px=x0+R*Math.cos(a),py=y0-R*Math.sin(a),col=colors[f];
+ line(35,y0,782,y0,'#aabbd2',3);line(x0,19,x0,488,'#aabbd2',3);
+ txt('x',788,y0-14,INK,24);txt('y',x0+19,22,INK,24);txt('O',x0-18,y0+22,INK,23);
+ arc(x0,y0,R,0,Math.PI*2,'#9fb5d0',3);txt('1',x0+R,y0+22,INK,20);
+ if(f==='sin'||f==='cos'){
+   fill([[x0,y0],[px,y0],[px,py]],'#e6effc');line(x0,y0,px,py,G,5);line(x0,y0,px,y0,C,f==='cos'?9:4);line(px,y0,px,py,S,f==='sin'?9:4);
+   if(f==='sin'){line(x0,py,px,py,S,2,[7,6]);line(x0,y0,x0,py,S,8);txt('sen α = '+fmt(v),x0-18,(y0+py)/2,S,27,'right')}
+   else{txt('cos α = '+fmt(v),(x0+px)/2,y0+44,C,27);line(px,y0,px,py,C,2,[7,6])}
+ }else{
+   const xx=x0+R,yy=y0-R*v;line(xx,30,xx,474,'#c5b39a',3,[8,6]);
+   fill([[x0,y0],[xx,y0],[xx,yy]],'#fff0d9');line(x0,y0,xx,yy,G,5);line(xx,y0,xx,yy,T,9);dot(xx,yy,T);txt('tg α = '+fmt(v),xx+24,(yy+y0)/2,T,27,'left');
+ }
+ if(d.other){
+   let a2=f==='sin'?Math.PI-a:f==='cos'?-a:a+Math.PI;
+   const qx=x0+R*Math.cos(a2),qy=y0-R*Math.sin(a2);
+   line(x0,y0,qx,qy,col,4,[10,7]);dot(qx,qy,col,6);txt('Q',qx+(qx<x0?-20:20),qy+(qy<y0?-17:19),col,25);
+   if(f==='sin')line(px,py,qx,qy,S,3,[8,6]);if(f==='cos')line(px,py,qx,qy,C,3,[8,6]);
+ }
+ dot(px,py,G,7);txt('P',px+(px<x0?-19:19),py+(py<y0?-20:20),G,25);
+ if(Math.abs(a)>.03){arc(x0,y0,53,Math.min(0,-a),Math.max(0,-a),T,4);let mid=-a/2;txt('α',x0+77*Math.cos(mid),y0+77*Math.sin(mid),T,28)}
+ else txt('α = 0°',x0+77,y0-23,T,23);
+}
+function drawAll(){stage.querySelectorAll('canvas').forEach(draw)}
+function exampleHTML(s){return '<h1>'+s.title+'</h1><div class="guided-label">Procedimiento guiado</div><div class="problem pair">'+visual(s.d,s.d.mode==='circle'?'Las líneas discontinuas muestran el otro ángulo con la misma razón.':'Esquema de los datos y del ángulo desconocido')+'<div><div class="task">'+s.task+'</div><div class="gsteps">'+s.steps.map((r,i)=>'<div id="step'+i+'" class="gstep'+(i===s.steps.length-1?' final':'')+'"><p>'+r[0]+'</p><div class="mathline">'+r[1]+'</div></div>').join('')+'</div></div></div>'}
+let current=0,revealed=0,swapped=false,liveMode='sin';
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;$('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example')for(let i=0;i<s.steps.length;i++)$('step'+i).classList.toggle('shown',i<revealed);
+}
+function updateLive(){
+ const f=liveMode,v=Number($('ratio').value),angle=deg(inv(f,v));
+ $('ratioVal').textContent=fmt(v);$('liveInput').textContent=fmt(v);$('liveAngle').textContent=fmt(angle)+'°';
+ $('liveEq').textContent=fn[f]+'('+fmt(v)+') ≈ '+fmt(angle)+'°';
+ $('liveRange').textContent='Intervalo de salida: '+bounds[f];
+ $('livecap').textContent=direct[f]+' α = '+fmt(v)+' · ángulo principal α = '+fmt(angle)+'°';
+ const canvas=stage.querySelector('canvas');canvas.dataset.d=JSON.stringify(circle(f,v));draw(canvas);
+}
+function selectMode(f){
+ liveMode=f;const slider=$('ratio'),limit=f==='tan'?4:1;slider.min=-limit;slider.max=limit;if(Math.abs(Number(slider.value))>limit)slider.value=Math.sign(Number(slider.value))*limit;
+ stage.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===f));
+ const presets=f==='tan'?[-2,-1,0,1,2]:[-1,-0.5,0,0.5,1];$('presets').innerHTML=presets.map(v=>'<button data-value="'+v+'">'+fmt(v)+'</button>').join('');
+ stage.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{slider.value=b.dataset.value;updateLive()});updateLive();
+}
+function render(){
+ const s=slides[current];revealed=0;stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):'<h1>'+s.title+'</h1>'+s.html;stage.scrollTop=0;drawAll();
+ if(s.kind==='interactive'){stage.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));$('ratio').oninput=updateLive;selectMode('sin')}
+ sync();
+}
+
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>
