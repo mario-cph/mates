@@ -24,31 +24,38 @@
       "presentaciones": [
         {
           "titulo": "Sistemas de ecuaciones. Sustitución",
-          "archivo": "ESO3/tema06_sistemas_sustitucion.html"
+          "archivo": "ESO3/tema06_sistemas_sustitucion.html",
+          "ejercicios": "ESO3/tema06_sistemas_sustitucion_ejercicios.html"
         },
         {
           "titulo": "Sistemas de ecuaciones. Igualación",
-          "archivo": "ESO3/tema06_sistemas_igualacion.html"
+          "archivo": "ESO3/tema06_sistemas_igualacion.html",
+          "ejercicios": "ESO3/tema06_sistemas_igualacion_ejercicios.html"
         },
         {
           "titulo": "Sistemas de ecuaciones. Reducción",
-          "archivo": "ESO3/tema06_sistemas_reduccion.html"
+          "archivo": "ESO3/tema06_sistemas_reduccion.html",
+          "ejercicios": "ESO3/tema06_sistemas_reduccion_ejercicios.html"
         },
         {
           "titulo": "Sistemas de ecuaciones. Método gráfico",
-          "archivo": "ESO3/tema06_sistemas_metodo_grafico.html"
+          "archivo": "ESO3/tema06_sistemas_metodo_grafico.html",
+          "ejercicios": "ESO3/tema06_sistemas_metodo_grafico_ejercicios.html"
         },
         {
           "titulo": "Sistemas de ecuaciones. Número de soluciones",
-          "archivo": "ESO3/tema06_sistemas_numero_soluciones.html"
+          "archivo": "ESO3/tema06_sistemas_numero_soluciones.html",
+          "ejercicios": "ESO3/tema06_sistemas_numero_soluciones_ejercicios.html"
         },
         {
           "titulo": "Sistemas con paréntesis y denominadores",
-          "archivo": "ESO3/tema06_sistemas_parentesis_denominadores.html"
+          "archivo": "ESO3/tema06_sistemas_parentesis_denominadores.html",
+          "ejercicios": "ESO3/tema06_sistemas_parentesis_denominadores_ejercicios.html"
         },
         {
           "titulo": "Problemas de sistemas",
-          "archivo": "ESO3/tema06_problemas_sistemas.html"
+          "archivo": "ESO3/tema06_problemas_sistemas.html",
+          "ejercicios": "ESO3/tema06_problemas_sistemas_ejercicios.html"
         }
       ]
     }
