@@ -1,0 +1,388 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Problemas con sistemas de ecuaciones · 3.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+
+:root{--h:#a03982;--x:#1768bc;--other:#177d52}
+.h{color:var(--h);font-weight:850}.x{color:var(--x);font-weight:850}.other{color:var(--other);font-weight:850}
+.cards .visual canvas,.anglegrid .visual canvas{max-height:30vh}.cards .visual,.anglegrid .visual{padding:.35vh .35vw}.cards .visual .legend,.anglegrid .visual .legend{font-size:clamp(14px,1.1vw,20px);gap:.5vw}.problem .task{font-size:clamp(20px,1.9vw,33px);line-height:1.25;margin:0 0 1.15vh;color:#172033;font-weight:650}
+.problem{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.8vw}
+.problem .gstep{padding:.75vh .9vw}.problem .gstep p{font-size:clamp(16px,1.28vw,23px);line-height:1.22;margin:0 0 .3vh}.problem .gstep .mathline{font-size:clamp(21px,1.95vw,36px);line-height:1.22}
+.problem .visual{position:sticky;top:0}.problem .visual canvas{max-height:calc(100dvh - 275px)}
+.system{display:inline-grid;grid-template-columns: auto 1fr;align-items:center;text-align:left;gap:8px;vertical-align:middle}.system .brace{font-family:Georgia,serif;font-size:2.8em;line-height:.7;font-weight:400}.system .lines{display:grid;gap:.22em}
+.diagramnote{font-size:clamp(16px,1.4vw,25px);color:#45516a;margin:.5vh 0}
+#stage .coverwrap h1{font-size:clamp(42px,5.3vw,82px)!important}
+.practice .box{font-size:clamp(19px,1.66vw,29px);line-height:1.3}.practice .exrow{margin:.65vh 0;align-items:start}.practice .exrow>div{flex:1}
+@media(max-height:760px) and (min-width:851px){.problem .gstep{padding:.5vh .8vw}.problem .gstep p{font-size:clamp(15px,1.2vw,20px)}.problem .gstep .mathline{font-size:clamp(19px,1.8vw,30px)}.problem .task{font-size:clamp(18px,1.7vw,28px)}}
+@media(max-width:850px){.problem{grid-template-columns:1fr}.problem .visual{position:static}.problem .visual canvas{max-height:330px}}
+
+#stage{padding:2vh 4vw 1vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.2vh}
+.system{display:inline-grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;vertical-align:middle}
+.system .brace{font-family:Georgia,serif;font-weight:400;font-size:2.6em;line-height:.7;color:#173b80}
+.system .lines{display:grid;gap:.22em;white-space:nowrap;line-height:1.28}
+.eq1{color:#1768bc;font-weight:850}.eq2{color:#c25b13;font-weight:850}.sol{color:#177d52;font-weight:850}
+.graphpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.5vw;align-items:start}
+.graphcard{border:2px solid #dce7fc;background:#fff;border-radius:17px;padding:.65vh .7vw;min-width:0}
+.graphcard canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 200px);object-fit:contain}
+.graphlegend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em 1.1em;font-size:clamp(16px,1.3vw,24px);font-weight:750;margin:.3vh 0}
+.graphlegend span:before{content:"";display:inline-block;width:25px;height:5px;border-radius:6px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leftwork{display:grid;gap:1vh;min-width:0}
+.systembox{background:#fff;border:2px solid #dce7fc;border-radius:14px;padding:.8vh 1vw;font-size:clamp(21px,2.1vw,37px);font-weight:800;text-align:center}
+.workstep{background:#fff;border-left:7px solid #ef8b2c;border-radius:14px;padding:.9vh 1.15vw;min-height:8vh;font-size:clamp(18px,1.8vw,31px);line-height:1.28}
+.workstep b{color:#173b80}
+.workstep.final{background:#e8fff3;border-color:#20a36a}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8vw;align-items:start}
+.tablebox{background:#fff;border:2px solid #dce7fc;border-radius:13px;padding:.6vh .55vw;min-width:0;visibility:hidden}
+.tablebox.on{visibility:visible}
+.tablebox h3{margin:0 0 .4vh;font-size:clamp(17px,1.45vw,26px);white-space:normal}
+.valtable{border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(17px,1.45vw,26px);text-align:center;line-height:1.2}
+.valtable th,.valtable td{border:1px solid #cbd9ee;padding:.45vh .25vw}
+.valtable th{background:#e9f1ff}
+.tablebox.orangeTable .valtable th{background:#fff1df}
+.valtable th:nth-child(2),.valtable td:nth-child(2){width:60%}
+.valtable td{white-space:normal}
+.calclabel{font-size:.84em;font-weight:600;color:#45516a}
+.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 .65vh}
+.stagehead .guided-label{margin:0}
+.stepcount{color:#63718c;font-size:clamp(15px,1.25vw,22px);font-weight:750}
+.caseGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+.caseCard{background:#fff;border:2px solid #dce7fc;border-radius:16px;padding:1.2vh .85vw;text-align:center;min-width:0}
+.caseCard h2{color:#173b80;font-size:clamp(21px,2vw,34px);margin:.3vh 0}
+.caseCard canvas{width:100%;height:auto;max-height:29vh;object-fit:contain}
+.caseCard p{font-size:clamp(17px,1.55vw,26px);line-height:1.22;margin:.5vh 0}
+.caseCard .tag{font-weight:850;color:#177d52;background:#e8fff3;border-radius:9px;padding:.5vh .4vw}
+.classwork .gsteps{gap:.7vh}
+.classwork .gstep{padding:.75vh .9vw}
+.classwork .gstep p{font-size:clamp(16px,1.4vw,25px)}
+.classwork .gstep .mathline{font-size:clamp(20px,1.9vw,34px)}
+.classwork .graphcard canvas{max-height:calc(100dvh - 225px)}
+.practiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1vw}
+.practiceItem{background:#fff;border:2px solid #dce7fc;border-radius:14px;padding:.8vh 1.2vw;font-size:clamp(18px,1.7vw,30px);display:flex;align-items:center;gap:.8em;line-height:1.25}
+.practiceItem .system{font-size:.94em}
+.practiceItem .exnum{flex:none}
+.answerItem{background:#e8fff3;border-color:#b9e6ce}
+.answerItem .sol{font-size:1.02em}
+.note{font-size:clamp(18px,1.75vw,29px)}
+@media(max-height:760px) and (min-width:851px){.graphcard canvas{max-height:calc(100dvh - 195px)}.workstep{font-size:clamp(16px,1.45vw,24px);padding:.6vh .8vw}.valtable{font-size:clamp(15px,1.22vw,21px)}.tablebox h3{font-size:clamp(15px,1.3vw,22px)}.tablebox{padding:.45vh .4vw}.systembox{font-size:clamp(20px,1.9vw,31px)}.classwork .gstep .mathline{font-size:clamp(19px,1.65vw,28px)}}
+@media(max-width:850px){.graphpair,.caseGrid,.practiceGrid{grid-template-columns:1fr}.graphcard canvas{max-height:420px}.caseCard canvas{max-height:260px}}
+
+#stage{padding:2vh 3.1vw 1.5vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin-bottom:1vh}
+.covermath{background:white;border:2px solid #dce7fc;border-radius:20px;text-align:center;padding:2vh 1vw}.covermath .formula{font-size:clamp(23px,2.4vw,42px)}.downarrow{font-size:2.4em;font-weight:850;color:#8057d5;margin:.8vh}.resultbanner{color:#177d52;background:#e8fff3;border-radius:13px;font-size:clamp(23px,3vw,42px);font-weight:850;padding:1vh}
+.strategy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vh 1.3vw;margin-bottom:1.5vh}.strategycard{display:flex;align-items:flex-start;gap:.8em;background:white;border:2px solid #dce7fc;border-radius:17px;font-size:clamp(20px,2.15vw,34px);padding:2vh 1.4vw;line-height:1.3}.strategycard h2{color:#173b80;margin:0 0 .4vh;font-size:1.03em}.strategycard p{margin:0}.strategycard .exnum{flex:none}
+.signcards,.denomtheory{margin-bottom:1vh}.signcards .box,.denomtheory .box{font-size:clamp(18px,1.8vw,30px);padding:1.2vh 1.4vw}.signcards .formula,.denomtheory .formula{margin:.65vh 0;font-size:clamp(24px,2.4vw,40px)}
+.processgrid{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);align-items:start;gap:1.5vw}.workcolumn,.explcolumn{display:grid;gap:1vh;min-width:0}.origbox,.currentbox,.explainbox{background:#fff;border:2px solid #dce7fc;border-radius:15px;padding:1.4vh 1.3vw;min-width:0}.origbox{font-size:clamp(19px,1.85vw,30px);text-align:center}.paneltitle{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:clamp(15px,1.3vw,23px);font-weight:800;color:#53647c;text-align:left;margin-bottom:.6vh}.currentbox{border-left:7px solid #ef8b2c;text-align:center;min-height:22vh}.currentbox.final{background:#e8fff3;border-color:#20a36a}.currentbox.final .paneltitle{color:#177d52}
+#currentmath{font-size:clamp(24px,2.6vw,46px);font-weight:800;line-height:1.35;color:#173b80;min-width:0}#currentmath .system{font-size:.92em;max-width:100%}.system .lines{white-space:normal;gap:.55em}.system .lines>span{display:block}.system .brace{font-size:2.6em}.frac{font-size:.9em}.orangeText{color:#c25b13}.calcstack{display:grid;gap:.65vh;text-align:center}.calcstack div{max-width:100%}.calcstack div:last-child{font-weight:850}
+.explainbox{border-left:7px solid #246bfd;font-size:clamp(20px,2.05vw,33px);line-height:1.33}.explainbox h2{font-size:1.02em;color:#173b80;margin:0 0 .7vh}.explainbox p{margin:0}.timeline{display:grid;gap:.45vh;margin:0;padding:1vh 1.1vw 1vh 2.5em;background:#edf3ff;border-radius:14px;color:#53647c;font-size:clamp(16px,1.45vw,24px);line-height:1.25}.timeline li{padding:.35vh .35vw}.timeline li.done{color:#177d52}.timeline li.active{color:#173b80;background:#d6e5ff;border-radius:6px;font-weight:850}.timeline li.active::marker{font-weight:850;color:#246bfd}
+.verticalsum{display:inline-grid;text-align:right;gap:.25em;position:relative;padding-left:1.1em;font-variant-numeric:tabular-nums}.verticalsum>div{position:relative}.verticalsum .plus{position:absolute;left:-1.1em;color:#b62d3e;font-weight:900}.sumresult{border-top:3px solid #173b80;color:#177d52;padding-top:.12em}
+.practiceGrid{gap:1.2vh 1vw}.practiceItem{font-size:clamp(21px,2.1vw,36px);padding:1vh 1.2vw;min-height:11vh}.answergrid .practiceItem{font-size:clamp(17px,1.55vw,27px);padding:.8vh .9vw;align-items:flex-start}.answergrid .practiceItem>div{width:100%;min-width:0}.answergrid .system .lines{gap:.15em}.answerText{font-size:.9em;line-height:1.25;margin:.45vh 0;color:#45516a}.answergrid .sol{font-size:1.04em}
+@media(min-width:851px) and (max-height:760px){.origbox{font-size:clamp(19px,1.7vw,28px);padding:1vh 1vw}.currentbox,.explainbox{padding:1vh 1vw}#currentmath{font-size:clamp(23px,2.2vw,37px)}.explainbox{font-size:clamp(18px,1.8vw,28px)}.timeline{font-size:clamp(15px,1.25vw,21px);gap:.1vh}.answergrid .practiceItem{font-size:clamp(16px,1.4vw,24px)}.practiceItem{min-height:10vh}.signcards .box,.denomtheory .box{font-size:clamp(17px,1.6vw,26px)}}
+@media(max-width:850px){.processgrid,.strategy{grid-template-columns:1fr}.timeline{font-size:18px}.coverwrap{height:auto}.practiceGrid{grid-template-columns:1fr}#currentmath{font-size:clamp(22px,4vw,35px)}}
+.verticalsum{padding-left:0;gap:.22em}.verticalsum .sumrow{display:grid;grid-template-columns:1.1em max-content max-content .8em max-content;gap:.27em;align-items:center;text-align:right}.verticalsum .plus{position:static}.verticalsum .sumrow>span:nth-child(4){text-align:center}.verticalsum .sumresult{border-top:3px solid #173b80}.verticalsum{display:inline-grid;grid-template-columns:auto max-content max-content auto max-content}.verticalsum .sumrow{grid-column:1/-1;grid-template-columns:subgrid}
+.verticalsum{display:inline-table;border-collapse:collapse;border-spacing:0;padding:0}.verticalsum .sumrow{display:table-row}.verticalsum .sumrow>span{display:table-cell;padding:.12em .17em;text-align:right}.verticalsum .sumresult>span{border-top:3px solid #173b80;padding-top:.12em}.verticalsum .plus{position:static;color:#b62d3e}
+
+#stage{padding:2vh 3.2vw 1.5vh}
+.covervisual{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:clamp(20px,2.1vw,36px);font-weight:850;color:#173b80}.covervisual span{padding:1vh 1vw;background:#eaf2ff;border-radius:12px}.covervisual span:last-child{background:#fff0dd;color:#c25b13}
+.translatecards .box{font-size:clamp(18px,1.8vw,30px);padding:1.2vh 1.2vw}.translatecards .formula{margin:.5vh 0;font-size:clamp(22px,2.5vw,41px)}
+.translationtext{font-weight:700;color:#45516a}
+.problemgrid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1.05fr);gap:1.5vw;align-items:start}.problemleft,.problemright{display:grid;gap:1vh;min-width:0}.statementbox,.databox{background:#fff;border:2px solid #dce7fc;border-radius:15px;padding:1.3vh 1.3vw}.statementbox{font-size:clamp(21px,2.1vw,34px);line-height:1.32}.statementbox .paneltitle{color:#173b80}.solutiondefs{font-size:clamp(18px,1.7vw,28px);line-height:1.32;margin-bottom:1vh;font-weight:750}.systemshow{font-size:clamp(23px,2.35vw,41px);text-align:center;line-height:1.32;padding:1vh 0}
+.dataTable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(17px,1.6vw,27px);text-align:center;background:#fff}.dataTable td,.dataTable th{border:2px solid #dce7fc;padding:.6vh .45vw;line-height:1.2}.dataTable th{background:#e2edff;color:#173b80}.dataTable th:nth-child(2){color:#1768bc}.dataTable th:nth-child(3){color:#c25b13}.dataTable td:first-child{font-weight:700;color:#45516a}.dataTable th:first-child{width:38%}.dataTable th:nth-child(3){background:#fff0dd}
+.problemright .currentbox{padding:1.3vh 1.3vw;min-height:24vh;text-align:left}.problemright #explainbox{font-size:clamp(20px,1.85vw,31px);line-height:1.3;color:#45516a;padding:.7vh 0 1.5vh}.problemright #currentmath{font-size:clamp(23px,2.5vw,42px);line-height:1.3;text-align:center}.problemright #currentmath .calcstack{gap:.65vh}.problemright .paneltitle{color:#173b80;font-size:clamp(20px,1.9vw,33px);font-weight:850}.problemright .currentbox.final .paneltitle{color:#177d52}.problemright .currentbox.final #currentmath .sol{display:inline-block;font-size:.95em}
+.stepchips{display:flex;gap:.45em;flex-wrap:wrap;align-items:flex-start;font-size:clamp(15px,1.25vw,21px);line-height:1.2}.stepchip{border:1px solid #dce7fc;background:#fff;border-radius:8px;padding:.55vh .65vw;color:#63718c}.stepchip.done{color:#177d52;background:#e8fff3;border-color:#a6dfc3}.stepchip.active{color:#173b80;background:#d6e5ff;border-color:#a6c5ee;font-weight:850}
+.road{background:#f8fbff;border:1px solid #dce7fc;border-radius:12px;padding:1vh .8vw;margin:.6vh 0;text-align:center}.roadtotal{color:#173b80;font-size:clamp(18px,1.8vw,30px);font-weight:850;line-height:1.2;margin-bottom:.6vh}.roadlabels{display:flex;justify-content:space-between;font-size:clamp(16px,1.4vw,25px);font-weight:750}.roadline{position:relative;display:flex;align-items:center;margin:.9vh 0 .4vh;border-bottom:3px solid #b8c5d8}.rblue,.rorange{line-height:.8;display:flex;align-items:center;font-size:clamp(26px,3vw,48px);font-weight:900;height:1.4em}.rblue{justify-content:flex-end;color:#1768bc;background:#e1efff}.rorange{justify-content:flex-start;color:#c25b13;background:#fff0dd}.meeting{position:absolute;width:13px;height:13px;border:2px solid white;border-radius:50%;background:#177d52;bottom:-7px;transform:translateX(-50%)}.roadsegments{display:grid;gap:.5em;font-size:clamp(16px,1.45vw,24px);margin:.7vh 0}.meetinglabel{color:#177d52;font-weight:850;font-size:clamp(16px,1.55vw,25px)}.diagramnote{font-size:clamp(14px,1.15vw,19px);color:#63718c;margin:.6vh 0 0}.catchdiagram{background:#f8fbff;border:1px solid #dce7fc;border-radius:12px;padding:1vh .8vw;margin:.6vh 0;font-size:clamp(17px,1.45vw,25px)}.catchlabel{font-weight:800;margin:.6vh 0 .3vh}.arrowblue,.arroworange{display:flex;align-items:center;justify-content:space-between;gap:.2em;border-radius:8px;font-weight:750;padding:.4vh .5vw}.arrowblue{background:#e1efff;color:#1768bc}.arroworange{background:#fff0dd;color:#c25b13}.arrowblue span,.arroworange span{font-size:1.5em}.motionformula{display:flex;justify-content:space-around;gap:1vw}
+.wordpractice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw;align-items:stretch}.wordcard{background:#fff;border:2px solid #dce7fc;border-radius:14px;display:flex;gap:.65em;align-items:flex-start;font-size:clamp(18px,1.7vw,29px);line-height:1.28;padding:1.05vh 1.05vw;min-width:0}.wordcard .exnum{flex:none}.wordcard b{color:#173b80}.wordcard p{margin:.3vh 0 0}.wordcard:last-child:nth-child(odd){grid-column:1/-1}.solutionsgrid .wordcard{font-size:clamp(16px,1.4vw,24px);padding:.75vh .85vw;background:#fff}.solutionsgrid .wordcard>div{flex:1;min-width:0}.solutionsgrid .varline{color:#45516a;font-weight:650;font-size:.88em}.solutionsgrid .compactsystem{font-size:1em;margin:.2vh 0}.solutionsgrid .compactsystem .system .lines{gap:.12em}.solutionsgrid .shortwork{color:#45516a;font-size:.91em;line-height:1.22}.solutionsgrid .sol{font-size:1em;margin:.2vh 0}.solutionsgrid .wordcard:last-child:nth-child(odd)>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:.2vh 1vw;align-items:center}.solutionsgrid .wordcard:last-child .varline,.solutionsgrid .wordcard:last-child .compactsystem{grid-column:1}.solutionsgrid .wordcard:last-child .shortwork{grid-column:2;grid-row:1/3}.solutionsgrid .wordcard:last-child .sol{grid-column:1/-1}
+@media(min-width:851px) and (max-height:760px){.statementbox{font-size:clamp(18px,1.83vw,29px);padding:1vh 1vw}.solutiondefs{font-size:clamp(16px,1.55vw,24px)}.problemright #explainbox{font-size:clamp(17px,1.65vw,27px);padding:.5vh 0 1vh}.problemright #currentmath{font-size:clamp(21px,2.15vw,35px)}.problemright .currentbox{padding:1vh 1vw}.databox{padding:.75vh .85vw}.dataTable{font-size:clamp(16px,1.4vw,24px)}.wordcard{font-size:clamp(17px,1.45vw,25px);padding:.75vh .85vw}.solutionsgrid .wordcard{font-size:clamp(15px,1.24vw,21px);padding:.55vh .7vw}.road,.catchdiagram{margin:.3vh 0;padding:.6vh .6vw}.stepchips{gap:.3em;font-size:clamp(14px,1.1vw,18px)}}
+@media(max-width:850px){.problemgrid,.wordpractice{grid-template-columns:1fr}.wordcard:last-child:nth-child(odd){grid-column:auto}.solutionsgrid .wordcard:last-child:nth-child(odd)>div{display:block}.problemright #currentmath{font-size:clamp(22px,4.2vw,35px)}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const eq=(a,b)=>'<span class="system"><span class="brace">{</span><span class="lines"><span class="eq1">'+a+'</span><span class="eq2">'+b+'</span></span></span>';
+const blue=t=>'<span class="eq1">'+t+'</span>',orange=t=>'<span class="eq2">'+t+'</span>',green=t=>'<span class="sol">'+t+'</span>';
+const formula=x=>'<div class="formula compact">'+x+'</div>';
+const box=(x,cls='')=>'<div class="box '+cls+'">'+x+'</div>';
+const stack=(...rows)=>'<div class="calcstack">'+rows.map(r=>'<div>'+r+'</div>').join('')+'</div>';
+const plain=(title,html)=>({title,kind:'plain',html});
+const table=(heads,rows)=>'<table class="dataTable"><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td'+(i===1?' class="eq1"':i===2?' class="eq2"':'')+'>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const agetable=(a,b,shift,label)=>table(['Momento',a,b],[['Hoy','x','y'],[label,'x '+shift,'y '+shift]]);
+const road=(left,right,blueLabel,orangeLabel,total,percent=50,meet='Encuentro',solved=false)=>'<div class="road" role="img" aria-label="Esquema de dos móviles en sentidos opuestos"><div class="roadtotal">'+total+'</div><div class="roadlabels"><span>'+left+'</span><span>'+right+'</span></div><div class="roadline"><div class="rblue" style="width:'+percent+'%"><span>→</span></div><div class="rorange" style="width:'+(100-percent)+'%"><span>←</span></div><div class="meeting" style="left:'+percent+'%"></div></div><div class="roadsegments" style="grid-template-columns:'+percent+'fr '+(100-percent)+'fr"><span class="eq1">'+blueLabel+'</span><span class="eq2">'+orangeLabel+'</span></div><div class="meetinglabel">'+meet+'</div><div class="diagramnote">'+(solved?'Distancias representadas proporcionalmente.':'Esquema no a escala durante el planteamiento.')+'</div></div>';
+const catchDiagram=(fast=false)=>'<div class="catchdiagram" role="img" aria-label="Dos móviles en el mismo sentido. El segundo sale una hora más tarde"><div class="catchlabel eq1">A · 45 km/h'+(fast?' · 4 h':' · x h')+'</div><div class="arrowblue">Salida 8:00 <span>→</span> '+(fast?'12:00':'Encuentro')+'</div><div class="catchlabel eq2">B · 60 km/h'+(fast?' · 3 h':' · y h')+'</div><div class="arroworange">Salida 9:00 <span>→</span> '+(fast?'12:00':'Encuentro')+'</div><div class="diagramnote">'+(fast?'Ambos llegan al km 180.':'B sale una hora más tarde, pero recorre la misma distancia.')+'</div></div>';
+const S=[];
+S.push({title:'Problemas con sistemas de ecuaciones',kind:'cover',html:'<div class="coverwrap"><div><div class="guided-label">3.º ESO · TEMA 6 · SISTEMAS DE ECUACIONES</div><h1>Problemas con sistemas de ecuaciones</h1><p class="lead">Del enunciado a las ecuaciones y a la solución.</p></div><div class="covermath"><div class="covervisual"><span>Dos datos</span><span>Dos incógnitas</span></div><div class="downarrow">↓</div>'+formula(eq('x + y = 30','x − y = 8'))+'<div class="downarrow">↓</div><div class="resultbanner">x = 19 · y = 11</div></div></div>'});
+S.push(plain('Cómo resolver un problema con dos incógnitas','<div class="strategy">'+[
+['1','Leer y decidir','Identifica qué cantidades se preguntan. Elige dos incógnitas y especifica sus unidades.'],
+['2','Organizar los datos','Haz una tabla o un dibujo. Traduce cada condición del enunciado a una ecuación.'],
+['3','Resolver','Forma el sistema y elige sustitución, igualación o reducción.'],
+['4','Interpretar y comprobar','Comprueba ambos datos originales y escribe una respuesta completa, con sus unidades.']
+].map(([n,t,d])=>'<div class="strategycard"><span class="exnum">'+n+'</span><div><h2>'+t+'</h2><p>'+d+'</p></div></div>').join('')+'</div>'+box('No basta con obtener x e y: hay que explicar qué representan y comprobar que la respuesta tiene sentido.','note')));
+S.push(plain('Del lenguaje cotidiano al lenguaje algebraico','<div class="cards translatecards">'+[
+['La suma de dos cantidades es 40','x + y = 40'],['Una supera a la otra en 6','x = y + 6'],['Una es el triple de la otra','x = 3y'],['La mitad de una más la otra son 20',F('x',2)+' + y = 20'],['Hace 5 años y dentro de 5 años','x − 5 &nbsp; | &nbsp; x + 5'],['El coste total de x artículos de 3 € e y de 5 €','3x + 5y = coste total']
+].map(([t,m])=>box('<div class="translationtext">'+t+'</div>'+formula(m))).join('')+'</div>'));
+function problem(n,title,statement,defs,visual,formSteps,system,solveSteps,check,answer){
+ const m={n,title,statement,defs,visual,system,check,answer};
+ S.push({title:'Ejemplo '+n+' · '+title,kind:'example',m,phase:'model',steps:formSteps});
+ S.push({title:'Ejemplo '+n+' · Resolución',kind:'example',m,phase:'solve',steps:solveSteps});
+}
+problem(1,'Dos números','La suma de dos números es 48 y el mayor supera al menor en 12. ¿Cuáles son los dos números?',
+ blue('x = número mayor')+'<br>'+orange('y = número menor'),
+ table(['Dato','Expresión','Valor'],[['Suma','x + y','48'],['Diferencia','x − y','12']]),
+ [
+ ['Elegimos las incógnitas','Llamamos x al mayor e y al menor. El enunciado pide dos números.',blue('x = mayor')+'<br>'+orange('y = menor')],
+ ['Primera condición','Si sumamos los dos números, el resultado es 48.',blue('x + y = 48')],
+ ['Segunda condición','El mayor es 12 unidades mayor que el menor. Por tanto, si al mayor le restamos el menor se obtiene 12.',orange('x − y = 12')],
+ ['Planteamos el sistema','Las dos condiciones deben cumplirse a la vez.',eq('x + y = 48','x − y = 12')]
+ ],eq('x + y = 48','x − y = 12'),
+ [
+ ['Reducción','Los coeficientes de y son opuestos, así que sumamos las dos ecuaciones.',stack('2x = 60','x = '+F(60,2)+' = 30')],
+ ['Calculamos y','Sustituimos x = 30 en la primera ecuación.',stack('30 + y = 48','y = 18')],
+ ['Comprobamos y respondemos','Los números cumplen la suma y la diferencia que nos daban.',stack('30 + 18 = 48 ✓','30 − 18 = 12 ✓',green('Mayor: 30 · Menor: 18'))]
+ ],'30 + 18 = 48 y 30 − 18 = 12','30 y 18');
+problem(2,'Entradas y precios','En un cine se vendieron 35 entradas. Las de adulto costaban 8 € y las infantiles, 5 €. Se recaudaron 229 €. ¿Cuántas entradas de cada tipo se vendieron?',
+ blue('x = entradas de adulto')+'<br>'+orange('y = entradas infantiles'),
+ table(['Tipo','Adulto','Infantil'],[['Cantidad','x','y'],['Precio','8 €','5 €'],['Importe','8x','5y']]),
+ [
+ ['Elegimos las incógnitas','Hay dos cantidades desconocidas: entradas de adulto e infantiles.',blue('x = adultos')+'<br>'+orange('y = infantiles')],
+ ['Número de entradas','Sumamos las entradas de ambos tipos y obtenemos 35.',blue('x + y = 35')],
+ ['Recaudación','Cada entrada de adulto aporta 8 € y cada infantil 5 €. Sumamos los importes, no los precios.',orange('8x + 5y = 229')],
+ ['Planteamos el sistema','Una ecuación representa el número total y la otra el dinero.',eq('x + y = 35','8x + 5y = 229')]
+ ],eq('x + y = 35','8x + 5y = 229'),
+ [
+ ['Despejamos y','De la primera ecuación podemos despejar y fácilmente.',stack('x + y = 35','y = 35 − x')],
+ ['Sustituimos','En la ecuación del dinero sustituimos y por 35 − x. Distribuimos el 5.',stack('8x + 5(35 − x) = 229','8x + 175 − 5x = 229')],
+ ['Calculamos x e y','Reducimos términos y sustituimos el resultado en el despeje.',stack('3x = 54 → x = 18','y = 35 − 18 = 17')],
+ ['Comprobamos y respondemos','Ambas cantidades son enteras positivas y los totales coinciden.',stack('18 + 17 = 35 ✓','8 · 18 + 5 · 17 = 229 ✓',green('18 de adulto y 17 infantiles'))]
+ ],'18 + 17 = 35; 144 + 85 = 229','18 y 17');
+S.push(plain('Problemas de edades: una tabla para no equivocarnos','<div class="pair"><div class="box"><p>Las incógnitas suelen ser las edades <b>actuales</b> de dos personas.</p>'+table(['Momento','Persona A','Persona B'],[['Hace 4 años','x − 4','y − 4'],['Hoy','x','y'],['Dentro de 6 años','x + 6','y + 6']])+'</div><div class="copy">'+box('<h2>Relaciones en el mismo momento</h2>Si dentro de 6 años A tendrá el doble de edad de B:'+formula('x + 6 = 2(y + 6)'))+box('<h2>La diferencia no cambia</h2>'+formula('(x + 6) − (y + 6) = x − y')+'Ambas personas envejecen el mismo número de años.','note')+'</div></div>'));
+problem(3,'Edades · Dentro de unos años','Una madre y su hija suman actualmente 48 años. Dentro de 6 años, la madre tendrá el doble de la edad de la hija. ¿Qué edad tiene cada una ahora?',
+ blue('x = edad actual de la madre')+'<br>'+orange('y = edad actual de la hija'),
+ agetable('Madre','Hija','+ 6','Dentro de 6 años'),
+ [
+ ['Elegimos las incógnitas','Nos preguntan las edades de hoy, no las edades futuras.',blue('x = madre hoy')+'<br>'+orange('y = hija hoy')],
+ ['Dato de hoy','Sus edades actuales suman 48.',blue('x + y = 48')],
+ ['Dato del futuro','Dentro de 6 años, las dos tendrán 6 años más. La edad de la madre será el doble de la edad futura de la hija.',orange('x + 6 = 2(y + 6)')],
+ ['Planteamos el sistema','Escribimos una ecuación por cada momento descrito.',eq('x + y = 48','x + 6 = 2(y + 6)')]
+ ],eq('x + y = 48','x + 6 = 2(y + 6)'),
+ [
+ ['Simplificamos','Distribuimos el 2 sobre toda la edad futura. Pasamos 6 al segundo miembro.',stack('x + 6 = 2y + 12','x = 2y + 6')],
+ ['Sustituimos','Usamos x = 2y + 6 en la ecuación de la suma actual.',stack('(2y + 6) + y = 48','3y = 42 → y = 14')],
+ ['Calculamos x','Volvemos al despeje anterior.',stack('x = 2 · 14 + 6','x = 34')],
+ ['Comprobamos y respondemos','Hoy suman 48. En 6 años tendrán 40 y 20, y 40 es el doble de 20.',stack('34 + 14 = 48 ✓','34 + 6 = 2(14 + 6) ✓',green('Madre: 34 años · Hija: 14 años'))]
+ ],'34 + 14 = 48; 40 = 2 · 20','34 y 14');
+problem(4,'Edades · Hace unos años','Un padre tiene 24 años más que su hijo. Hace 4 años, la edad del padre era el triple de la edad del hijo. ¿Qué edades tienen actualmente?',
+ blue('x = edad actual del padre')+'<br>'+orange('y = edad actual del hijo'),
+ agetable('Padre','Hijo','− 4','Hace 4 años'),
+ [
+ ['Elegimos las incógnitas','Tomamos las edades actuales como x e y.',blue('x = padre hoy')+'<br>'+orange('y = hijo hoy')],
+ ['Diferencia de edades','El padre es 24 años mayor: restamos la edad del hijo a la del padre.',blue('x − y = 24')],
+ ['Relación de hace 4 años','Restamos 4 años a ambas edades. Es la edad pasada del hijo la que debemos multiplicar por 3.',orange('x − 4 = 3(y − 4)')],
+ ['Planteamos el sistema','El primer dato es de hoy y el segundo del pasado.',eq('x − y = 24','x − 4 = 3(y − 4)')]
+ ],eq('x − y = 24','x − 4 = 3(y − 4)'),
+ [
+ ['Despejamos x','La ecuación de la diferencia permite despejar x.',stack('x − y = 24','x = y + 24')],
+ ['Sustituimos','Reemplazamos x por y + 24 en la segunda ecuación y eliminamos el paréntesis.',stack('(y + 24) − 4 = 3(y − 4)','y + 20 = 3y − 12')],
+ ['Calculamos y e x','Pasamos términos y sustituimos el valor obtenido.',stack('32 = 2y → y = 16','x = 16 + 24 = 40')],
+ ['Comprobamos y respondemos','Hace 4 años tenían 36 y 12 años. El padre tenía el triple de la edad del hijo.',stack('40 − 16 = 24 ✓','40 − 4 = 3(16 − 4) ✓',green('Padre: 40 años · Hijo: 16 años'))]
+ ],'40 − 16 = 24; 36 = 3 · 12','40 y 16');
+S.push(plain('Problemas de móviles: distancia, velocidad y tiempo','<div class="cards"><div class="box"><h2>Movimiento a velocidad constante</h2>'+formula(green('d = v · t'))+'<div class="motionformula">'+formula('v = '+F('d','t'))+formula('t = '+F('d','v'))+'</div><p>Si la velocidad está en km/h, el tiempo debe expresarse en horas y la distancia en km.</p>'+formula('30 min = '+F(30,60)+' h = 0,5 h')+'</div><div class="box"><h2>Organizamos los datos</h2>'+table(['Magnitud','Móvil A','Móvil B'],[['Distancia (km)','d₁','d₂'],['Velocidad (km/h)','v₁','v₂'],['Tiempo (h)','t₁','t₂']])+'<p>Si salen a la vez, tardan lo mismo hasta encontrarse: t₁ = t₂. Si salen en momentos diferentes, sus tiempos de viaje son distintos.</p></div></div>'+box('Un encuentro ocurre cuando los dos móviles están en el mismo punto en el mismo instante.','note')));
+S.push(plain('Dos situaciones de encuentro','<div class="cards"><div class="box"><h2>En sentidos opuestos</h2>'+road('A','B','d₁','d₂','Distancia inicial D')+formula('d₁ + d₂ = D')+'<p>Si se acercan uno al otro, la suma de las distancias recorridas es la separación inicial.</p></div><div class="box"><h2>En el mismo sentido: alcance</h2><div class="catchdiagram"><div class="catchlabel eq1">A · sale primero</div><div class="arrowblue">A <span>→</span> Punto de alcance</div><div class="catchlabel eq2">B · sale más tarde</div><div class="arroworange">B <span>→</span> Punto de alcance</div></div>'+formula('d₁ = d₂')+'<p>Si salen del mismo lugar, ambos recorren la misma distancia hasta encontrarse. El que sale después viaja durante menos tiempo.</p></div></div>'));
+problem(5,'Móviles · Encuentro en sentidos opuestos','Dos coches salen al mismo tiempo, a las 9:00, de dos ciudades separadas 300 km. Circulan uno hacia el otro a 60 km/h y 90 km/h. ¿A qué hora se encuentran y a qué distancia de cada ciudad?',
+ blue('x = distancia recorrida por A (km)')+'<br>'+orange('y = distancia recorrida por B (km)'),
+ road('Ciudad A','Ciudad B','x km · 60 km/h','y km · 90 km/h','300 km'),
+ [
+ ['Elegimos las incógnitas','Llamamos x e y a las distancias que recorren hasta encontrarse. Después calcularemos el tiempo.',blue('x = d de A')+'<br>'+orange('y = d de B')],
+ ['Distancias recorridas','Al salir de ciudades distintas y avanzar uno hacia el otro, sus recorridos completan los 300 km de separación.',blue('x + y = 300')],
+ ['Igual tiempo','Como salen a la vez y se encuentran en un mismo instante, tardan lo mismo. Aplicamos t = distancia entre velocidad a cada coche.',orange(F('x',60)+' = '+F('y',90))],
+ ['Planteamos el sistema','La primera ecuación expresa la distancia total. La segunda, que los tiempos de viaje coinciden.',eq('x + y = 300',F('x',60)+' = '+F('y',90))]
+ ],eq('x + y = 300',F('x',60)+' = '+F('y',90)),
+ [
+ ['Eliminamos denominadores','El m.c.m. de 60 y 90 es 180. Multiplicamos la segunda ecuación por 180.',stack(F('3x',180)+' = '+F('2y',180),'3x = 2y → '+orange('y = '+F('3x',2)))],
+ ['Sustituimos','Reemplazamos y en la ecuación de la distancia total. Multiplicamos por 2 para quitar el denominador.',stack('x + '+F('3x',2)+' = 300','2x + 3x = 600','5x = 600 → x = 120')],
+ ['Calculamos y','La suma de los recorridos es 300 km.',stack('y = 300 − 120','y = 180 km')],
+ ['Calculamos tiempo y hora','Dividimos la distancia recorrida entre la velocidad. Los dos viajan 2 h desde las 9:00.',stack('t₁ = '+F(120,60)+' = 2 h','t₂ = '+F(180,90)+' = 2 h','9:00 + 2 h = 11:00')],
+ ['Comprobamos y respondemos','Los dos recorridos suman 300 km y ambas horas de llegada coinciden.',stack('120 + 180 = 300 ✓',green('11:00 · A: 120 km · B: 180 km'))]
+ ],'120+180=300; 120/60=180/90=2','11:00, a 120 km de A y 180 de B');
+problem(6,'Móviles · Alcance con salida posterior','Un coche A sale a las 8:00 de una ciudad a 45 km/h. Otro coche B sale de la misma ciudad a las 9:00, en el mismo sentido, a 60 km/h. ¿A qué hora lo alcanza? ¿A qué distancia de la ciudad?',
+ blue('x = tiempo de viaje de A (h)')+'<br>'+orange('y = tiempo de viaje de B (h)'),
+ catchDiagram(),
+ [
+ ['Elegimos las incógnitas','Los tiempos de viaje son diferentes. Llamamos x al tiempo de A e y al de B.',blue('x = tiempo de A')+'<br>'+orange('y = tiempo de B')],
+ ['Diferencia de tiempos','A ha viajado una hora más que B porque salió a las 8:00 y B a las 9:00.',blue('x − y = 1')],
+ ['Igual distancia','Salen del mismo sitio y se encuentran en el mismo punto. La distancia de A es 45x y la de B es 60y.',orange('45x = 60y')],
+ ['Planteamos el sistema','Una ecuación relaciona los tiempos. La otra iguala las distancias recorridas.',eq('x − y = 1','45x = 60y')]
+ ],eq('x − y = 1','45x = 60y'),
+ [
+ ['Despejamos x','A viaja una hora más que B.',stack('x − y = 1','x = y + 1')],
+ ['Sustituimos','Usamos x = y + 1 en la igualdad de distancias. Distribuimos el 45.',stack('45(y + 1) = 60y','45y + 45 = 60y','45 = 15y → y = 3 h')],
+ ['Calculamos x','A lleva viajando una hora más.',stack('x = 3 + 1 = 4 h')],
+ ['Calculamos la distancia y la hora','Multiplicamos cada velocidad por su tiempo. Sumamos el tiempo de viaje a la hora de salida de cada coche.',stack('d = 45 · 4 = 60 · 3 = 180 km','8:00 + 4 h = 9:00 + 3 h = 12:00')],
+ ['Comprobamos y respondemos','A y B llegan al mismo punto a la misma hora, a pesar de salir en momentos diferentes.',stack('4 − 3 = 1 h ✓',green('12:00 · a 180 km de la ciudad'))]
+ ],'4−3=1; 45·4=60·3=180','12:00, a 180 km');
+problem(7,'Móviles · Conocemos cuándo se encuentran','Dos coches salen a las 9:00 de ciudades separadas 300 km y van uno hacia el otro. Se encuentran a las 11:00. El coche A circula 20 km/h más rápido que el B. ¿Qué velocidad lleva cada coche? ¿En qué punto se encuentran?',
+ blue('x = velocidad de A (km/h)')+'<br>'+orange('y = velocidad de B (km/h)'),
+ road('Ciudad A','Ciudad B','2x km','2y km','300 km · 2 h desde las 9:00'),
+ [
+ ['Elegimos las incógnitas','Ahora el tiempo sí es conocido: han viajado 2 h. Las dos incógnitas son las velocidades.',blue('x = velocidad A')+'<br>'+orange('y = velocidad B')],
+ ['Diferencia de velocidades','A es 20 km/h más rápido que B.',blue('x − y = 20')],
+ ['Distancias recorridas','Como ambos viajan 2 h, recorren 2x y 2y kilómetros. Al encontrarse, la suma es 300 km.',orange('2x + 2y = 300')],
+ ['Planteamos el sistema','Tenemos una ecuación para las velocidades y otra para la distancia total.',eq('x − y = 20','2x + 2y = 300')]
+ ],eq('x − y = 20','2x + 2y = 300'),
+ [
+ ['Simplificamos','Dividimos todos los términos de la segunda ecuación entre 2.',eq('x − y = 20','x + y = 150')],
+ ['Reducción','Sumamos ambas ecuaciones: se elimina y.',stack('2x = 170','x = 85 km/h')],
+ ['Calculamos y','Sustituimos x = 85 en la ecuación de la diferencia.',stack('85 − y = 20','y = 65 km/h')],
+ ['Calculamos el punto de encuentro','Multiplicamos las velocidades por las 2 h de viaje.',stack('d₁ = 85 · 2 = 170 km','d₂ = 65 · 2 = 130 km')],
+ ['Comprobamos y respondemos','La diferencia entre velocidades es 20 km/h y las distancias suman 300 km.',stack('85 − 65 = 20 ✓','170 + 130 = 300 ✓',green('A: 85 km/h · B: 65 km/h'),green('Encuentro: a 170 km de A y 130 km de B'))]
+ ],'85−65=20; 170+130=300','85 km/h y 65 km/h; a 170 km de A');
+const exercises=[
+['Dos números','La suma de dos números es 62 y el mayor supera al menor en 14. Halla ambos números.'],
+['Entradas','En un teatro se venden 40 entradas: las de adulto cuestan 9 € y las infantiles 6 €. Se recaudan 300 €. ¿Cuántas se venden de cada tipo?'],
+['Edades','Una madre y su hijo suman 46 años. Hace 3 años, la madre tenía el triple de la edad del hijo. ¿Qué edades tienen ahora?'],
+['Encuentro','Dos ciclistas salen a las 10:00 desde dos pueblos separados 72 km y avanzan uno hacia el otro a 16 km/h y 20 km/h. ¿Cuándo y dónde se encuentran?'],
+['Alcance','Un autobús sale a las 7:00 a 60 km/h. Un coche sale del mismo lugar a las 8:00, en el mismo sentido, a 90 km/h. ¿A qué hora y a qué distancia lo alcanza?']
+];
+S.push(plain('Ejercicios · Problemas de sistemas (15–20 min)','<div class="wordpractice">'+exercises.map(([t,d],i)=>'<div class="wordcard"><span class="exnum">'+(i+1)+'</span><div><b>'+t+'</b><p>'+d+'</p></div></div>').join('')+'</div>'));
+const solutions=[
+['x = mayor, y = menor',eq('x + y = 62','x − y = 14'),'Sumamos: 2x = 76 → x = 38. y = 62 − 38 = 24.','38 y 24.'],
+['x = adulto, y = infantil',eq('x + y = 40','9x + 6y = 300'),'y = 40 − x. Sustituimos: 9x + 240 − 6x = 300 → x = 20, y = 20.','20 entradas de cada tipo.'],
+['x = madre hoy, y = hijo hoy',eq('x + y = 46','x − 3 = 3(y − 3)'),'x = 3y − 6. Sustituimos: 4y = 52 → y = 13, x = 33.','Madre: 33 años. Hijo: 13 años.'],
+['x, y = distancias (km)',eq('x + y = 72',F('x',16)+' = '+F('y',20)),'5x = 4y. Sustituimos y = 72 − x: 9x = 288 → x = 32, y = 40. t = 2 h.','12:00, a 32 km del primer pueblo y 40 del segundo.'],
+['x, y = tiempos (h)',eq('x − y = 1','60x = 90y'),'x = y + 1. Sustituimos: 60y + 60 = 90y → y = 2, x = 3. d = 180 km.','10:00, a 180 km de la salida.']
+];
+S.push(plain('Soluciones de los problemas','<div class="wordpractice solutionsgrid">'+solutions.map(([v,e,d,a],i)=>'<div class="wordcard answercard"><span class="exnum">'+(i+1)+'</span><div><div class="varline">'+v+'</div><div class="compactsystem">'+e+'</div><div class="shortwork">'+d+'</div><div class="sol">'+a+'</div></div></div>').join('')+'</div>'));
+const slides=S;
+function exampleHTML(s){
+ const m=s.m;
+ return '<h1>'+s.title+'</h1><div class="stagehead"><div class="guided-label">Procedimiento guiado · '+(s.phase==='model'?'Planteamiento':'Resolución')+'</div><div id="stepcount" class="stepcount"></div></div><div class="problemgrid"><div class="problemleft"><div class="statementbox"><div class="paneltitle">Enunciado</div>'+m.statement+'</div><div class="databox" id="databox">'+(s.phase==='solve'?'<div class="solutiondefs">'+m.defs+'</div><div class="systemshow">'+m.system+'</div>':'<div id="definitions" class="solutiondefs">'+m.defs+'</div><div id="visualdata">'+m.visual+'</div>')+'</div></div><div class="problemright"><div class="currentbox" id="currentbox"><div class="paneltitle" id="currenttitle"></div><div id="explainbox"></div><div id="currentmath"></div></div><div class="stepchips">'+s.steps.map((r,i)=>'<span id="step'+i+'" class="stepchip">'+(i+1)+' · '+r[0]+'</span>').join('')+'</div></div></div>';
+}
+function updateExample(s){
+ const n=revealed,done=n===s.steps.length;
+ $('stepcount').textContent='Paso '+n+' de '+s.steps.length;
+ $('currentbox').classList.toggle('final',done);
+ $('currenttitle').textContent=n?s.steps[n-1][0]:'Punto de partida';
+ $('explainbox').innerHTML=n?s.steps[n-1][1]:(s.phase==='model'?'Identificamos qué se pregunta y qué condiciones conocemos.':'Resolvemos el sistema obtenido en el planteamiento.');
+ $('currentmath').innerHTML=n?s.steps[n-1][2]:'';
+ if(s.phase==='solve' && s.m.n>=5){
+  const m=s.m;
+  const result=m.n===5?road('Ciudad A','Ciudad B','120 km','180 km','300 km',40,'Encuentro a las 11:00',true):m.n===6?catchDiagram(true):road('Ciudad A','Ciudad B','170 km','130 km','300 km',170/3,'Encuentro a las 11:00',true);
+  $('databox').innerHTML=done?result:'<div class="solutiondefs">'+m.defs+'</div><div class="systemshow">'+m.system+'</div>';
+ }
+ if(s.phase==='model'){
+   $('definitions').style.visibility=n>0?'visible':'hidden';
+   $('visualdata').style.visibility=n>0?'visible':'hidden';
+ }
+ for(let i=0;i<s.steps.length;i++){$('step'+i).classList.toggle('done',i<n-1);$('step'+i).classList.toggle('active',i===n-1)}
+}
+function drawAll(){}
+
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example')updateExample(s);
+}
+function render(){
+ const s=slides[current];revealed=0;
+ stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):s.kind==='graphsolution'?graphSolution(s):'<h1>'+s.title+'</h1>'+s.html;
+ stage.scrollTop=0;drawAll();sync();
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el&&el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>

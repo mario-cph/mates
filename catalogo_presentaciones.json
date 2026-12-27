@@ -45,6 +45,10 @@
         {
           "titulo": "Sistemas con paréntesis y denominadores",
           "archivo": "ESO3/tema06_sistemas_parentesis_denominadores.html"
+        },
+        {
+          "titulo": "Problemas de sistemas",
+          "archivo": "ESO3/tema06_problemas_sistemas.html"
         }
       ]
     }
