@@ -33,6 +33,14 @@
         {
           "titulo": "Sistemas de ecuaciones. Reducción",
           "archivo": "ESO3/tema06_sistemas_reduccion.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Método gráfico",
+          "archivo": "ESO3/tema06_sistemas_metodo_grafico.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Número de soluciones",
+          "archivo": "ESO3/tema06_sistemas_numero_soluciones.html"
         }
       ]
     }

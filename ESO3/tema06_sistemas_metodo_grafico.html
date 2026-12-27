@@ -1,0 +1,310 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Método gráfico de resolución de sistemas de ecuaciones · 3.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+
+:root{--h:#a03982;--x:#1768bc;--other:#177d52}
+.h{color:var(--h);font-weight:850}.x{color:var(--x);font-weight:850}.other{color:var(--other);font-weight:850}
+.cards .visual canvas,.anglegrid .visual canvas{max-height:30vh}.cards .visual,.anglegrid .visual{padding:.35vh .35vw}.cards .visual .legend,.anglegrid .visual .legend{font-size:clamp(14px,1.1vw,20px);gap:.5vw}.problem .task{font-size:clamp(20px,1.9vw,33px);line-height:1.25;margin:0 0 1.15vh;color:#172033;font-weight:650}
+.problem{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.8vw}
+.problem .gstep{padding:.75vh .9vw}.problem .gstep p{font-size:clamp(16px,1.28vw,23px);line-height:1.22;margin:0 0 .3vh}.problem .gstep .mathline{font-size:clamp(21px,1.95vw,36px);line-height:1.22}
+.problem .visual{position:sticky;top:0}.problem .visual canvas{max-height:calc(100dvh - 275px)}
+.system{display:inline-grid;grid-template-columns: auto 1fr;align-items:center;text-align:left;gap:8px;vertical-align:middle}.system .brace{font-family:Georgia,serif;font-size:2.8em;line-height:.7;font-weight:400}.system .lines{display:grid;gap:.22em}
+.diagramnote{font-size:clamp(16px,1.4vw,25px);color:#45516a;margin:.5vh 0}
+#stage .coverwrap h1{font-size:clamp(42px,5.3vw,82px)!important}
+.practice .box{font-size:clamp(19px,1.66vw,29px);line-height:1.3}.practice .exrow{margin:.65vh 0;align-items:start}.practice .exrow>div{flex:1}
+@media(max-height:760px) and (min-width:851px){.problem .gstep{padding:.5vh .8vw}.problem .gstep p{font-size:clamp(15px,1.2vw,20px)}.problem .gstep .mathline{font-size:clamp(19px,1.8vw,30px)}.problem .task{font-size:clamp(18px,1.7vw,28px)}}
+@media(max-width:850px){.problem{grid-template-columns:1fr}.problem .visual{position:static}.problem .visual canvas{max-height:330px}}
+
+#stage{padding:2vh 4vw 1vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.2vh}
+.system{display:inline-grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;vertical-align:middle}
+.system .brace{font-family:Georgia,serif;font-weight:400;font-size:2.6em;line-height:.7;color:#173b80}
+.system .lines{display:grid;gap:.22em;white-space:nowrap;line-height:1.28}
+.eq1{color:#1768bc;font-weight:850}.eq2{color:#c25b13;font-weight:850}.sol{color:#177d52;font-weight:850}
+.graphpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.5vw;align-items:start}
+.graphcard{border:2px solid #dce7fc;background:#fff;border-radius:17px;padding:.65vh .7vw;min-width:0}
+.graphcard canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 200px);object-fit:contain}
+.graphlegend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em 1.1em;font-size:clamp(16px,1.3vw,24px);font-weight:750;margin:.3vh 0}
+.graphlegend span:before{content:"";display:inline-block;width:25px;height:5px;border-radius:6px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leftwork{display:grid;gap:1vh;min-width:0}
+.systembox{background:#fff;border:2px solid #dce7fc;border-radius:14px;padding:.8vh 1vw;font-size:clamp(21px,2.1vw,37px);font-weight:800;text-align:center}
+.workstep{background:#fff;border-left:7px solid #ef8b2c;border-radius:14px;padding:.9vh 1.15vw;min-height:8vh;font-size:clamp(18px,1.8vw,31px);line-height:1.28}
+.workstep b{color:#173b80}
+.workstep.final{background:#e8fff3;border-color:#20a36a}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8vw;align-items:start}
+.tablebox{background:#fff;border:2px solid #dce7fc;border-radius:13px;padding:.6vh .55vw;min-width:0;visibility:hidden}
+.tablebox.on{visibility:visible}
+.tablebox h3{margin:0 0 .4vh;font-size:clamp(17px,1.45vw,26px);white-space:normal}
+.valtable{border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(17px,1.45vw,26px);text-align:center;line-height:1.2}
+.valtable th,.valtable td{border:1px solid #cbd9ee;padding:.45vh .25vw}
+.valtable th{background:#e9f1ff}
+.tablebox.orangeTable .valtable th{background:#fff1df}
+.valtable th:nth-child(2),.valtable td:nth-child(2){width:60%}
+.valtable td{white-space:normal}
+.calclabel{font-size:.84em;font-weight:600;color:#45516a}
+.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 .65vh}
+.stagehead .guided-label{margin:0}
+.stepcount{color:#63718c;font-size:clamp(15px,1.25vw,22px);font-weight:750}
+.caseGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+.caseCard{background:#fff;border:2px solid #dce7fc;border-radius:16px;padding:1.2vh .85vw;text-align:center;min-width:0}
+.caseCard h2{color:#173b80;font-size:clamp(21px,2vw,34px);margin:.3vh 0}
+.caseCard canvas{width:100%;height:auto;max-height:29vh;object-fit:contain}
+.caseCard p{font-size:clamp(17px,1.55vw,26px);line-height:1.22;margin:.5vh 0}
+.caseCard .tag{font-weight:850;color:#177d52;background:#e8fff3;border-radius:9px;padding:.5vh .4vw}
+.classwork .gsteps{gap:.7vh}
+.classwork .gstep{padding:.75vh .9vw}
+.classwork .gstep p{font-size:clamp(16px,1.4vw,25px)}
+.classwork .gstep .mathline{font-size:clamp(20px,1.9vw,34px)}
+.classwork .graphcard canvas{max-height:calc(100dvh - 225px)}
+.practiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1vw}
+.practiceItem{background:#fff;border:2px solid #dce7fc;border-radius:14px;padding:.8vh 1.2vw;font-size:clamp(18px,1.7vw,30px);display:flex;align-items:center;gap:.8em;line-height:1.25}
+.practiceItem .system{font-size:.94em}
+.practiceItem .exnum{flex:none}
+.answerItem{background:#e8fff3;border-color:#b9e6ce}
+.answerItem .sol{font-size:1.02em}
+.note{font-size:clamp(18px,1.75vw,29px)}
+@media(max-height:760px) and (min-width:851px){.graphcard canvas{max-height:calc(100dvh - 195px)}.workstep{font-size:clamp(16px,1.45vw,24px);padding:.6vh .8vw}.valtable{font-size:clamp(15px,1.22vw,21px)}.tablebox h3{font-size:clamp(15px,1.3vw,22px)}.tablebox{padding:.45vh .4vw}.systembox{font-size:clamp(20px,1.9vw,31px)}.classwork .gstep .mathline{font-size:clamp(19px,1.65vw,28px)}}
+@media(max-width:850px){.graphpair,.caseGrid,.practiceGrid{grid-template-columns:1fr}.graphcard canvas{max-height:420px}.caseCard canvas{max-height:260px}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const blue='#1768bc',orange='#c25b13',green='#177d52',ink='#173b80';
+const F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const system=(a,b)=>'<span class="system"><span class="brace">{</span><span class="lines"><span class="eq1">'+a+'</span><span class="eq2">'+b+'</span></span></span>';
+const box=(x,cls='')=>'<div class="box '+cls+'">'+x+'</div>';
+const titlebox=(t,b)=>box('<b>'+t+'</b><p>'+b+'</p>');
+const line=(a,b,c,eq,simple,xs)=>({a,b,c,eq,simple,xs,pts:makePts(a,b,c,xs)});
+function makePts(a,b,c,xs){return b===0?xs.map(y=>[c/a,y]):xs.map(x=>[x,(c-a*x)/b])}
+function model(l1,l2){let det=l1.a*l2.b-l2.a*l1.b,kind,point=null;if(Math.abs(det)>1e-10){kind='one';point=[(l1.c*l2.b-l2.c*l1.b)/det,(l1.a*l2.c-l2.a*l1.c)/det]}else{kind=Math.abs(l1.a*l2.c-l2.a*l1.c)<1e-10&&Math.abs(l1.b*l2.c-l2.b*l1.c)<1e-10?'infinite':'zero'}return {l1,l2,kind,point}}
+const m1=model(line(1,1,5,'x + y = 5','y = 5 − x',[0,2,4]),line(1,-1,1,'x − y = 1','y = x − 1',[0,2,4]));
+const m2=model(line(1,1,3,'x + y = 3','y = 3 − x',[0,1,3]),line(1,-1,0,'x − y = 0','y = x',[0,2,3]));
+const m3=model(line(2,0,4,'2x = 4','x = 2',[-2,0,2]),line(0,1,-1,'y = −1','y = −1',[-2,0,3]));
+const m4=model(line(1,-1,-2,'x − y = −2','y = x + 2',[-2,0,2]),line(1,-1,1,'x − y = 1','y = x − 1',[-2,0,2]));
+const m5=model(line(2,-1,2,'2x − y = 2','y = 2x − 2',[-1,0,1]),line(4,-2,4,'4x − 2y = 4','y = 2x − 2',[0,1,2]));
+const cname={one:'Compatible determinado',zero:'Incompatible',infinite:'Compatible indeterminado'};
+const quantity={one:'Una única solución',zero:'Ninguna solución',infinite:'Infinitas soluciones'};
+const typ={one:'Rectas secantes',zero:'Rectas paralelas distintas',infinite:'Rectas coincidentes'};
+const fmt=n=>String(Math.abs(n)<1e-10?0:Number(n.toFixed(5))).replace('-', '−').replace('.',',');
+const coord=([x,y])=>'('+fmt(x)+(Number.isInteger(x)&&Number.isInteger(y)?', ':'; ')+fmt(y)+')';
+const pair=(m,phase=8,small=false)=>'<canvas width="680" height="600" role="img" aria-label="Representación cartesiana del sistema de ecuaciones" data-model=\''+JSON.stringify(m)+'\' data-phase="'+phase+'" data-small="'+(small?1:0)+'"></canvas>';
+const graph=(m,phase=8)=>'<div class="graphcard">'+pair(m,phase)+'<div class="graphlegend"><span class="eq1">Primera recta</span><span class="eq2">Segunda recta</span><span class="sol">Solución común</span></div></div>';
+const caseCard=m=>'<div class="caseCard"><h2>'+quantity[m.kind]+'</h2>'+pair(m,8,true)+'<p>'+typ[m.kind]+'</p><p class="tag">'+cname[m.kind]+'</p></div>';
+const cases=()=>'<div class="caseGrid">'+[m1,m4,m5].map(caseCard).join('')+'</div>';
+function draw(cv){
+ const m=JSON.parse(cv.dataset.model),phase=Number(cv.dataset.phase),sm=cv.dataset.small==='1',c=cv.getContext('2d');const W=680,H=600; c.clearRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ const xmin=-5,xmax=6,ymin=-5,ymax=6,L=67,U=32,scale=48,R=L+11*scale,B=U+11*scale;
+ const X=x=>L+(x-xmin)*scale,Y=y=>U+(ymax-y)*scale;
+ function seg(x,y,u,v,col,w=2,dash=[]){c.beginPath();c.setLineDash(dash);c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke();c.setLineDash([])}
+ function txt(t,x,y,col=ink,size=22,align='center'){c.font='bold '+size+'px Arial';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+ function dot(x,y,col,r=6){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ for(let i=xmin;i<=xmax;i++){seg(X(i),U,X(i),B,'#dfE7f2',1.5);if(i!==0&&!sm)txt(fmt(i),X(i),Y(0)+19,ink,18)}
+ for(let i=ymin;i<=ymax;i++){seg(L,Y(i),R,Y(i),'#dfE7f2',1.5);if(i!==0&&!sm)txt(fmt(i),X(0)-15,Y(i),ink,18,'right')}
+ seg(L,Y(0),R+14,Y(0),ink,2.8);seg(X(0),B,X(0),U-14,ink,2.8);
+ seg(R+14,Y(0),R+4,Y(0)-6,ink,2.8);seg(R+14,Y(0),R+4,Y(0)+6,ink,2.8);
+ seg(X(0),U-14,X(0)-6,U-4,ink,2.8);seg(X(0),U-14,X(0)+6,U-4,ink,2.8);
+ txt('x',R+35,Y(0),ink,sm?30:24);txt('y',X(0)+18,U-15,ink,sm?30:24);
+ if(!sm)txt('0',X(0)-13,Y(0)+19,ink,18,'right');
+ c.save();c.beginPath();c.rect(L,U,R-L,B-U);c.clip();
+ function drawLine(l,col,w,dash=[]){
+   if(l.b===0)seg(X(l.c/l.a),U,X(l.c/l.a),B,col,w,dash);
+   else seg(X(xmin),Y((l.c-l.a*xmin)/l.b),X(xmax),Y((l.c-l.a*xmax)/l.b),col,w,dash)
+ }
+ function pts(l,col){if(sm)return;for(const p of l.pts){dot(X(p[0]),Y(p[1]),'#fff',9);dot(X(p[0]),Y(p[1]),col,6.8)}}
+ if(phase>=8&&m.kind==='infinite'){drawLine(m.l1,'#a8e7c7',20)}
+ if(phase>=4)drawLine(m.l1,blue,5.5);
+ if(phase>=3)pts(m.l1,blue);
+ if(phase>=7)drawLine(m.l2,orange,m.kind==='infinite'?4.5:5.5,m.kind==='infinite'?[13,10]:[]);
+ if(phase>=6)pts(m.l2,orange);
+ if(phase>=8&&m.kind==='one'){
+   let [x,y]=m.point;
+   if(!sm){seg(X(x),Y(y),X(x),Y(0),green,2.5,[6,6]);seg(X(x),Y(y),X(0),Y(y),green,2.5,[6,6])}
+   dot(X(x),Y(y),'#fff',14);dot(X(x),Y(y),green,10);
+ }
+ c.restore();
+ if(phase>=8&&m.kind==='one'&&!sm){
+   const [x,y]=m.point,lab='S '+coord(m.point);
+   c.font='bold 23px Arial';let w=c.measureText(lab).width+18,xx=X(x)+13,yy=Y(y)-41;
+   if(xx+w>W-7)xx=X(x)-w-13;if(yy<U)yy=Y(y)+18;
+   c.fillStyle='#e8fff3';c.fillRect(xx,yy,w,32);txt(lab,xx+w/2,yy+16,green,23);
+ }
+ if(phase>=8&&m.kind==='zero'&&!sm){c.fillStyle='#f0fff6';c.fillRect(375,35,222,34);txt('Sin intersección',486,52,green,23)}
+ if(phase>=8&&m.kind==='infinite'&&!sm){c.fillStyle='#f0fff6';c.fillRect(365,35,236,34);txt('Recta común',483,52,green,23)}
+}
+function drawAll(){stage.querySelectorAll('canvas').forEach(draw)}
+const plain=(title,html)=>({title,kind:'theory',html});
+const cover=(title,desc)=>({title,kind:'cover',html:'<div class="coverwrap"><div><h1>'+title+'</h1><p class="lead">Matemáticas · Tema 6 · 3.º ESO</p>'+box(desc,'note')+'</div>'+graph(m1)+'</div>'});
+function practice(title,items,answers=false){return plain(title,'<div class="practiceGrid">'+items.map((it,i)=>'<div class="practiceItem '+(answers?'answerItem':'')+'"><span class="exnum">'+(i+1)+'</span><div>'+it+'</div></div>').join('')+'</div>')}
+
+const ex=(title,m,steps)=>({title,kind:'example',m,steps});
+const fmtEq=(l)=>l.simple;
+function calc(l,x,y){
+ if(l.b===0)return fmt(l.c)+' ÷ '+fmt(l.a)+' = '+fmt(x);
+ if(l.a===0)return fmt(l.c)+' ÷ '+fmt(l.b)+' = '+fmt(y);
+ // For the first examples, calculate y from the displayed simplified equation.
+ const slope=-l.a/l.b,inter=l.c/l.b;
+ const tx=fmt(x),t= x<0?'('+tx+')':tx;
+ if(slope===1){return (inter===0?t:inter>0?t+' + '+fmt(inter):t+' − '+fmt(-inter))+' = '+fmt(y)}
+ if(slope===-1){return fmt(inter)+' − '+t+' = '+fmt(y)}
+ return fmt(slope)+' · '+t+(inter===0?'':inter>0?' + '+fmt(inter):' − '+fmt(-inter))+' = '+fmt(y);
+}
+function tbl(l,i,on=false){return '<div id="table'+i+'" class="tablebox '+(i===2?'orangeTable':'')+(on?' on':'')+'"><h3 class="eq'+i+'">'+l.simple+'</h3><table class="valtable"><thead><tr><th>'+(l.b===0?'y':'x')+'</th><th>Cálculo de '+(l.b===0?'x':'y')+'</th><th>'+(l.b===0?'x':'y')+'</th></tr></thead><tbody>'+l.pts.map(([x,y])=>'<tr><td>'+fmt(l.b===0?y:x)+'</td><td class="calclabel">'+calc(l,x,y)+'</td><td>'+fmt(l.b===0?x:y)+'</td></tr>').join('')+'</tbody></table></div>'}
+function steps(m,des1,des2,solution){
+ return [
+  ['Despejamos la primera ecuación',des1],
+  ['Calculamos tres puntos de la primera recta','Elegimos tres valores de '+(m.l1.b===0?'y':'x')+' y sustituimos para calcular '+(m.l1.b===0?'x':'y')+'.'],
+  ['Representamos los puntos azules','Colocamos '+m.l1.pts.map(coord).join(', ')+' en los mismos ejes.'],
+  ['Dibujamos la primera recta','Trazamos en <span class="eq1">azul</span> la recta que pasa por los tres puntos.'],
+  ['Despejamos la segunda ecuación y calculamos tres puntos',des2+' Elegimos tres valores de '+(m.l2.b===0?'y':'x')+' y calculamos '+(m.l2.b===0?'x':'y')+'.'],
+  ['Representamos los puntos naranjas','Colocamos '+m.l2.pts.map(coord).join(', ')+' en los mismos ejes.'],
+  ['Dibujamos la segunda recta','Trazamos en <span class="eq2">naranja</span> la recta que pasa por sus tres puntos.'],
+  [quantity[m.kind]+' · '+cname[m.kind],solution]
+ ];
+}
+const q1=model(line(1,1,4,'x + y = 4','y = 4 − x',[0,2,4]),line(1,-1,0,'x − y = 0','y = x',[0,2,4]));
+const q4=model(line(1,1,1,'x + y = 1','y = 1 − x',[-1,0,2]),line(1,-1,3,'x − y = 3','y = x − 3',[-1,0,2]));
+const q2=model(line(1,-1,-1,'x − y = −1','y = x + 1',[-2,0,2]),line(1,-1,2,'x − y = 2','y = x − 2',[-2,0,2]));
+const q3=model(line(1,1,2,'x + y = 2','y = 2 − x',[0,1,2]),line(2,2,4,'2x + 2y = 4','y = 2 − x',[-1,0,3]));
+const slides=[
+cover('Método gráfico de resolución de sistemas','Dibujar dos rectas y localizar sus puntos comunes.'),
+plain('¿Por qué funciona el método gráfico?','<div class="graphpair"><div class="copy">'+box('Una ecuación lineal con dos incógnitas representa una recta. Todos sus puntos cumplen esa ecuación.')+box('<span class="eq1">Recta azul:</span> x + y = 5.<br><span class="eq2">Recta naranja:</span> x − y = 1.')+box('El punto que pertenece a ambas rectas cumple ambas ecuaciones. Por eso el punto de corte es la solución del sistema.','identitybox')+'</div>'+graph(m1)+'</div>'),
+plain('Los pasos del método gráfico','<div class="cards">'+box('<b>1. Primera ecuación</b><p>Despejamos una incógnita, normalmente y.</p><p>Elegimos tres valores de x y calculamos los tres valores de y.</p><p>Representamos los puntos y trazamos la recta en azul.</p>')+box('<b>2. Segunda ecuación</b><p>Repetimos el proceso y hacemos otra tabla de tres puntos.</p><p>Representamos los puntos en los mismos ejes y trazamos la recta en naranja.</p>')+box('<b>3. Buscamos los puntos comunes</b><p>Leemos primero la coordenada x y después la coordenada y del punto de corte, si existe.</p>')+box('<b>4. Comprobamos</b><p>Sustituimos la pareja obtenida en las dos ecuaciones iniciales. Si la lectura es aproximada, la comprobación también puede ser aproximada.</p>','note')+'</div>'),
+ex('Ejemplo 1 · Dos rectas que se cortan',m1,steps(m1,'x + y = 5 → <span class="eq1">y = 5 − x</span>.','x − y = 1 → −y = 1 − x → <span class="eq2">y = x − 1</span>.','<span class="sol">S = {(3, 2)}</span><br>Comprobación: 3 + 2 = 5 y 3 − 2 = 1.')),
+ex('Ejemplo 2 · Solución con coordenadas decimales',m2,steps(m2,'x + y = 3 → <span class="eq1">y = 3 − x</span>.','x − y = 0 → <span class="eq2">y = x</span>.','Las guías verdes permiten leer x = 1,5 e y = 1,5. <span class="sol">S = {(1,5; 1,5)}</span><br>1,5 + 1,5 = 3 y 1,5 − 1,5 = 0.')),
+plain('Cuidado: rectas verticales y horizontales','<div class="graphpair"><div class="copy">'+box('<b class="eq1">x = 2</b><p>Es una recta vertical. x no cambia. Elegimos tres valores de y y mantenemos x = 2.</p>')+box('<b class="eq2">y = −1</b><p>Es una recta horizontal. y no cambia. Elegimos tres valores de x y mantenemos y = −1.</p>')+box('Las dos rectas se cortan en (2, −1).','identitybox')+'</div>'+graph(m3)+'</div>'),
+ex('Ejemplo 3 · Una recta vertical y otra horizontal',m3,steps(m3,'2x = 4 → <span class="eq1">x = 2</span>. Como no podemos despejar y, elegimos valores de y.','La segunda ecuación ya está despejada: <span class="eq2">y = −1</span>.','<span class="sol">S = {(2, −1)}</span><br>Comprobación: 2 · 2 = 4 e y = −1.')),
+plain('¿Cuántas soluciones puede haber con el método gráfico?',cases()+box('Los puntos comunes de las rectas son las soluciones. Si ambas rectas se cortan en un punto, hay una solución. Si son paralelas distintas no hay soluciones. Si coinciden, todos sus puntos son comunes.','note')),
+ex('Caso 1 · Sistema compatible determinado',q1,steps(q1,'x + y = 4 → <span class="eq1">y = 4 − x</span>.','x − y = 0 → <span class="eq2">y = x</span>.','Las rectas son <b>secantes</b>. <span class="sol">S = {(2, 2)}</span><br>2 + 2 = 4 y 2 − 2 = 0.')),
+ex('Caso 2 · Sistema incompatible',m4,steps(m4,'x − y = −2 → −y = −2 − x → <span class="eq1">y = x + 2</span>.','x − y = 1 → <span class="eq2">y = x − 1</span>.','Las rectas tienen la misma inclinación, pero diferentes puntos de corte con el eje vertical. Son <b>paralelas distintas</b>.<br><span class="sol">S = ∅ · Ninguna solución</span>')),
+ex('Caso 3 · Sistema compatible indeterminado',m5,steps(m5,'2x − y = 2 → <span class="eq1">y = 2x − 2</span>.','4x − 2y = 4 → −2y = 4 − 4x → <span class="eq2">y = 2x − 2</span>.','Las dos rectas son <b>coincidentes</b>. El trazo naranja discontinuo se superpone al azul y toda la recta está resaltada en verde.<br><span class="sol">Infinitas soluciones: (x, 2x − 2), x ∈ ℝ.</span>')),
+plain('Resumen gráfico',cases()+box('Compatible determinado: un punto común. Incompatible: ningún punto común. Compatible indeterminado: todos los puntos de la recta son comunes.','note')),
+practice('Ejercicios · Resuelve gráficamente (15 minutos)',[
+ system(q4.l1.eq,q4.l2.eq),system(q2.l1.eq,q2.l2.eq),system(q3.l1.eq,q3.l2.eq)
+]),
+{title:'Solución · Ejercicio 1',kind:'graphsolution',m:q4,solution:'Rectas secantes. <span class="sol">S = {(2, −1)}.</span> Comprobación: 2 + (−1) = 1 y 2 − (−1) = 3.'},
+{title:'Solución · Ejercicio 2',kind:'graphsolution',m:q2,solution:'Ambas rectas tienen pendiente 1, pero diferentes ordenadas en el origen. <span class="sol">No se cortan: S = ∅.</span>'},
+{title:'Solución · Ejercicio 3',kind:'graphsolution',m:q3,solution:'La segunda ecuación es el doble de la primera. <span class="sol">Toda la recta y = 2 − x es solución. Infinitas soluciones.</span>'}
+];
+function exampleHTML(s){
+ return '<h1>'+s.title+'</h1><div class="stagehead"><div class="guided-label">Procedimiento guiado</div><div class="stepcount" id="stepcount"></div></div><div class="graphpair"><div class="leftwork"><div class="systembox">'+system(s.m.l1.eq,s.m.l2.eq)+'</div><div id="workstep" class="workstep"></div><div class="tables">'+tbl(s.m.l1,1)+tbl(s.m.l2,2)+'</div></div>'+graph(s.m,0)+'</div>'
+}
+function updateExample(s){
+ const step=$('workstep');$('stepcount').textContent=revealed+' de '+s.steps.length+' pasos';
+ step.classList.toggle('final',revealed===s.steps.length);
+ step.innerHTML=revealed===0?'<b>Planteamos el sistema.</b> Cada ecuación se representará por una recta.': '<b>'+revealed+'. '+s.steps[revealed-1][0]+'</b><br>'+s.steps[revealed-1][1];
+ $('table1').classList.toggle('on',revealed>=2);$('table2').classList.toggle('on',revealed>=5);
+ let cv=stage.querySelector('canvas');cv.dataset.phase=revealed;draw(cv)
+}
+function graphSolution(s){return '<h1>'+s.title+'</h1><div class="graphpair"><div class="leftwork"><div class="systembox">'+system(s.m.l1.eq,s.m.l2.eq)+'</div><div class="tables">'+tbl(s.m.l1,1,true)+tbl(s.m.l2,2,true)+'</div><div class="workstep final">'+s.solution+'</div></div>'+graph(s.m)+'</div>'}
+
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example')updateExample(s);
+}
+function render(){
+ const s=slides[current];revealed=0;
+ stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):s.kind==='graphsolution'?graphSolution(s):'<h1>'+s.title+'</h1>'+s.html;
+ stage.scrollTop=0;drawAll();sync();
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el&&el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>
