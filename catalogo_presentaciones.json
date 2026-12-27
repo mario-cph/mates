@@ -100,27 +100,33 @@
       "presentaciones": [
         {
           "titulo": "Grados y radianes",
-          "archivo": "ESO4/tema06_grados_y_radianes.html"
+          "archivo": "ESO4/tema06_grados_y_radianes.html",
+          "ejercicios": "ESO4/tema06_grados_y_radianes_ejercicios.html"
         },
         {
           "titulo": "Seno, coseno y tangente",
-          "archivo": "ESO4/tema06_seno_coseno_tangente.html"
+          "archivo": "ESO4/tema06_seno_coseno_tangente.html",
+          "ejercicios": "ESO4/tema06_seno_coseno_tangente_ejercicios.html"
         },
         {
           "titulo": "Signos y reducción de ángulos",
-          "archivo": "ESO4/tema06_signos_y_reduccion_angulos.html"
+          "archivo": "ESO4/tema06_signos_y_reduccion_angulos.html",
+          "ejercicios": "ESO4/tema06_signos_y_reduccion_angulos_ejercicios.html"
         },
         {
           "titulo": "Relaciones entre seno, coseno y tangente",
-          "archivo": "ESO4/tema06_relaciones_razones_trigonometricas.html"
+          "archivo": "ESO4/tema06_relaciones_razones_trigonometricas.html",
+          "ejercicios": "ESO4/tema06_relaciones_razones_trigonometricas_ejercicios.html"
         },
         {
           "titulo": "Resolución de triángulos rectángulos. Sistemas de tangentes",
-          "archivo": "ESO4/tema06_triangulos_rectangulos_sistemas_tangentes.html"
+          "archivo": "ESO4/tema06_triangulos_rectangulos_sistemas_tangentes.html",
+          "ejercicios": "ESO4/tema06_triangulos_rectangulos_sistemas_tangentes_ejercicios.html"
         },
         {
           "titulo": "Arcoseno (sin⁻¹), arcocoseno (cos⁻¹) y arcotangente (tan⁻¹)",
-          "archivo": "ESO4/tema06_arcoseno_arcocoseno_arcotangente.html"
+          "archivo": "ESO4/tema06_arcoseno_arcocoseno_arcotangente.html",
+          "ejercicios": "ESO4/tema06_arcoseno_arcocoseno_arcotangente_ejercicios.html"
         }
       ]
     }
