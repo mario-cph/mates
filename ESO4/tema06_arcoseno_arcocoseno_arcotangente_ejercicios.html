@@ -1,0 +1,213 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcoseno, arcocoseno y arcotangente · Ejercicios · 4.º ESO B</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+
+:root{--h:#a03982;--x:#1768bc;--other:#177d52}
+.h{color:var(--h);font-weight:850}.x{color:var(--x);font-weight:850}.other{color:var(--other);font-weight:850}
+.cards .visual canvas,.anglegrid .visual canvas{max-height:30vh}.cards .visual,.anglegrid .visual{padding:.35vh .35vw}.cards .visual .legend,.anglegrid .visual .legend{font-size:clamp(14px,1.1vw,20px);gap:.5vw}.problem .task{font-size:clamp(20px,1.9vw,33px);line-height:1.25;margin:0 0 1.15vh;color:#172033;font-weight:650}
+.problem{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.8vw}
+.problem .gstep{padding:.75vh .9vw}.problem .gstep p{font-size:clamp(16px,1.28vw,23px);line-height:1.22;margin:0 0 .3vh}.problem .gstep .mathline{font-size:clamp(21px,1.95vw,36px);line-height:1.22}
+.problem .visual{position:sticky;top:0}.problem .visual canvas{max-height:calc(100dvh - 275px)}
+.system{display:inline-grid;grid-template-columns: auto 1fr;align-items:center;text-align:left;gap:8px;vertical-align:middle}.system .brace{font-family:Georgia,serif;font-size:2.8em;line-height:.7;font-weight:400}.system .lines{display:grid;gap:.22em}
+.diagramnote{font-size:clamp(16px,1.4vw,25px);color:#45516a;margin:.5vh 0}
+#stage .coverwrap h1{font-size:clamp(42px,5.3vw,82px)!important}
+.practice .box{font-size:clamp(19px,1.66vw,29px);line-height:1.3}.practice .exrow{margin:.65vh 0;align-items:start}.practice .exrow>div{flex:1}
+@media(max-height:760px) and (min-width:851px){.problem .gstep{padding:.5vh .8vw}.problem .gstep p{font-size:clamp(15px,1.2vw,20px)}.problem .gstep .mathline{font-size:clamp(19px,1.8vw,30px)}.problem .task{font-size:clamp(18px,1.7vw,28px)}}
+@media(max-width:850px){.problem{grid-template-columns:1fr}.problem .visual{position:static}.problem .visual canvas{max-height:330px}}
+
+.invGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}.invCard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.3vh 1vw;text-align:center}.invCard h2{font-size:clamp(23px,2.4vw,39px);margin:0 0 1vh}.invCard .formula{font-size:clamp(21px,2.1vw,36px)}.invCard .small{margin:.8vh 0}
+.invCard canvas{width:100%;height:auto;max-height:28vh}.invvisual{padding:.5vh .7vw}.invvisual canvas{max-height:calc(100dvh - 250px)}.invvisual .diagramnote{font-weight:750}.problem .visual{position:static}.problem .gstep .mathline{font-size:clamp(21px,2.15vw,36px)}.problem .gstep p{font-size:clamp(17px,1.4vw,24px)}
+.modes{display:flex;gap:8px;flex-wrap:wrap}.modes button{flex:1;background:#e2edff;color:#173b80;font-size:clamp(16px,1.6vw,27px);padding:10px 6px}.modes button.active{background:#173b80;color:white}.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readout .box{font-size:clamp(20px,2vw,34px);text-align:center;padding:1vh 1vw}.readout b{display:block;font-size:.73em}.livecanvas canvas{max-height:calc(100dvh - 310px);min-height:180px}.keys{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.calcKey{display:inline-block;background:#293b56;color:white;border:2px solid #15243b;border-radius:9px;padding:.3em .65em;box-shadow:0 3px #acb7c8;font-size:.85em;font-weight:800}.calcKey.shift{background:#d49b13;color:#172033}.graphsmall{font-size:clamp(15px,1.35vw,23px)}
+@media(max-width:850px){.invGrid{grid-template-columns:1fr}.invCard canvas{max-height:220px}.livecanvas canvas{max-height:260px}}
+
+#stage{padding:2.1vh 4vw 1.8vh}
+#stage h1{font-size:clamp(29px,3.15vw,56px);margin:0 0 1vh;color:#173b80}
+.subtitle{color:#246bfd;font-weight:800;font-size:clamp(19px,1.7vw,30px);margin:0 0 1.8vh}
+.sheet{background:#fff;border:2px solid #dce7fc;border-radius:20px;padding:1.9vh 2vw;line-height:1.4;font-weight:600;min-width:0;box-shadow:0 4px 15px #173b8008}
+.sheet.solution{border-left:8px solid #20a36a;background:#f0fff6}
+.sheet p{margin:0 0 .65em;white-space:normal;overflow-wrap:break-word}
+.sheet p:last-child{margin-bottom:0}
+.sheet .letter{display:inline-grid;place-items:center;background:#173b80;color:#fff;font-size:.81em;width:1.75em;height:1.75em;border-radius:50%;vertical-align:middle;margin-right:.65em;flex:none}
+.sheet .item{display:flex;align-items:baseline;gap:.3em;min-width:0;margin:.28em 0;break-inside:avoid}
+.sheet .item span:last-child{min-width:0}
+.partsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1.5vw}
+.sheet .frac{white-space:nowrap;font-size:.9em}
+.sheet .intro{color:#173b80}
+.sheet.solution .letter{background:#177d52}
+.sheet.solution b{color:#177d52}
+.workpair{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);align-items:start;gap:1.7vw}
+.workpair .diagram{border:2px solid #dce7fc;border-radius:18px;background:white;padding:.7vh .5vw}
+.diagram canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 260px);object-fit:contain}
+.diagram .graphcaption{font-size:clamp(15px,1.2vw,21px);text-align:center;color:#45516a}
+.introgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1.3vw}
+.introgrid button{font-size:clamp(20px,1.7vw,30px);background:#173b80;text-align:left;padding:1.2vh 1.25vw;line-height:1.2}
+.introgrid button span{display:block;color:#a8daff;font-size:.75em;margin-bottom:.3em}
+#links button span{display:block;color:#a8daff;font-size:.77em}
+#links button{min-height:44px}
+@media(min-width:851px){#stage{height:calc(100dvh - 92px)}}
+@media(max-width:850px){.workpair,.partsgrid,.introgrid{grid-template-columns:1fr}.diagram canvas{max-height:280px}.sheet{padding:1.5vh 3vw}}
+</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>const title="Arcoseno, arcocoseno y arcotangente";const entries=[{"n": "22", "q": "<p>REFLEXIONA. Halla el ángulo α del primer cuadrante.</p><div class=\"partsgrid\"><div class=\"item\"><span class=\"letter\">a)</span><span>sen α = <span class=\"frac\"><span>√3</span><span>2</span></span></span></div><div class=\"item\"><span class=\"letter\">b)</span><span>sen α = 0,5</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>cos α = <span class=\"frac\"><span>1</span><span>3</span></span></span></div><div class=\"item\"><span class=\"letter\">d)</span><span>tg α = 1</span></div></div>", "s": "<p>Usamos las funciones inversas en modo DEG.</p><div class=\"partsgrid\"><div class=\"item\"><span class=\"letter\">a)</span><span>arcsen(<span class=\"frac\"><span>√3</span><span>2</span></span>) = 60°</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>arcsen(0,5) = 30°</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>arccos(<span class=\"frac\"><span>1</span><span>3</span></span>) ≈ 70,53°</span></div><div class=\"item\"><span class=\"letter\">d)</span><span>arctg(1) = 45°</span></div></div>", "short": "Ángulos del primer cuadrante", "d": null}, {"n": "65", "q": "<p>Utiliza la calculadora para hallar los ángulos.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>sen α = 0,8192</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>cos β = 0,9396</span></div></div>", "s": "<p>Activamos DEG y usamos sen⁻¹ o cos⁻¹.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>α = arcsen(0,8192) ≈ 55,00°</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>β = arccos(0,9396) ≈ 20,02°</span></div></div>", "short": "Calculadora", "d": null}, {"n": "66", "q": "<p>Decide si existe algún ángulo cuyas razones trigonométricas puedan tomar estos valores.</p><div class=\"partsgrid\"><div class=\"item\"><span class=\"letter\">a)</span><span>sen α = <span class=\"frac\"><span>3</span><span>2</span></span></span></div><div class=\"item\"><span class=\"letter\">b)</span><span>cos α = π</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>sen α = <span class=\"frac\"><span>2</span><span>5</span></span></span></div><div class=\"item\"><span class=\"letter\">d)</span><span>tg α = 0,5</span></div></div>", "s": "<p>Seno y coseno solo toman valores entre −1 y 1  ·  la tangente admite cualquier valor real.</p><div class=\"partsgrid\"><div class=\"item\"><span class=\"letter\">a)</span><span>No, 1,5 &gt; 1.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>No, π &gt; 1.</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>Sí, por ejemplo α = arcsen(0,4) ≈ 23,58°.</span></div><div class=\"item\"><span class=\"letter\">d)</span><span>Sí, por ejemplo α = arctg(0,5) ≈ 26,57°.</span></div></div>", "short": "Valores posibles", "d": null}, {"n": "85", "q": "<p>Identifica el ángulo determinado por cada punto de la circunferencia goniométrica y halla sus razones trigonométricas.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>A (<span class=\"frac\"><span>1</span><span>2</span></span>, −<span class=\"frac\"><span>√3</span><span>2</span></span>)</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>B (<span class=\"frac\"><span>√2</span><span>2</span></span>, <span class=\"frac\"><span>√2</span><span>2</span></span>)</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>C (−<span class=\"frac\"><span>√3</span><span>2</span></span>, <span class=\"frac\"><span>1</span><span>2</span></span>)</span></div></div>", "s": "<p>Las coordenadas son (cos α, sen α). Calculamos el ángulo principal y corregimos según el cuadrante.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>IV: α = 360° − 60° = 300°  ·  sen = −<span class=\"frac\"><span>√3</span><span>2</span></span>, cos = <span class=\"frac\"><span>1</span><span>2</span></span>, tg = −√3.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>I: α = 45°  ·  sen = cos = <span class=\"frac\"><span>√2</span><span>2</span></span>, tg = 1.</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>II: α = 150°  ·  sen = <span class=\"frac\"><span>1</span><span>2</span></span>, cos = −<span class=\"frac\"><span>√3</span><span>2</span></span>, tg = −<span class=\"frac\"><span>√3</span><span>3</span></span>.</span></div></div>", "short": "Circunferencia goniométrica", "d": null}, {"n": "91", "q": "<p>Calcula todos los ángulos que verifiquen estas igualdades.</p><div class=\"partsgrid\"><div class=\"item\"><span class=\"letter\">a)</span><span>sen α = cos α</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>sen α = 1 − sen α</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>sen α − tg α = 0</span></div><div class=\"item\"><span class=\"letter\">d)</span><span>sen² α = 1</span></div><div class=\"item\"><span class=\"letter\">e)</span><span>sen α + cos (90° − α) = 1</span></div><div class=\"item\"><span class=\"letter\">f)</span><span>sen² α − 2 sen α + 1 = 0</span></div></div>", "s": "<p>Expresamos todas las soluciones en grados, con k entero.</p><div class=\"partsgrid\"><div class=\"item\"><span class=\"letter\">a)</span><span>tg α = 1 → α = 45° + 180°k.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>2 sen α = 1 → α = 30° + 360°k o 150° + 360°k.</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>sen α = tg α → sen α(cos α − 1) = 0 (cos α ≠ 0) → α = 180°k.</span></div><div class=\"item\"><span class=\"letter\">d)</span><span>sen α = ±1 → α = 90° + 180°k.</span></div><div class=\"item\"><span class=\"letter\">e)</span><span>cos(90° − α) = sen α → mismas soluciones que b).</span></div><div class=\"item\"><span class=\"letter\">f)</span><span>(sen α − 1)² = 0 → α = 90° + 360°k.</span></div></div>", "short": "Ecuaciones trigonométricas", "d": null}, {"n": "92", "q": "<p>Halla el ángulo α.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>Triángulo rectángulo de hipotenusa 8 cm y cateto opuesto a α de 3 cm.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>Triángulo rectángulo con cateto opuesto a α de 8 cm y contiguo de 2 cm.</span></div></div>", "s": "<div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>sen α = <span class=\"frac\"><span>3</span><span>8</span></span> → α = arcsen(<span class=\"frac\"><span>3</span><span>8</span></span>) ≈ 22,02°.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>tg α = <span class=\"frac\"><span>8</span><span>2</span></span> = 4 → α = arctg(4) ≈ 75,96°.</span></div></div>", "short": "Ángulos de un triángulo", "d": null}, {"n": "118", "q": "<p>MATEMÁTICAS Y… OCIO. Una pista de bolos suele medir 15,5 m de largo y 1,7 m de ancho. Si lanzas una bola desde el centro del inicio de la pista, ¿qué ángulo puede desviarse sin salirse?</p>", "s": "<p>La mitad del ancho es 1,7 ÷ 2 = 0,85 m.</p><p>tg α = <span class=\"frac\"><span>0,85</span><span>15,5</span></span>.</p><p>α = arctg(<span class=\"frac\"><span>0,85</span><span>15,5</span></span>) ≈ 3,14°. Puede desviarse como máximo 3,14° a cada lado (se idealiza la bola como un punto).</p>", "short": "Pista de bolos", "d": null}, {"n": "119", "q": "<p>MATEMÁTICAS Y… DEPORTE. Las rampas en los circuitos de motocross se utilizan para realizar saltos. Al hacerlo, los pilotos pueden ganar tiempo y ventaja sobre sus oponentes. Además, los saltos suelen ser espectaculares y aumentan la emoción de la prueba. Cuanto mayor sea la inclinación de la rampa, mayor será la distancia del salto. Para salvar un foso de 20 m de ancho, y que la moto alcance una altura de 5 m justo en la mitad del foso, ¿qué grado de inclinación debería tener la rampa?</p>", "s": "<p>Según el modelo geométrico del ejercicio, la mitad del foso mide 10 m y la altura es 5 m.</p><p>tg α = <span class=\"frac\"><span>5</span><span>10</span></span> = 0,5.</p><p>α = arctg(0,5) ≈ 26,57°. Es una idealización trigonométrica, no un cálculo real de una trayectoria parabólica.</p>", "short": "Rampa de motocross", "d": null}, {"n": "37", "q": "<p>Resuelve los siguientes triángulos rectángulos.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>Hipotenusa 7 cm y cateto 4 cm.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>Hipotenusa 11 cm y cateto 6 cm.</span></div></div>", "s": "<p>Llamamos α al ángulo contiguo al cateto conocido y β al otro ángulo agudo.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>Cateto = √(7² − 4²) = √33 ≈ 5,74 cm  ·  α = arccos(<span class=\"frac\"><span>4</span><span>7</span></span>) ≈ 55,15°  ·  β ≈ 34,85°.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>Cateto = √(11² − 6²) = √85 ≈ 9,22 cm  ·  α = arccos(<span class=\"frac\"><span>6</span><span>11</span></span>) ≈ 56,94°  ·  β ≈ 33,06°.</span></div></div>", "short": "Resolver dos triángulos", "d": null}, {"n": "93", "q": "<p>Resuelve los siguientes triángulos rectángulos.</p><div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>Tiene dos catetos de 2 y 3 cm.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>Un cateto mide 6 cm y su hipotenusa, 12 cm.</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>Un ángulo mide 35° y su hipotenusa, 10 cm.</span></div></div>", "s": "<div class=\"partslist\"><div class=\"item\"><span class=\"letter\">a)</span><span>Hipotenusa √13 ≈ 3,61 cm  ·  α = arctg(<span class=\"frac\"><span>3</span><span>2</span></span>) ≈ 56,31°  ·  β ≈ 33,69°.</span></div><div class=\"item\"><span class=\"letter\">b)</span><span>Otro cateto √108 ≈ 10,39 cm  ·  α = arccos(<span class=\"frac\"><span>6</span><span>12</span></span>) = 60°  ·  β = 30°.</span></div><div class=\"item\"><span class=\"letter\">c)</span><span>Opuesto = 10 · sen 35° ≈ 5,74 cm  ·  contiguo = 10 · cos 35° ≈ 8,19 cm  ·  otro ángulo 55°.</span></div></div><p>En los tres casos, el tercer ángulo es 90°.</p>", "short": "Resolver tres triángulos", "d": null}];
+
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+let current=0,swapped=false;
+const slides=[{kind:'cover'},...entries.flatMap((e,i)=>[{kind:'q',e,i},{kind:'s',e,i}])];
+function diagram(cv){
+ const d=JSON.parse(cv.dataset.d),[mode,a,b,distance,sep,near,far]=d;
+ const c=cv.getContext('2d'),X='#1768bc',H='#a03982',G='#177d52',O='#b65b10',INK='#173b80';
+ const rad=a=>a*Math.PI/180,tan=a=>Math.tan(rad(a));
+ const line=(x,y,u,v,col,w=5,dash=[])=>{c.beginPath();c.setLineDash(dash);c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke();c.setLineDash([])};
+ const txt=(s,x,y,col=INK,size=27,align='center')=>{c.font='bold '+size+'px Arial';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)};
+ const dim=(x,u,y,s)=>{line(x,y,u,y,X,2);line(x,y-7,x,y+7,X,2);line(u,y-7,u,y+7,X,2);txt(s,(x+u)/2,y+22,X,25)};
+ const arc=(x,y,r,p,q,col)=>{c.beginPath();c.arc(x,y,r,p,q);c.lineWidth=4;c.strokeStyle=col;c.stroke()};
+ const rect=(x,y,dir)=>{line(x+dir*20,y,x+dir*20,y-20,INK,2);line(x+dir*20,y-20,x,y-20,INK,2)};
+ c.clearRect(0,0,800,540);
+ if(mode==='same'||mode==='opp'||mode==='flight'){
+   const ta=tan(a),tb=tan(b),op=mode==='opp',flight=mode==='flight';
+   const xx=op?distance*tb/(ta+tb):distance*ta/(tb-ta),hh=xx*(op?ta:tb);
+   const scale=Math.min(560/(op?distance:distance+xx),290/hh);
+   const A=75,B=op?A+distance*scale:A+distance*scale,C=op?A+xx*scale:B+xx*scale,y=flight?105:390,T=flight?y+hh*scale:y-hh*scale;
+   line(A,y,op?B:C,y,X,6);line(C,y,C,T,H,7);line(A,y,C,T,G,6);line(B,y,C,T,O,6);
+   if(flight){arc(A,y,48,0,rad(a),G);arc(B,y,42,0,rad(b),O);txt(a+'°',A+67,y+25,G);txt(b+'°',B+62,y+35,O);txt('h',C+24,(y+T)/2,H,31,'left');dim(A,B,y-58,sep);dim(B,C,y-58,near);txt('Punto observado',C,T+26,INK,24);line(C-20,y,C-20,y+20,INK,2);line(C-20,y+20,C,y+20,INK,2);return}
+   arc(A,y,52,-rad(a),0,G);txt(a+'°',A+73,y-23,G);
+   if(op){arc(B,y,48,Math.PI,Math.PI+rad(b),O);txt(b+'°',B-69,y-23,O);dim(A,C,y+43,near);dim(C,B,y+43,far);dim(A,B,y+88,sep)}
+   else{arc(B,y,48,-rad(b),0,O);txt(b+'°',B+70,y-27,O);dim(A,B,y+43,sep);dim(B,C,y+43,near);dim(A,C,y+88,far)}
+   rect(C,y,-1);txt('h',C+22,(y+T)/2,H,32,'left');txt('A',A,y+15);txt('B',B,y+15);txt('C',C,y+15);return;
+ }
+ if(mode==='eyes'){
+   const scale=87,x=1/(tan(50)-tan(40)),h=2+x*tan(40),l=220,r=l+x*scale,y=458;
+   const z=y-h*scale,hi=y-2*scale,lo=y-scale;
+   line(l,y,r,y,X,6);line(r,y,r,z,H,7);line(l,hi,r,z,G,6);line(l,lo,r,z,O,6);
+   line(l,hi,r,hi,'#adb8ca',2,[9,8]);line(l,lo,r,lo,'#adb8ca',2,[9,8]);line(l,y,l,hi,X,4);
+   txt('2 m',l-12,hi-12,X,25,'right');txt('1 m',l-12,lo+20,X,25,'right');arc(l,hi,48,-rad(40),0,G);arc(l,lo,48,-rad(50),0,O);txt('40°',l+73,hi-23,G,26);txt('50°',l+73,lo-28,O,26);txt('h',r+24,(y+z)/2,H,31,'left');dim(l,r,y+43,'x');return;
+ }
+ if(mode==='road'){
+   const C=80,DX=600,dy=420,AD=10/tan(a),BD=10/tan(b),s=Math.min(325/AD,520/10),A=dy-AD*s,B=dy-BD*s,px=DX-10*s;
+   line(DX,55,DX,470,X,6);line(px,dy,DX,dy,H,6);line(DX,A,px,dy,G,5);line(DX,B,px,dy,O,5);
+   txt('A',DX+28,A);txt('B',DX+28,B);txt('D',DX+28,dy);txt('C',px-25,dy);txt('10 km',(px+DX)/2,dy+27,H,25);txt('20°',DX-42,A+50,G,24);txt('30°',DX-42,B+48,O,24);txt('N',DX,28,INK,24);return;
+ }
+}
+function fit(){
+ let el=stage.querySelector('.sheet');if(!el)return;
+ let v=window.innerWidth, h=window.innerHeight;
+ let recommended=Math.min(38,Math.max(20,v*.0255));
+ if(stage.querySelector('.workpair'))recommended=Math.min(32,Math.max(20,v*.021));
+ if(current>0&&slides[current].kind==='s')recommended=Math.min(recommended,35);
+ el.style.fontSize=recommended+'px';
+ if(v>850){let n=0;while(stage.scrollHeight>stage.clientHeight+3&&recommended>17&&n++<45){recommended-=.5;el.style.fontSize=recommended+'px'}}
+}
+function render(){
+ const s=slides[current];
+ if(s.kind==='cover'){
+ stage.innerHTML='<h1>'+title+'</h1><div class="subtitle">Matemáticas · Tema 6 · 4.º ESO B</div><div class="introgrid">'+entries.map((e,i)=>'<button onclick="go('+ (i*2+1) +')"><span>Ejercicio '+e.n+'</span>'+e.short+'</button>').join('')+'</div>';
+ }else{
+ const sol=s.kind==='s', e=s.e;
+ const content='<div class="sheet '+(sol?'solution':'')+'">'+(sol?e.s:e.q)+'</div>';
+ const image=e.d?'<div class="diagram"><canvas width="800" height="540" data-d=\''+JSON.stringify(e.d)+'\'></canvas><div class="graphcaption">Esquema geométrico (no necesariamente a escala)</div></div>':'';
+ stage.innerHTML='<h1>Ejercicio '+e.n+' · '+(sol?'Solución':'Enunciado')+'</h1><div class="subtitle">'+title+' · 4.º ESO B</div>'+(image?'<div class="workpair">'+content+image+'</div>':content);
+ stage.querySelectorAll('canvas').forEach(diagram);
+ }
+ stage.scrollTop=0;fit();
+ $('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=true;$('back').disabled=true;$('reset').disabled=true;
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span>Diapositiva '+(i+1)+'</span>'+(s.kind==='cover'?'Índice de ejercicios':'Ejercicio '+s.e.n+' · '+(s.kind==='q'?'Enunciado':'Solución'))+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1)});
+window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+</script></body></html>
