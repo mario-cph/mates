@@ -1,0 +1,300 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistemas con paréntesis y denominadores · 2.º ESO</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eaf2ff,#fff);color:#172033;overflow:hidden}#stage{height:calc(100dvh - 84px);padding:2.4vh 4vw;overflow:auto}h1{font-size:clamp(28px,3.3vw,54px);color:#173b80;margin:0 0 1.5vh}h2{font-size:clamp(19px,2vw,29px);color:#246bfd;margin:0 0 1.5vh}.hero{height:70%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hero h1{font-size:clamp(42px,5vw,75px)}.lead{font-size:clamp(20px,2.4vw,36px);font-weight:750;margin:1vh 0 2vh}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh 1.5vw}.card{background:white;border:2px solid #dce7fc;border-radius:17px;padding:2vh 2vw;font-size:clamp(20px,2.1vw,32px);font-weight:650;line-height:1.35}.theory{background:#fff1a8;border-color:#e9d67a}.eq{font-size:clamp(29px,3.4vw,53px);font-weight:800;color:#173b80;background:white;padding:1.4vh 2vw;border-radius:16px;display:inline-block;margin-bottom:1vh}.step{display:none;background:white;border-left:8px solid #ef8b2c;border-radius:12px;padding:1.15vh 1.5vw;margin:1vh 0;animation:show .2s ease}.step.show{display:flex;align-items:center;gap:2vw}.step:last-child{border-color:#20a36a;background:#e8fff3}.math{font-size:clamp(23px,2.65vw,39px);font-weight:850;min-width:40%}.why{font-size:clamp(16px,1.35vw,22px);color:#45516a}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:2px solid;padding:0 .2em .07em}.frac>span:last-child{padding:.07em .2em 0}button{border:0;border-radius:11px;background:#173b80;color:white;font-size:clamp(14px,1.1vw,19px);font-weight:800;padding:12px 15px;cursor:pointer}button:disabled{opacity:.35}#left,#right{display:flex;gap:8px;align-items:center}#count{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);color:#6b7791;font-size:14px}#bar{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#246bfd,#8057d5);transition:width .2s}#overlay{display:none;position:fixed;inset:0;background:#eaf2fff5;z-index:5;padding:3vh 5vw;overflow:auto}#overlay.open{display:block}#links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#links button{text-align:left;background:white;color:#173b80;border:2px solid #dce7fc}.green{background:#20a36a}.purple{background:#8057d5}.orange{background:#ef8b2c}.muted{background:#63718c}#left,#right{position:relative}#count{pointer-events:none}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.cards{grid-template-columns:1fr}.step.show{display:block}.math{min-width:0}#stage{height:calc(100dvh - 110px)}button{padding:9px}}.footer{position:fixed;bottom:0;left:0;right:0;height:92px;display:flex;align-items:center;padding:0 19px;background:transparent;z-index:50;gap:10px}.controls{display:flex;gap:9px;align-items:center}.left{margin-right:auto}.right{margin-left:auto}.footer.swapped .right{order:-1;margin-left:0;margin-right:auto}.footer.swapped .left{order:2;margin-right:0;margin-left:auto}.footer.swapped .middle{order:1}.middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.counter{font-size:20px;font-weight:bold;color:#1d417b;white-space:nowrap}.btn{width:52px;height:52px;border:0;border-radius:13px;background:#2c73c7;color:white;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 4px 11px #183b6d2b}.btn:disabled{opacity:.28;cursor:default}.btn.menu{background:#19335f}.btn.swap{background:#7161aa;font-size:22px;width:43px;height:43px}.progress{position:fixed;bottom:0;left:0;height:5px;background:linear-gradient(90deg,#1886e7,#8055c4);transition:width .2s;z-index:70}@media(max-width:850px){.footer{height:120px}.btn{width:44px;height:44px;font-size:23px}.controls{gap:4px}.middle{bottom:73px}.counter{font-size:15px}#stage{height:calc(100dvh - 120px)}} @media(min-width:851px){#stage{height:calc(100dvh - 92px)}} #overlay{z-index:100}.footer .btn{padding:2px 6px;font-family:Arial,sans-serif}.footer{justify-content:normal;border:0;flex-wrap:nowrap}.footer .middle{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+/* Área de contenido independiente de la botonera fija. */
+#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:#487bc0 #e1eaf8;padding-bottom:24px}
+#stage::-webkit-scrollbar{width:16px;height:16px}#stage::-webkit-scrollbar-thumb{background:#487bc0;border:3px solid #e1eaf8;border-radius:12px}#stage::-webkit-scrollbar-track{background:#e1eaf8}
+.stepGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}.stepGrid .step{margin:0;min-width:0}.stepGrid .step.show{display:flex}.stepGrid .math{min-width:0}.stepGrid .why{min-width:0;overflow-wrap:break-word}.frac{white-space:nowrap}
+@media(min-width:1050px){.stepGrid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.stepGrid.long .step.show{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 15px}.stepGrid.long .math{font-size:clamp(23px,2.1vw,39px);max-width:100%;overflow-wrap:normal}.stepGrid.long .why{font-size:clamp(16px,1.3vw,23px)}.stepGrid.long .step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:850px){#stage{height:calc(100vh - 120px);height:calc(100dvh - 120px)}.stepGrid .step.show{display:block}}
+
+:root{--blue:#1768bc;--purple:#a03982;--orange:#e67e22;--green:#177d52;--ink:#173b80}
+body{background:linear-gradient(135deg,#eaf2ff,#fff)}
+#stage{padding:2vh 4vw 1.4vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.5vh}
+.pair{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:2vw;align-items:start}
+.visual{background:white;border:2px solid #dce7fc;border-radius:20px;min-width:0;padding:1vh 1vw;text-align:center}
+.visual canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 230px);object-fit:contain}
+.copy{display:grid;gap:1.3vh;min-width:0}
+.box{border-radius:16px;padding:1.6vh 1.6vw;background:white;border:2px solid #dce7fc;font-size:clamp(20px,2.1vw,34px);line-height:1.34}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box b{color:var(--ink)}.note{background:#fff4bb;border-color:#e8d480}
+.blue{color:var(--blue)}.violet{color:var(--purple)}.orangeText{color:var(--orange)}.greenText{color:var(--green)}
+.formula{font-size:clamp(26px,3vw,50px);font-weight:850;color:var(--ink);text-align:center;line-height:1.3}
+.formula.big{font-size:clamp(31px,3.8vw,64px)}
+.small{font-size:clamp(17px,1.6vw,27px);line-height:1.35}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw 1.7vh;font-size:clamp(16px,1.35vw,23px);font-weight:750;margin:.7vh 0}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:20px;height:7px;border-radius:5px;background:var(--swatch)}
+.grad{color:var(--blue);font-weight:850}.rad{color:var(--purple);font-weight:850}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.04;font-size:.88em;margin:0 .12em;white-space:nowrap}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .19em .1em}.frac>span:last-child{padding:.1em .19em 0}
+.guided-label{color:#246bfd;font-size:clamp(17px,1.45vw,26px);font-weight:850;margin:0 0 1vh}
+.task{font-size:clamp(25px,2.6vw,43px);font-weight:850;color:var(--ink);margin:0 0 1vh}
+.gsteps{display:grid;gap:.8vh}
+.gstep{display:none;background:white;border-left:7px solid #ef8b2c;border-radius:12px;padding:1vh 1.2vw;min-width:0}
+.gstep.shown{display:block;animation:show .2s ease}.gstep.final{background:#e8fff3;border-color:#20a36a}
+.gstep p{font-size:clamp(16px,1.45vw,24px);line-height:1.25;color:#45516a;margin:.2vh 0 .6vh}
+.gstep .mathline{color:#173b80;font-weight:850;font-size:clamp(23px,2.55vw,42px);line-height:1.25;overflow-wrap:normal}
+.cancel{text-decoration:line-through;text-decoration-color:#c33442;text-decoration-thickness:2px;color:#77839a}
+.graphcaption{font-size:clamp(19px,2.05vw,34px);font-weight:850;color:var(--ink);margin:.7vh 0}
+.equivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 1vw}
+.mini{background:white;border:2px solid #dce7fc;border-radius:14px;text-align:center;padding:.5vh .4vw;min-width:0}
+.mini canvas{width:100%;height:auto;max-height:24vh;object-fit:contain;display:block}
+.mini .formula{font-size:clamp(21px,2.15vw,36px);line-height:1.05}
+.mini .formula .frac{font-size:.77em}
+.slider{width:100%;accent-color:var(--blue);height:34px;cursor:pointer;margin:1vh 0}
+.preset{display:flex;flex-wrap:wrap;gap:8px}.preset button{background:#dce7fc;color:#173b80;font-size:clamp(16px,1.5vw,25px);padding:10px 15px}
+.exercisegrid{display:grid;grid-template-columns:1fr 1fr;gap:1vw 1.4vh}.exercisegrid .box{font-size:clamp(19px,2.1vw,33px);padding:1.2vh 1.4vw}
+.exrow{display:flex;align-items:center;gap:.7em;margin:1.1vh 0;min-height:1.45em}.exnum{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;color:#fff;background:#173b80;font-size:.75em;font-weight:850}.solution .exrow{margin:.5vh 0;min-height:1.15em;font-size:clamp(18px,1.85vw,31px)}
+.coverwrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2vw;height:100%}.coverwrap h1{font-size:clamp(45px,6vw,94px)!important;line-height:1.1}.coverwrap .visual{background:transparent;border:0}
+#links button{background:#173b80;color:white;text-align:left;border:0;min-height:60px;font-size:clamp(16px,1.4vw,25px)}
+#links button .indexnum{display:block;color:#a8daff;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+.footer{height:92px}#stage{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+@media(max-width:850px){#stage{height:calc(100dvh - 120px)}.footer{height:120px}.pair,.coverwrap{grid-template-columns:1fr}.coverwrap{height:auto}.equivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercisegrid{grid-template-columns:1fr}.visual canvas{max-height:360px}.middle{bottom:73px}#links{grid-template-columns:1fr 1fr}}
+@media(max-height:700px) and (min-width:851px){#stage h1{margin-bottom:.8vh}.gstep{padding:.8vh 1vw}.box{padding:1vh 1.2vw}.visual canvas{max-height:calc(100dvh - 195px)}}
+
+:root{--op:#a03982;--ad:#1768bc;--hip:#177d52;--tan:#c65c13}
+.op{color:var(--op);font-weight:850}.ad{color:var(--ad);font-weight:850}.hip{color:var(--hip);font-weight:850}.tan{color:var(--tan);font-weight:850}
+.formula .frac{font-size:.84em}.ratioList{display:grid;gap:1vh}.ratioLine{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;font-size:clamp(23px,2.4vw,39px);font-weight:800}.ratioLine .frac{text-align:center}.ratioLine>span:last-child{text-align:center}
+.liveRead{display:grid;gap:.45vh}.liveRead .ratioLine{font-size:clamp(20px,2.1vw,36px);padding:.5vh 0;border-bottom:1px solid #dce7fc}.liveRead .ratioLine:last-child{border:0}.valueangle{font-size:clamp(28px,3vw,45px);color:var(--ink);font-weight:850;display:flex;justify-content:space-between;align-items:center}.valueangle label{font-size:.68em}.slider{touch-action:pan-x}
+.livecontrols{padding:.8vh 1.4vw}.livecontrols .preset button{padding:7px 12px}.livecontrols .slider{margin:0}.livecontrols .preset{gap:6px}
+.helptext{font-size:clamp(16px,1.5vw,25px);line-height:1.3;padding:1vh 1.3vw}
+.visual canvas{max-height:calc(100dvh - 230px)}
+.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.4vw,25px)}.examples .gstep{padding:.8vh 1vw}.task{font-size:clamp(22px,2.2vw,38px)}.exercisegrid .box{font-size:clamp(19px,1.9vw,31px)}.exercisegrid .exrow{align-items:flex-start}.solution .exrow{font-size:clamp(18px,1.65vw,28px)}
+.ratTable{width:100%;border-collapse:collapse;font-size:clamp(25px,3vw,48px);text-align:center;background:white;border-radius:16px;overflow:hidden}.ratTable th,.ratTable td{border:2px solid #dce7fc;padding:1.1vh .8vw}.ratTable th{background:#e2edff;color:#173b80}.ratTable th:first-child{width:30%}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 205px)}.livecontrols .slider{height:25px}.livecontrols .preset button{padding:5px 8px}.box{padding:1vh 1.2vw}.examples .gstep{padding:.55vh 1vw}}
+.solutions .box{overflow-wrap:normal}.ratioLine>span{min-width:0}.solution .exrow .frac{font-size:.77em}.solution .exrow{margin:.5vh 0}.solution .box{padding:.8vh 1vw}
+:root{--sin:#a03982;--cos:#1768bc;--tang:#b65b10;--alpha:#b85b12;--beta:#177d52}
+.sin{color:var(--sin);font-weight:850}.cos{color:var(--cos);font-weight:850}.tang{color:var(--tang);font-weight:850}.alpha{color:var(--alpha);font-weight:850}.beta{color:var(--beta);font-weight:850}
+.pos{color:#177d52;font-weight:850}.neg{color:#b62d3e;font-weight:850}.zero{color:#53647c;font-weight:850}
+.mathcol{display:grid;gap:.8vh}.mathcol .formula{text-align:left;font-size:clamp(23px,2.4vw,40px)}.formula.compact{font-size:clamp(22px,2.3vw,39px)}
+.anglegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1vw}.anglecard{background:white;border:2px solid #dce7fc;border-radius:13px;padding:.9vh 1vw;font-size:clamp(20px,2vw,33px);line-height:1.28}.anglecard b{color:#173b80}
+.signs{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center;background:white;border-radius:14px;overflow:hidden;font-size:clamp(20px,2.1vw,36px)}.signs td,.signs th{padding:1.05vh .6vw;border:2px solid #dce7fc}.signs th{background:#e2edff;color:#173b80}.signs td:first-child{font-weight:800}.signs.axes{font-size:clamp(19px,1.9vw,31px)}.signs.axes td,.signs.axes th{padding:.75vh .5vw}
+.liveRead .ratioLine{font-size:clamp(19px,2vw,34px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.liveRead .ratioLine>span:last-child{text-align:right}.liveRead .small{font-size:clamp(15px,1.35vw,22px)}
+.graphcaption{font-size:clamp(19px,1.9vw,30px)}.visual canvas{max-height:calc(100dvh - 225px)}
+.compareLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:clamp(15px,1.3vw,22px);font-weight:750;margin:.3vh 0}.sampleLine{display:inline-block;width:25px;border-top:4px solid currentColor;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}
+.examples .task{font-size:clamp(21px,2.1vw,36px)}.examples .gstep .mathline{font-size:clamp(22px,2.2vw,39px)}.examples .gstep p{font-size:clamp(16px,1.35vw,24px)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh}.rulegrid .box{font-size:clamp(19px,2vw,31px)}
+.solution .exrow{font-size:clamp(17px,1.65vw,28px)}.solution .exrow .frac{font-size:.82em}
+.qnote{font-size:clamp(16px,1.5vw,25px);line-height:1.28}
+@media(max-height:700px) and (min-width:851px){.visual canvas{max-height:calc(100dvh - 200px)}.livecontrols .preset button{padding:5px 9px}.liveRead .ratioLine{padding:.3vh 0}}
+
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin:1vh 0}
+.idcard{background:white;border:2px solid #dce7fc;border-radius:16px;padding:1.6vh 1vw;text-align:center;min-width:0}
+.idcard .formula{font-size:clamp(23px,2.6vw,43px)}.idcard h2{margin-bottom:1vh}
+.idcard:nth-child(1){border-top:7px solid #b65b10}.idcard:nth-child(2){border-top:7px solid #1768bc}.idcard:nth-child(3){border-top:7px solid #177d52}
+.proof .formula{font-size:clamp(22px,2.4vw,40px);margin:.45vh 0}.proof .box{padding:1.1vh 1.4vw}
+.proof .small{font-size:clamp(17px,1.5vw,25px)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5vw;margin:.6vh 0}
+.resultCell{border:2px solid #dce7fc;background:#fff;border-radius:10px;padding:.6vh .3vw;text-align:center;font-size:clamp(18px,1.8vw,30px);font-weight:750}
+.resultCell .frac{font-size:.9em}.resultCell b{display:block;font-size:.75em;margin-bottom:.3vh}
+.identitybox{background:#e8fff3;border-color:#a6dfc3}.ratioLine .frac{font-size:.85em}
+.exgrid .box{padding:1.1vh 1.3vw}.examples .gstep .mathline{font-size:clamp(21px,2vw,37px)}
+.examples .gstep p{font-size:clamp(16px,1.35vw,23px)}
+.exsol .exrow{display:block;position:relative;padding-left:1.9em;margin:1.2vh 0}.exsol .exnum{position:absolute;left:0;top:.2em}
+@media(max-width:850px){.idgrid{grid-template-columns:1fr}}
+
+:root{--h:#a03982;--x:#1768bc;--other:#177d52}
+.h{color:var(--h);font-weight:850}.x{color:var(--x);font-weight:850}.other{color:var(--other);font-weight:850}
+.cards .visual canvas,.anglegrid .visual canvas{max-height:30vh}.cards .visual,.anglegrid .visual{padding:.35vh .35vw}.cards .visual .legend,.anglegrid .visual .legend{font-size:clamp(14px,1.1vw,20px);gap:.5vw}.problem .task{font-size:clamp(20px,1.9vw,33px);line-height:1.25;margin:0 0 1.15vh;color:#172033;font-weight:650}
+.problem{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.8vw}
+.problem .gstep{padding:.75vh .9vw}.problem .gstep p{font-size:clamp(16px,1.28vw,23px);line-height:1.22;margin:0 0 .3vh}.problem .gstep .mathline{font-size:clamp(21px,1.95vw,36px);line-height:1.22}
+.problem .visual{position:sticky;top:0}.problem .visual canvas{max-height:calc(100dvh - 275px)}
+.system{display:inline-grid;grid-template-columns: auto 1fr;align-items:center;text-align:left;gap:8px;vertical-align:middle}.system .brace{font-family:Georgia,serif;font-size:2.8em;line-height:.7;font-weight:400}.system .lines{display:grid;gap:.22em}
+.diagramnote{font-size:clamp(16px,1.4vw,25px);color:#45516a;margin:.5vh 0}
+#stage .coverwrap h1{font-size:clamp(42px,5.3vw,82px)!important}
+.practice .box{font-size:clamp(19px,1.66vw,29px);line-height:1.3}.practice .exrow{margin:.65vh 0;align-items:start}.practice .exrow>div{flex:1}
+@media(max-height:760px) and (min-width:851px){.problem .gstep{padding:.5vh .8vw}.problem .gstep p{font-size:clamp(15px,1.2vw,20px)}.problem .gstep .mathline{font-size:clamp(19px,1.8vw,30px)}.problem .task{font-size:clamp(18px,1.7vw,28px)}}
+@media(max-width:850px){.problem{grid-template-columns:1fr}.problem .visual{position:static}.problem .visual canvas{max-height:330px}}
+
+#stage{padding:2vh 4vw 1vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin:0 0 1.2vh}
+.system{display:inline-grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;vertical-align:middle}
+.system .brace{font-family:Georgia,serif;font-weight:400;font-size:2.6em;line-height:.7;color:#173b80}
+.system .lines{display:grid;gap:.22em;white-space:nowrap;line-height:1.28}
+.eq1{color:#1768bc;font-weight:850}.eq2{color:#c25b13;font-weight:850}.sol{color:#177d52;font-weight:850}
+.graphpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.5vw;align-items:start}
+.graphcard{border:2px solid #dce7fc;background:#fff;border-radius:17px;padding:.65vh .7vw;min-width:0}
+.graphcard canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 200px);object-fit:contain}
+.graphlegend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em 1.1em;font-size:clamp(16px,1.3vw,24px);font-weight:750;margin:.3vh 0}
+.graphlegend span:before{content:"";display:inline-block;width:25px;height:5px;border-radius:6px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leftwork{display:grid;gap:1vh;min-width:0}
+.systembox{background:#fff;border:2px solid #dce7fc;border-radius:14px;padding:.8vh 1vw;font-size:clamp(21px,2.1vw,37px);font-weight:800;text-align:center}
+.workstep{background:#fff;border-left:7px solid #ef8b2c;border-radius:14px;padding:.9vh 1.15vw;min-height:8vh;font-size:clamp(18px,1.8vw,31px);line-height:1.28}
+.workstep b{color:#173b80}
+.workstep.final{background:#e8fff3;border-color:#20a36a}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8vw;align-items:start}
+.tablebox{background:#fff;border:2px solid #dce7fc;border-radius:13px;padding:.6vh .55vw;min-width:0;visibility:hidden}
+.tablebox.on{visibility:visible}
+.tablebox h3{margin:0 0 .4vh;font-size:clamp(17px,1.45vw,26px);white-space:normal}
+.valtable{border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(17px,1.45vw,26px);text-align:center;line-height:1.2}
+.valtable th,.valtable td{border:1px solid #cbd9ee;padding:.45vh .25vw}
+.valtable th{background:#e9f1ff}
+.tablebox.orangeTable .valtable th{background:#fff1df}
+.valtable th:nth-child(2),.valtable td:nth-child(2){width:60%}
+.valtable td{white-space:normal}
+.calclabel{font-size:.84em;font-weight:600;color:#45516a}
+.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 .65vh}
+.stagehead .guided-label{margin:0}
+.stepcount{color:#63718c;font-size:clamp(15px,1.25vw,22px);font-weight:750}
+.caseGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+.caseCard{background:#fff;border:2px solid #dce7fc;border-radius:16px;padding:1.2vh .85vw;text-align:center;min-width:0}
+.caseCard h2{color:#173b80;font-size:clamp(21px,2vw,34px);margin:.3vh 0}
+.caseCard canvas{width:100%;height:auto;max-height:29vh;object-fit:contain}
+.caseCard p{font-size:clamp(17px,1.55vw,26px);line-height:1.22;margin:.5vh 0}
+.caseCard .tag{font-weight:850;color:#177d52;background:#e8fff3;border-radius:9px;padding:.5vh .4vw}
+.classwork .gsteps{gap:.7vh}
+.classwork .gstep{padding:.75vh .9vw}
+.classwork .gstep p{font-size:clamp(16px,1.4vw,25px)}
+.classwork .gstep .mathline{font-size:clamp(20px,1.9vw,34px)}
+.classwork .graphcard canvas{max-height:calc(100dvh - 225px)}
+.practiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1vw}
+.practiceItem{background:#fff;border:2px solid #dce7fc;border-radius:14px;padding:.8vh 1.2vw;font-size:clamp(18px,1.7vw,30px);display:flex;align-items:center;gap:.8em;line-height:1.25}
+.practiceItem .system{font-size:.94em}
+.practiceItem .exnum{flex:none}
+.answerItem{background:#e8fff3;border-color:#b9e6ce}
+.answerItem .sol{font-size:1.02em}
+.note{font-size:clamp(18px,1.75vw,29px)}
+@media(max-height:760px) and (min-width:851px){.graphcard canvas{max-height:calc(100dvh - 195px)}.workstep{font-size:clamp(16px,1.45vw,24px);padding:.6vh .8vw}.valtable{font-size:clamp(15px,1.22vw,21px)}.tablebox h3{font-size:clamp(15px,1.3vw,22px)}.tablebox{padding:.45vh .4vw}.systembox{font-size:clamp(20px,1.9vw,31px)}.classwork .gstep .mathline{font-size:clamp(19px,1.65vw,28px)}}
+@media(max-width:850px){.graphpair,.caseGrid,.practiceGrid{grid-template-columns:1fr}.graphcard canvas{max-height:420px}.caseCard canvas{max-height:260px}}
+
+#stage{padding:2vh 3.1vw 1.5vh}
+#stage h1{font-size:clamp(28px,3vw,54px);margin-bottom:1vh}
+.covermath{background:white;border:2px solid #dce7fc;border-radius:20px;text-align:center;padding:2vh 1vw}.covermath .formula{font-size:clamp(23px,2.4vw,42px)}.downarrow{font-size:2.4em;font-weight:850;color:#8057d5;margin:.8vh}.resultbanner{color:#177d52;background:#e8fff3;border-radius:13px;font-size:clamp(23px,3vw,42px);font-weight:850;padding:1vh}
+.strategy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vh 1.3vw;margin-bottom:1.5vh}.strategycard{display:flex;align-items:flex-start;gap:.8em;background:white;border:2px solid #dce7fc;border-radius:17px;font-size:clamp(20px,2.15vw,34px);padding:2vh 1.4vw;line-height:1.3}.strategycard h2{color:#173b80;margin:0 0 .4vh;font-size:1.03em}.strategycard p{margin:0}.strategycard .exnum{flex:none}
+.signcards,.denomtheory{margin-bottom:1vh}.signcards .box,.denomtheory .box{font-size:clamp(18px,1.8vw,30px);padding:1.2vh 1.4vw}.signcards .formula,.denomtheory .formula{margin:.65vh 0;font-size:clamp(24px,2.4vw,40px)}
+.processgrid{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);align-items:start;gap:1.5vw}.workcolumn,.explcolumn{display:grid;gap:1vh;min-width:0}.origbox,.currentbox,.explainbox{background:#fff;border:2px solid #dce7fc;border-radius:15px;padding:1.4vh 1.3vw;min-width:0}.origbox{font-size:clamp(19px,1.85vw,30px);text-align:center}.paneltitle{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:clamp(15px,1.3vw,23px);font-weight:800;color:#53647c;text-align:left;margin-bottom:.6vh}.currentbox{border-left:7px solid #ef8b2c;text-align:center;min-height:22vh}.currentbox.final{background:#e8fff3;border-color:#20a36a}.currentbox.final .paneltitle{color:#177d52}
+#currentmath{font-size:clamp(24px,2.6vw,46px);font-weight:800;line-height:1.35;color:#173b80;min-width:0}#currentmath .system{font-size:.92em;max-width:100%}.system .lines{white-space:normal;gap:.55em}.system .lines>span{display:block}.system .brace{font-size:2.6em}.frac{font-size:.9em}.orangeText{color:#c25b13}.calcstack{display:grid;gap:.65vh;text-align:center}.calcstack div{max-width:100%}.calcstack div:last-child{font-weight:850}
+.explainbox{border-left:7px solid #246bfd;font-size:clamp(20px,2.05vw,33px);line-height:1.33}.explainbox h2{font-size:1.02em;color:#173b80;margin:0 0 .7vh}.explainbox p{margin:0}.timeline{display:grid;gap:.45vh;margin:0;padding:1vh 1.1vw 1vh 2.5em;background:#edf3ff;border-radius:14px;color:#53647c;font-size:clamp(16px,1.45vw,24px);line-height:1.25}.timeline li{padding:.35vh .35vw}.timeline li.done{color:#177d52}.timeline li.active{color:#173b80;background:#d6e5ff;border-radius:6px;font-weight:850}.timeline li.active::marker{font-weight:850;color:#246bfd}
+.verticalsum{display:inline-grid;text-align:right;gap:.25em;position:relative;padding-left:1.1em;font-variant-numeric:tabular-nums}.verticalsum>div{position:relative}.verticalsum .plus{position:absolute;left:-1.1em;color:#b62d3e;font-weight:900}.sumresult{border-top:3px solid #173b80;color:#177d52;padding-top:.12em}
+.practiceGrid{gap:1.2vh 1vw}.practiceItem{font-size:clamp(21px,2.1vw,36px);padding:1vh 1.2vw;min-height:11vh}.answergrid .practiceItem{font-size:clamp(17px,1.55vw,27px);padding:.8vh .9vw;align-items:flex-start}.answergrid .practiceItem>div{width:100%;min-width:0}.answergrid .system .lines{gap:.15em}.answerText{font-size:.9em;line-height:1.25;margin:.45vh 0;color:#45516a}.answergrid .sol{font-size:1.04em}
+@media(min-width:851px) and (max-height:760px){.origbox{font-size:clamp(19px,1.7vw,28px);padding:1vh 1vw}.currentbox,.explainbox{padding:1vh 1vw}#currentmath{font-size:clamp(23px,2.2vw,37px)}.explainbox{font-size:clamp(18px,1.8vw,28px)}.timeline{font-size:clamp(15px,1.25vw,21px);gap:.1vh}.answergrid .practiceItem{font-size:clamp(16px,1.4vw,24px)}.practiceItem{min-height:10vh}.signcards .box,.denomtheory .box{font-size:clamp(17px,1.6vw,26px)}}
+@media(max-width:850px){.processgrid,.strategy{grid-template-columns:1fr}.timeline{font-size:18px}.coverwrap{height:auto}.practiceGrid{grid-template-columns:1fr}#currentmath{font-size:clamp(22px,4vw,35px)}}
+.verticalsum{padding-left:0;gap:.22em}.verticalsum .sumrow{display:grid;grid-template-columns:1.1em max-content max-content .8em max-content;gap:.27em;align-items:center;text-align:right}.verticalsum .plus{position:static}.verticalsum .sumrow>span:nth-child(4){text-align:center}.verticalsum .sumresult{border-top:3px solid #173b80}.verticalsum{display:inline-grid;grid-template-columns:auto max-content max-content auto max-content}.verticalsum .sumrow{grid-column:1/-1;grid-template-columns:subgrid}
+.verticalsum{display:inline-table;border-collapse:collapse;border-spacing:0;padding:0}.verticalsum .sumrow{display:table-row}.verticalsum .sumrow>span{display:table-cell;padding:.12em .17em;text-align:right}.verticalsum .sumresult>span{border-top:3px solid #173b80;padding-top:.12em}.verticalsum .plus{position:static;color:#b62d3e}
+#back{background:#8057d5}#reset{background:#63718c}#nextStep{background:#246bfd}.counter{font-size:15px;color:#6b7791;font-weight:600}.footer .middle{bottom:12px}.footer #swap{align-self:center}.footer .middle{gap:10px}#stage{scrollbar-gutter:stable}.practiceGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.answergrid .practiceItem{font-size:clamp(17px,1.65vw,28px)}.practiceGrid .practiceItem{min-width:0}.timeline li{padding:.25vh .3vw}.timeline{gap:.15vh}.practiceGrid .system{font-size:1em}.answergrid .system{font-size:.96em}.practiceItem>div{min-width:0}@media(max-width:850px){.practiceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer .middle{bottom:73px}}@media(max-width:500px){.practiceGrid{grid-template-columns:1fr}}</style></head><body><main id="stage"></main><footer id="footer" class="footer"><div class="controls left"><button id="menu" class="btn menu" title="Índice" aria-label="Índice">☰</button><button id="full" class="btn menu" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div><div class="middle"><span id="counter" class="counter"></span><button id="swap" class="btn swap" title="Intercambiar controles" aria-label="Intercambiar controles">⇄</button></div><div class="controls right"><button id="prev" class="btn" title="Diapositiva anterior" aria-label="Anterior">◀</button><button id="back" class="btn" title="Paso anterior" aria-label="Paso anterior">↶</button><button id="nextStep" class="btn" title="Paso siguiente" aria-label="Paso siguiente">↷</button><button id="reset" class="btn" title="Reiniciar pasos" aria-label="Reiniciar">↺</button><button id="next" class="btn" title="Diapositiva siguiente" aria-label="Siguiente">▶</button></div></footer><div id="progress" class="progress"></div><div id="overlay"><button onclick="index()" style="float:right">Cerrar ✕</button><h1>Índice de diapositivas</h1><div id="links"></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+const F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const eq=(a,b)=>'<span class="system"><span class="brace">{</span><span class="lines"><span class="eq1">'+a+'</span><span class="eq2">'+b+'</span></span></span>';
+const b=s=>'<span class="blue">'+s+'</span>',o=s=>'<span class="orangeText">'+s+'</span>',g=s=>'<span class="sol">'+s+'</span>';
+const box=(x,cls='')=>'<div class="box '+cls+'">'+x+'</div>';
+const formula=x=>'<div class="formula compact">'+x+'</div>';
+const stack=(...lines)=>'<div class="calcstack">'+lines.map(l=>'<div>'+l+'</div>').join('')+'</div>';
+const sum=(a,b,c)=>{
+const row=(str,cls,plus='')=>{let [lhs,rhs]=str.split(' = '),m=lhs.match(/^(.*?x)(?: ([+−]) (.*?y))?$/);return '<div class="sumrow '+cls+'"><span class="plus">'+plus+'</span><span>'+m[1]+'</span><span>'+(m[2]?m[2]+' '+m[3]:'')+'</span><span>=</span><span>'+rhs+'</span></div>'};return '<div class="verticalsum">'+row(a,'')+row(b,'','+')+row(c,'sumresult')+'</div>';
+};
+const plain=(title,html)=>({title,kind:'plain',html});
+const ex=(title,initial,steps)=>({title,kind:'example',initial,steps});
+const p1=eq('2(x + y) = 10','x − (y − 1) = 2'),s1=eq('x + y = 5','x − y = 1');
+const p2=eq(F('x',2)+' + '+F('y',3)+' = 3','x − y = 1'),s2=eq('3x + 2y = 18','x − y = 1');
+const p3=eq(F('x + y',3)+' − '+F('y',2)+' = 1','2(x − y) = 4'),s3=eq('2x − y = 6','x − y = 2');
+const practice=[
+[eq('2(x + y) = 12','x − y = 2'),eq('x + y = 6','x − y = 2'),'Sumamos: 2x = 8. x = 4. y = 4 − 2 = 2.','(4, 2)'],
+[eq('3(x − 1) + y = 12','x − y = 1'),eq('3x + y = 15','x − y = 1'),'Sumamos: 4x = 16. x = 4. y = 4 − 1 = 3.','(4, 3)'],
+[eq(F('x',2)+' + '+F('y',3)+' = 4','x − y = 3'),eq('3x + 2y = 24','x − y = 3'),'x = y + 3. Sustituimos: 5y + 9 = 24. y = 3. x = 6.','(6, 3)'],
+[eq(F('x + y',2)+' = 5',F('x − y',3)+' = 2'),eq('x + y = 10','x − y = 6'),'Sumamos: 2x = 16. x = 8. y = 8 − 6 = 2.','(8, 2)'],
+[eq(F('x + y',3)+' − '+F('y',2)+' = 2','2(x − y) = 8'),eq('2x − y = 12','x − y = 4'),'x = y + 4. Sustituimos: y + 8 = 12. y = 4. x = 8.','(8, 4)'],
+[eq(F('x + 1',2)+' + y = 4','2(x − y) = 2'),eq('x + 2y = 7','x − y = 1'),'x = y + 1. Sustituimos: 3y + 1 = 7. y = 2. x = 3.','(3, 2)']
+];
+const slides=[
+{title:'Sistemas con paréntesis y denominadores',kind:'cover',html:'<div class="coverwrap"><div><div class="guided-label">2.º ESO · TEMA 6 · SISTEMAS DE ECUACIONES</div><h1>Sistemas con paréntesis y denominadores</h1><p class="lead">Primero simplificamos.<br>Después resolvemos.</p></div><div class="covermath">'+formula(p1)+'<div class="downarrow">↓</div>'+formula(s1)+'<div class="downarrow">↓</div><div class="resultbanner">x = 3 &nbsp;·&nbsp; y = 2</div></div></div>'},
+plain('¿Qué debemos hacer?', '<div class="strategy">'+[
+['1','Quitar denominadores','Si hay fracciones, buscamos el mínimo común múltiplo de los denominadores en cada ecuación.'],
+['2','Quitar paréntesis','Multiplicamos cada término del paréntesis por el número o signo que tiene delante.'],
+['3','Simplificar','Agrupamos los términos semejantes y dejamos las incógnitas a un lado del igual y los números al otro.'],
+['4','Resolver','Utilizamos sustitución o reducción. Obtenemos el valor de x y el de y.']
+].map(([n,t,d])=>'<div class="strategycard"><span class="exnum">'+n+'</span><div><h2>'+t+'</h2><p>'+d+'</p></div></div>').join('')+'</div>'+box('Trabajamos cada ecuación por separado hasta que el sistema quede sencillo. Después comprobamos la solución.','note')),
+plain('Cómo quitar paréntesis','<div class="cards signcards">'+
+box('<h2>Un signo + delante</h2>'+formula('+(x − y) = '+g('x − y'))+'Conservamos los signos.')+
+box('<h2>Un signo − delante</h2>'+formula('−(x − y) = '+g('−x + y'))+'Cambiamos todos los signos.')+
+box('<h2>Un número positivo delante</h2>'+formula(o('2')+'(x + y) = '+g('2x + 2y'))+'Multiplicamos cada término por 2.')+
+box('<h2>Un número negativo delante</h2>'+formula(o('−2')+'(x − y) = '+g('−2x + 2y'))+'Multiplicamos cada término por −2.')+'</div>'+box('Atención: '+g('2(x + y) = 2x + 2y')+'. No olvides multiplicar el segundo término.','note')),
+ex('Ejemplo 1 · Eliminar paréntesis',p1,[
+['Multiplicar por 2','Multiplicamos x e y por 2. La segunda ecuación de momento no cambia.',eq(o('2x + 2y')+' = 10','x − (y − 1) = 2')],
+['Quitar el signo menos','El menos delante del paréntesis cambia y por −y y −1 por +1.',eq('2x + 2y = 10','x '+o('− y + 1')+' = 2')],
+['Ordenar la segunda ecuación','Restamos 1 en ambos miembros de la segunda ecuación. Queda 2 − 1 = 1.',eq('2x + 2y = 10','x − y = 1')],
+['Simplificar','Dividimos todos los términos de la primera ecuación entre 2. El sistema está preparado.',s1]
+]),
+ex('Ejemplo 1 · Resolver por reducción',s1,[
+['Sumar las ecuaciones','Al sumar, +y y −y se anulan. Solo queda x.',sum('x + y = 5','x − y = 1','2x = 6')],
+['Calcular x','Dividimos los dos miembros entre 2.',stack('2x = 6','x = '+F(6,2)+' = 3')],
+['Calcular y','Sustituimos x por 3 en la primera ecuación (x + y = 5).',stack('3 + y = 5','y = 5 − 3 = 2')],
+['Comprobar la solución','Sustituimos los valores en las dos ecuaciones de partida. Las dos igualdades se cumplen.',stack('2(3 + 2) = 10 ✓','3 − (2 − 1) = 2 ✓',g('(x, y) = (3, 2)'))]
+]),
+plain('Cómo quitar denominadores','<div class="cards denomtheory">'+
+box('<h2>1. Escribir todos los términos como fracciones</h2>'+formula(F('x',2)+' + '+F('y',3)+' = '+F(3,1))+'El denominador de un término entero es 1.')+
+box('<h2>2. Buscar el denominador común</h2>'+formula('m.c.m. (2, 3, 1) = '+o('6'))+'Escribimos 6 como nuevo denominador de cada término.')+
+box('<h2>3. Calcular los nuevos numeradores</h2>'+formula(F('3 · x',6)+' + '+F('2 · y',6)+' = '+F('6 · 3',6))+'Dividimos 6 entre el denominador anterior y multiplicamos por el numerador anterior.')+
+box('<h2>4. Eliminar los denominadores iguales</h2>'+formula(F('3x',6)+' + '+F('2y',6)+' = '+F(18,6))+formula(g('3x + 2y = 18'))+'Multiplicamos los dos miembros por 6.')+'</div>'),
+ex('Ejemplo 2 · Eliminar denominadores',p2,[
+['Poner denominador 1','Solo la primera ecuación tiene fracciones. Escribimos 3 como una fracción con denominador 1.',eq(F('x',2)+' + '+F('y',3)+' = '+F(3,1),'x − y = 1')],
+['Buscar el m.c.m.','El mínimo común múltiplo de 2, 3 y 1 es 6. Usaremos el 6 para los tres denominadores.',stack('m.c.m. (2, 3, 1) = '+o('6'),F('　',6)+' + '+F('　',6)+' = '+F('　',6))],
+['Calcular los numeradores','6 : 2 = 3, 6 : 3 = 2 y 6 : 1 = 6. Multiplicamos cada numerador por el resultado correspondiente.',eq(F(o('3 · x'),6)+' + '+F(o('2 · y'),6)+' = '+F(o('6 · 3'),6),'x − y = 1')],
+['Hacer las multiplicaciones','Calculamos primero los numeradores. Todavía mantenemos los denominadores.',eq(F('3x',6)+' + '+F('2y',6)+' = '+F('18',6),'x − y = 1')],
+['Quitar los denominadores','Como todos son 6, multiplicamos ambos miembros por 6 y nos quedamos con los numeradores. La segunda ecuación no cambia.',s2]
+]),
+ex('Ejemplo 2 · Resolver por sustitución',s2,[
+['Despejar x','En la segunda ecuación, sumamos y a los dos miembros.',stack('x − y = 1','x = '+o('y + 1'))],
+['Sustituir x','En la primera ecuación escribimos y + 1 donde antes estaba x.',stack('3x + 2y = 18','3('+o('y + 1')+') + 2y = 18')],
+['Quitar paréntesis y agrupar','Multiplicamos por 3 y sumamos los términos con y.',stack('3y + 3 + 2y = 18','5y + 3 = 18','5y = 15')],
+['Calcular y','Dividimos los dos miembros entre 5.',stack('5y = 15','y = '+F(15,5)+' = 3')],
+['Calcular x','Volvemos a la expresión x = y + 1 y sustituimos y por 3.',stack('x = 3 + 1','x = 4')],
+['Comprobar la solución','Comprobamos las dos ecuaciones iniciales. La primera da 2 + 1 = 3 y la segunda da 1.',stack(F(4,2)+' + '+F(3,3)+' = 3 ✓','4 − 3 = 1 ✓',g('(x, y) = (4, 3)'))]
+]),
+plain('Cuando el numerador tiene varios términos', '<div class="cards">'+box('<h2>Numerador completo</h2>'+formula(F('x + y',3))+'La raya de fracción afecta a x e y. El numerador es x + y.')+box('<h2>Al buscar un denominador común</h2>'+formula(F('x + y',3)+' = '+F(o('2(x + y)'),6))+'Multiplicamos todo el numerador por 2, no solamente x.')+box('<h2>Aplicar la distributiva</h2>'+formula(F('2(x + y)',6)+' = '+F(g('2x + 2y'),6))+'Multiplicamos ambos términos por 2.')+box('<h2>Si el numerador se resta</h2>'+formula('−(x + y) = '+g('−x − y'))+'El signo menos afecta a todos sus términos.')+'</div>'),
+ex('Ejemplo 3 · Paréntesis y denominadores',p3,[
+['Escribir el número como fracción','En la primera ecuación, el número 1 tiene denominador 1.',eq(F('x + y',3)+' − '+F('y',2)+' = '+F(1,1),'2(x − y) = 4')],
+['Buscar el m.c.m.','El mínimo común múltiplo de 3, 2 y 1 es 6. Preparamos los nuevos denominadores.',stack('m.c.m. (3, 2, 1) = '+o('6'),F('　',6)+' − '+F('　',6)+' = '+F('　',6))],
+['Calcular los numeradores','6 : 3 = 2, 6 : 2 = 3 y 6 : 1 = 6. El 2 multiplica a todo x + y: por eso escribimos el paréntesis.',eq(F(o('2(x + y)'),6)+' − '+F('3y',6)+' = '+F('6 · 1',6),'2(x − y) = 4')],
+['Hacer las multiplicaciones','Distribuimos el 2 en el numerador de la primera fracción y calculamos 6 por 1.',eq(F('2x + 2y',6)+' − '+F('3y',6)+' = '+F(6,6),'2(x − y) = 4')],
+['Quitar los denominadores','Multiplicamos ambos miembros de la primera ecuación por 6. La segunda aún no cambia.',eq('2x + 2y − 3y = 6','2(x − y) = 4')],
+['Quitar el otro paréntesis','En la segunda ecuación multiplicamos x y −y por 2. En la primera, 2y − 3y = −y.',eq('2x − y = 6','2x − 2y = 4')],
+['Simplificar','Dividimos la segunda ecuación completa entre 2. Ya podemos resolver.',s3]
+]),
+ex('Ejemplo 3 · Resolver por sustitución',s3,[
+['Despejar x','En la segunda ecuación sumamos y a los dos miembros.',stack('x − y = 2','x = '+o('y + 2'))],
+['Sustituir x','Sustituimos x por y + 2 en la primera ecuación.',stack('2x − y = 6','2('+o('y + 2')+') − y = 6')],
+['Resolver la ecuación','Multiplicamos por 2 y agrupamos y. Restamos 4 de ambos miembros.',stack('2y + 4 − y = 6','y + 4 = 6','y = 2')],
+['Calcular x','Volvemos a x = y + 2 y sustituimos y por 2.',stack('x = 2 + 2','x = 4')],
+['Comprobar la solución','La primera igualdad da 2 − 1 = 1. En la segunda, 2 por 2 da 4.',stack(F('4 + 2',3)+' − '+F(2,2)+' = 1 ✓','2(4 − 2) = 4 ✓',g('(x, y) = (4, 2)'))]
+]),
+plain('Ejercicios para practicar','<div class="guided-label">Resuelve los siguientes sistemas de ecuaciones.</div><div class="practiceGrid">'+practice.map(([e],i)=>'<div class="practiceItem"><span class="exnum">'+(i+1)+'</span>'+e+'</div>').join('')+'</div>'),
+plain('Soluciones de los ejercicios','<div class="practiceGrid answergrid">'+practice.map(([e,sim,exp,r],i)=>'<div class="answerItem practiceItem"><span class="exnum">'+(i+1)+'</span><div>'+sim+'<div class="answerText">'+exp+'</div><div class="sol">(x, y) = '+r+'</div></div></div>').join('')+'</div>')
+];
+
+function exampleHTML(s){
+return '<h1>'+s.title+'</h1><div class="stagehead"><div class="guided-label">Procedimiento guiado</div><div id="stepcount" class="stepcount"></div></div><div class="processgrid"><div class="workcolumn"><div class="origbox"><div class="paneltitle">Sistema de partida</div><div>'+s.initial+'</div></div><div class="currentbox" id="currentbox"><div class="paneltitle" id="currenttitle"></div><div id="currentmath"></div></div></div><div class="explcolumn"><div class="explainbox" id="explainbox"></div><ol class="timeline">'+s.steps.map((r,i)=>'<li id="step'+i+'">'+r[0]+'</li>').join('')+'</ol></div></div>';
+}
+function updateExample(s){
+const n=revealed, done=n===s.steps.length;
+$('stepcount').textContent='Paso '+n+' de '+s.steps.length;
+$('currentbox').classList.toggle('final',done);$('currentbox').style.visibility=n?'visible':'hidden';
+$('currenttitle').textContent=n?s.steps[n-1][0]:'Sistema que vamos a transformar';
+$('currentmath').innerHTML=n?s.steps[n-1][2]:s.initial;
+$('explainbox').innerHTML=n?'<h2>'+s.steps[n-1][0]+'</h2><p>'+s.steps[n-1][1]+'</p>':'<h2>Observamos las ecuaciones</h2><p>Identificamos qué operaciones necesitamos realizar para avanzar hacia la solución.</p>';
+for(let i=0;i<s.steps.length;i++){$('step'+i).classList.toggle('done',i<n-1);$('step'+i).classList.toggle('active',i===n-1)}
+}
+function drawAll(){}
+
+let current=0,revealed=0,swapped=false;
+function sync(){
+ const s=slides[current];$('counter').textContent=(current+1)+' / '+slides.length;$('progress').style.width=(current+1)/slides.length*100+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('nextStep').disabled=s.kind!=='example'||revealed>=s.steps.length;$('back').disabled=s.kind!=='example'||revealed===0;$('reset').disabled=$('back').disabled;
+ if(s.kind==='example')updateExample(s);
+}
+function render(){
+ const s=slides[current];revealed=0;
+ stage.innerHTML=s.kind==='cover'?s.html:s.kind==='example'?exampleHTML(s):s.kind==='graphsolution'?graphSolution(s):'<h1>'+s.title+'</h1>'+s.html;
+ stage.scrollTop=0;drawAll();sync();
+}
+function go(n){if(n<0||n>=slides.length)return;current=n;render()}
+function step(){const s=slides[current];if(s.kind==='example'&&revealed<s.steps.length){revealed++;sync();const el=$('step'+(revealed-1));if(el&&el.getBoundingClientRect().bottom>stage.getBoundingClientRect().bottom-8)el.scrollIntoView({block:'end'})}}
+function reset(){revealed=0;sync();stage.scrollTop=0}
+function index(){const overlay=$('overlay');overlay.classList.toggle('open');if(overlay.classList.contains('open'))$('links').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+');index()"><span class="indexnum">Diapositiva '+(i+1)+'</span>'+s.title+'</button>').join('')}
+function swap(){swapped=!swapped;$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));try{localStorage.setItem('mario-footer-swapped',swapped?'1':'0')}catch(e){}}
+$('menu').onclick=index;$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('nextStep').onclick=step;$('reset').onclick=reset;$('back').onclick=()=>{if(revealed){revealed--;sync()}};$('swap').onclick=swap;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('open')){if(e.key==='Escape')index();return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);if(e.key===' '){e.preventDefault();step()}});
+try{swapped=localStorage.getItem('mario-footer-swapped')==='1'}catch(e){}$('footer').classList.toggle('swapped',swapped);$('swap').setAttribute('aria-pressed',String(swapped));render();
+
+</script></body></html>

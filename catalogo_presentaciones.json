@@ -90,6 +90,10 @@
         {
           "titulo": "Sistemas de ecuaciones. Reducción",
           "archivo": "ESO2/tema06_sistemas_reduccion.html"
+        },
+        {
+          "titulo": "Sistemas con paréntesis y denominadores",
+          "archivo": "ESO2/tema06_sistemas_parentesis_denominadores.html"
         }
       ]
     }
