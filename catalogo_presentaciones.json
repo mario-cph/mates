@@ -81,23 +81,50 @@
       "presentaciones": [
         {
           "titulo": "Sistemas de ecuaciones. Sustitución",
-          "archivo": "ESO2/tema06_sistemas_sustitucion.html"
+          "archivo": "ESO2/tema06_sistemas_sustitucion.html",
+          "ejercicios": "ESO2/tema06_sistemas_sustitucion_ejercicios.html"
         },
         {
           "titulo": "Sistemas de ecuaciones. Igualación",
-          "archivo": "ESO2/tema06_sistemas_igualacion.html"
+          "archivo": "ESO2/tema06_sistemas_igualacion.html",
+          "ejercicios": "ESO2/tema06_sistemas_igualacion_ejercicios.html"
         },
         {
           "titulo": "Sistemas de ecuaciones. Reducción",
-          "archivo": "ESO2/tema06_sistemas_reduccion.html"
+          "archivo": "ESO2/tema06_sistemas_reduccion.html",
+          "ejercicios": "ESO2/tema06_sistemas_reduccion_ejercicios.html"
         },
         {
           "titulo": "Sistemas con paréntesis y denominadores",
-          "archivo": "ESO2/tema06_sistemas_parentesis_denominadores.html"
+          "archivo": "ESO2/tema06_sistemas_parentesis_denominadores.html",
+          "ejercicios": "ESO2/tema06_sistemas_parentesis_denominadores_ejercicios.html"
         },
         {
           "titulo": "Problemas de sistemas",
-          "archivo": "ESO2/tema06_problemas_sistemas.html"
+          "archivo": "ESO2/tema06_problemas_sistemas.html",
+          "ejercicios": "ESO2/tema06_problemas_sistemas_ejercicios.html"
+        }
+      ],
+      "extras": [
+        {
+          "titulo": "Sistemas de ecuaciones. Sustitución",
+          "archivo": "ESO2/tema06_sistemas_sustitucion_ejercicios.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Igualación",
+          "archivo": "ESO2/tema06_sistemas_igualacion_ejercicios.html"
+        },
+        {
+          "titulo": "Sistemas de ecuaciones. Reducción",
+          "archivo": "ESO2/tema06_sistemas_reduccion_ejercicios.html"
+        },
+        {
+          "titulo": "Sistemas con paréntesis y denominadores",
+          "archivo": "ESO2/tema06_sistemas_parentesis_denominadores_ejercicios.html"
+        },
+        {
+          "titulo": "Problemas de sistemas",
+          "archivo": "ESO2/tema06_problemas_sistemas_ejercicios.html"
         }
       ]
     }
